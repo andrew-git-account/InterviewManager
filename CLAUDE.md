@@ -25,6 +25,8 @@ Roles: **admin**, **interviewer**, **hr**. The interviewee is not a user; HR ent
 
 UI languages are Polish (default) and English, with an EN | PL switcher on every page including login. All UI text goes through gettext (Flask-Babel); no hard-coded strings in templates or JS. FullCalendar uses its locale support, and dates and times are formatted per locale. Areas and seniority levels store a name in both languages (English and Polish fields), and the UI shows the active one. Candidate and user names are data and are never translated. Every story's acceptance criteria include "all text available in EN and PL".
 
+Adding a translated string: write it in English in code or templates (`{{ _("...") }}` in Jinja, `gettext` in Python), run the four catalog commands under Commands, and add the Polish text. Add every new page to `PAGES` in `tests/test_i18n.py`. The tests fail when a string is missing from a catalog, has an empty translation, is a Polish string identical to its English source, or the `.mo` is stale.
+
 ## Development process (SDLC)
 
 Work follows the SDLC plugin (https://github.com/andrew-git-account/sdlc-plugin), installed as the `sdlc:*` skills:
@@ -52,9 +54,19 @@ python -m venv .venv
 .venv\Scripts\python -m pytest tests/test_scaffold.py::test_timezone_defaults_to_warsaw  # single test
 ```
 
+Translation catalogs (`pybabel` from the venv; catalogs live in `app/translations`):
+
+```powershell
+.venv\Scripts\pybabel extract -F babel.cfg -o app/translations/messages.pot .   # 1. re-extract strings
+.venv\Scripts\pybabel update -i app/translations/messages.pot -d app/translations   # 2. merge into pl and en .po
+# 3. fill in empty msgstr in both app/translations/{pl,en}/LC_MESSAGES/messages.po (remove any "#, fuzzy" flags)
+.venv\Scripts\pybabel compile -d app/translations                                # 4. compile .mo (committed)
+```
+
 ## Architecture
 
 - `app/__init__.py` holds the `create_app(test_config=None)` factory. Tests pass a temporary `DATABASE` path through `test_config`; never point tests at `instance/`.
 - Database: plain `sqlite3` (no ORM), one connection per request via `app/db.py`. `app/schema.sql` is executed with `CREATE TABLE IF NOT EXISTS` on every start, so new tables go there. The seed (one user "Admin", role `admin`) runs only when `users` is empty. The real database is `instance/interviews.sqlite` (git-ignored).
 - `app/config.py`: `TIMEZONE` (default `Europe/Warsaw`, override with env `INTERVIEW_TIMEZONE`) is the single time zone for the whole app. Python 3.13 on Windows needs the `tzdata` package for `zoneinfo`.
+- i18n (`app/i18n.py`): Flask-Babel with a cookie-based locale selector (`lang` cookie, `pl` or `en`, default `pl`; `Accept-Language` is ignored). `/lang/<code>?next=` sets the cookie and redirects (only local paths are accepted). Dates go through the `datetime_local` / `date_local` Jinja filters, which convert to `TIMEZONE` and use a fixed pattern per locale; use them for every date or time shown. The `.mo` files are committed.
 - Routes live in blueprints (`app/routes.py`), templates extend `app/templates/base.html`.

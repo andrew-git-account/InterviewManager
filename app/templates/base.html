@@ -1,13 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ current_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Interview Manager{% endblock %}</title>
+  <title>{% block title %}{{ _("Interview Manager") }}{% endblock %}</title>
 </head>
 <body>
   <header>
-    <strong>Interview Manager</strong>
+    <strong>{{ _("Interview Manager") }}</strong>
+    <nav aria-label="{{ _('Language') }}">
+      {% for code in languages %}
+        {% if code == current_lang %}
+          <strong aria-current="true">{{ code | upper }}</strong>
+        {% else %}
+          <a href="{{ url_for('i18n.set_language', code=code, next=request.full_path.rstrip('?')) }}">{{ code | upper }}</a>
+        {% endif %}
+        {% if not loop.last %}|{% endif %}
+      {% endfor %}
+    </nav>
   </header>
   <main>
     {% block content %}{% endblock %}

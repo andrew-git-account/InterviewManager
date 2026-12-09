@@ -7,7 +7,7 @@ def test_index_renders_base_layout(client):
     response = client.get("/")
     assert response.status_code == 200
     assert b"<header>" in response.data
-    assert b"Interview Manager" in response.data
+    assert "Menedżer rozmów rekrutacyjnych".encode() in response.data
 
 
 def test_first_start_seeds_single_admin(app):

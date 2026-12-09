@@ -2,7 +2,7 @@ import os
 
 from flask import Flask
 
-from . import config, db, routes
+from . import config, db, i18n, routes
 
 
 def create_app(test_config=None):
@@ -15,5 +15,6 @@ def create_app(test_config=None):
     os.makedirs(os.path.dirname(app.config["DATABASE"]), exist_ok=True)
 
     db.init_app(app)
+    i18n.init_app(app)
     app.register_blueprint(routes.bp)
     return app
