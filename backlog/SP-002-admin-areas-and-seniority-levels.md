@@ -1,7 +1,7 @@
 # SP-002: Admin manages areas and seniority levels
 
 **Priority**: High
-**Status**: Open
+**Status**: Ready
 
 ## Description
 The admin defines the interview areas (e.g. Java development, Business Analyst) and seniority levels (e.g. Senior, Regular, Junior) that are used for interviewer qualifications and candidate searches.

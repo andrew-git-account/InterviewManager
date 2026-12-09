@@ -40,4 +40,21 @@ Implement against a backlog requirement rather than ad hoc, and drive status cha
 
 ## Commands
 
-None yet. Add the run, lint, test and single-test commands here once the project is scaffolded.
+Windows / PowerShell, run from the repo root.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt   # setup (runtime and dev deps)
+.venv\Scripts\python -m flask --app app run --debug       # run at http://localhost:5000
+.venv\Scripts\ruff check .                                # lint
+.venv\Scripts\ruff format .                               # format
+.venv\Scripts\python -m pytest                            # all tests
+.venv\Scripts\python -m pytest tests/test_scaffold.py::test_timezone_defaults_to_warsaw  # single test
+```
+
+## Architecture
+
+- `app/__init__.py` holds the `create_app(test_config=None)` factory. Tests pass a temporary `DATABASE` path through `test_config`; never point tests at `instance/`.
+- Database: plain `sqlite3` (no ORM), one connection per request via `app/db.py`. `app/schema.sql` is executed with `CREATE TABLE IF NOT EXISTS` on every start, so new tables go there. The seed (one user "Admin", role `admin`) runs only when `users` is empty. The real database is `instance/interviews.sqlite` (git-ignored).
+- `app/config.py`: `TIMEZONE` (default `Europe/Warsaw`, override with env `INTERVIEW_TIMEZONE`) is the single time zone for the whole app. Python 3.13 on Windows needs the `tzdata` package for `zoneinfo`.
+- Routes live in blueprints (`app/routes.py`), templates extend `app/templates/base.html`.
