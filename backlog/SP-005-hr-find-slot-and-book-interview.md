@@ -18,7 +18,7 @@ An HR representative provides the candidate's name, area, seniority and the inte
 - [ ] All text and dates are available in EN and PL.
 
 ## Notes / Context
-Depends on SP-001 to SP-004. The booking must be validated server-side at confirmation time, not only when searching.
+Depends on SP-001 to SP-004, SP-007 and SP-008. The booking must be validated server-side at confirmation time, not only when searching.
 
 ## Implementation Notes
 _Filled in when the work is done, before moving to backlog/done/._

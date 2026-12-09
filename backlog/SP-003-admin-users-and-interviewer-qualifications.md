@@ -17,7 +17,7 @@ The admin creates and manages users (interviewer, hr, admin) and defines for eac
 - [ ] All text is available in EN and PL.
 
 ## Notes / Context
-Depends on SP-001 and SP-002. Open point to settle during verification: exact behaviour when deleting a user with existing data (block vs. deactivate).
+Depends on SP-001, SP-002, SP-007 and SP-008. Open point to settle during verification: exact behaviour when deleting a user with existing data (block vs. deactivate).
 
 ## Implementation Notes
 _Filled in when the work is done, before moving to backlog/done/._

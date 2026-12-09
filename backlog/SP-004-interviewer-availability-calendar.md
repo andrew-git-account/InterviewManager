@@ -17,7 +17,7 @@ An interviewer sees a calendar covering the next two weeks and marks, with the m
 - [ ] All text, including calendar labels and day/month names, is available in EN and PL.
 
 ## Notes / Context
-Depends on SP-001. Interview booking itself is in SP-005; this story must display bookings once they exist. Server-side validation is required in addition to UI constraints.
+Depends on SP-001 and SP-008. Interview booking itself is in SP-005; this story must display bookings once they exist. Server-side validation is required in addition to UI constraints.
 
 ## Implementation Notes
 _Filled in when the work is done, before moving to backlog/done/._

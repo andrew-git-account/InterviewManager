@@ -17,7 +17,7 @@ The admin defines the interview areas (e.g. Java development, Business Analyst) 
 - [ ] All text is available in EN and PL.
 
 ## Notes / Context
-Names are stored as data in both languages, not in gettext catalogs.
+Depends on SP-001, SP-007 and SP-008. Names are stored as data in both languages, not in gettext catalogs.
 
 ## Implementation Notes
 _Filled in when the work is done, before moving to backlog/done/._

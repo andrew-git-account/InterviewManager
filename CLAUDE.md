@@ -34,7 +34,7 @@ Work follows the SDLC plugin (https://github.com/andrew-git-account/sdlc-plugin)
 - `/sdlc:list [active|done|all]` — list stories and their status
 - `/sdlc:done <SP number>` — close a story after it is implemented and tested (status `In Testing`). It moves the file to `backlog/done/` and commits and pushes.
 
-**Last SP number: 006**
+**Last SP number: 008**
 
 Implement against a backlog requirement rather than ad hoc, and drive status changes through these skills rather than editing backlog files by hand.
 

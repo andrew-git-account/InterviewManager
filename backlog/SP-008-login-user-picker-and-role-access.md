@@ -1,0 +1,24 @@
+# SP-008: User-picker login and role-based access
+
+**Priority**: High
+**Status**: Ready
+
+## Description
+Provide a login page where a visitor picks an existing user from a list (no password in this version), a logout, and access control by role (admin, interviewer, hr).
+
+## Acceptance Criteria
+- [ ] A visitor who is not signed in and opens any page other than the login page is redirected to the login page.
+- [ ] The login page lists all users with their name and role; the EN | PL switcher (SP-007) is also shown on it.
+- [ ] Selecting a user signs the visitor in and redirects to the home page of that user's role: `/admin`, `/interviewer` or `/hr`.
+- [ ] Each role home page exists as a placeholder showing the signed-in user's name and role, plus a navigation area that later stories extend.
+- [ ] A signed-in user who opens a page of another role gets an HTTP 403 page with a translated message.
+- [ ] A Logout button is shown on every page for a signed-in user; clicking it clears the selection and redirects to the login page, where the previous user is no longer signed in.
+- [ ] The signed-in user is kept in the server-side session; the session cannot be set by editing a client-supplied user id.
+- [ ] Automated tests cover: redirect when signed out, sign-in per role, 403 for wrong role, and logout.
+- [ ] All text is available in EN and PL.
+
+## Notes / Context
+Depends on SP-001 and SP-007. No passwords in v1. Users are created by the admin (SP-003); until then only the seeded "Admin" exists.
+
+## Implementation Notes
+_Filled in when the work is done, before moving to backlog/done/._
