@@ -1,8 +1,21 @@
 import os
+import secrets
 
 from flask import Flask
 
-from . import config, db, i18n, routes
+from . import auth, config, db, i18n, routes
+
+
+def _load_secret_key(instance_path):
+    """Use a persisted random key so sessions cannot be forged with a well-known default."""
+    path = os.path.join(instance_path, "secret_key")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return f.read().strip()
+    key = secrets.token_hex(32)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(key)
+    return key
 
 
 def create_app(test_config=None):
@@ -12,9 +25,12 @@ def create_app(test_config=None):
     if test_config:
         app.config.update(test_config)
 
-    os.makedirs(os.path.dirname(app.config["DATABASE"]), exist_ok=True)
+    os.makedirs(app.instance_path, exist_ok=True)
+    if not app.config.get("SECRET_KEY"):
+        app.config["SECRET_KEY"] = _load_secret_key(app.instance_path)
 
     db.init_app(app)
     i18n.init_app(app)
+    auth.init_app(app)
     app.register_blueprint(routes.bp)
     return app

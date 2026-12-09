@@ -9,7 +9,14 @@ from babel.messages.pofile import read_po
 from app.i18n import date_local, datetime_local
 
 APP_DIR = Path(__file__).resolve().parent.parent / "app"
-PAGES = ["/"]  # add every new page here so it is checked in both languages
+# (path, role to sign in as or None). Add every new page here so it is checked in both languages.
+PAGES = [
+    ("/login", None),
+    ("/admin", "admin"),
+    ("/interviewer", "interviewer"),
+    ("/hr", "hr"),
+    ("/admin", "hr"),  # the 403 page
+]
 
 
 def _catalog(lang):
@@ -24,29 +31,23 @@ def _source_message_ids():
     return {message for _file, _line, message, _comments, _ctx in found}
 
 
-def _get(client, path, lang=None):
-    if lang:
-        client.set_cookie("lang", lang)
-    return client.get(path)
-
-
 # --- language selection -------------------------------------------------------------------
 
 
 def test_default_language_is_polish(client):
-    response = client.get("/")
+    response = client.get("/login")
     assert '<html lang="pl">'.encode() in response.data
     assert "Menedżer rozmów rekrutacyjnych".encode() in response.data
 
 
 def test_default_ignores_accept_language(client):
-    response = client.get("/", headers={"Accept-Language": "en-US,en;q=0.9"})
+    response = client.get("/login", headers={"Accept-Language": "en-US,en;q=0.9"})
     assert b'<html lang="pl">' in response.data
 
 
 def test_switcher_present_and_marks_active_language(client):
-    html = client.get("/").get_data(as_text=True)
-    assert "/lang/en?next=/" in html
+    html = client.get("/login").get_data(as_text=True)
+    assert "/lang/en?next=/login" in html
     assert '<strong aria-current="true">PL</strong>' in html
 
 
@@ -62,11 +63,11 @@ def test_switching_sets_cookie_and_redirects_back(client):
 
 def test_choice_persists_on_later_requests(client):
     client.get("/lang/en")
-    html = client.get("/").get_data(as_text=True)
+    html = client.get("/login").get_data(as_text=True)
     assert '<html lang="en">' in html
     assert "Interview Manager" in html
     client.get("/lang/pl")
-    assert '<html lang="pl">' in client.get("/").get_data(as_text=True)
+    assert '<html lang="pl">' in client.get("/login").get_data(as_text=True)
 
 
 def test_unknown_language_is_rejected(client):
@@ -81,7 +82,7 @@ def test_unsafe_next_is_replaced_with_root(client, target):
 
 def test_invalid_cookie_falls_back_to_polish(client):
     client.set_cookie("lang", "xx")
-    assert b'<html lang="pl">' in client.get("/").data
+    assert b'<html lang="pl">' in client.get("/login").data
 
 
 # --- date and time formatting -------------------------------------------------------------
@@ -114,10 +115,13 @@ def test_formatting_uses_configured_time_zone(app):
 
 
 @pytest.mark.parametrize("lang", ["pl", "en"])
-@pytest.mark.parametrize("path", PAGES)
-def test_every_page_renders_in_both_languages(client, path, lang):
-    response = _get(client, path, lang)
-    assert response.status_code == 200
+@pytest.mark.parametrize(("path", "role"), PAGES)
+def test_every_page_renders_in_both_languages(client, sign_in, path, role, lang):
+    if role:
+        sign_in(role)
+    client.set_cookie("lang", lang)
+    response = client.get(path)
+    assert response.status_code in (200, 403)
     assert f'<html lang="{lang}">'.encode() in response.data
 
 

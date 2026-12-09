@@ -58,7 +58,7 @@ Translation catalogs (`pybabel` from the venv; catalogs live in `app/translation
 
 ```powershell
 .venv\Scripts\pybabel extract -F babel.cfg -o app/translations/messages.pot .   # 1. re-extract strings
-.venv\Scripts\pybabel update -i app/translations/messages.pot -d app/translations   # 2. merge into pl and en .po
+.venv\Scripts\pybabel update -N -i app/translations/messages.pot -d app/translations # 2. merge into pl and en .po (-N: no fuzzy guesses)
 # 3. fill in empty msgstr in both app/translations/{pl,en}/LC_MESSAGES/messages.po (remove any "#, fuzzy" flags)
 .venv\Scripts\pybabel compile -d app/translations                                # 4. compile .mo (committed)
 ```
@@ -69,4 +69,6 @@ Translation catalogs (`pybabel` from the venv; catalogs live in `app/translation
 - Database: plain `sqlite3` (no ORM), one connection per request via `app/db.py`. `app/schema.sql` is executed with `CREATE TABLE IF NOT EXISTS` on every start, so new tables go there. The seed (one user "Admin", role `admin`) runs only when `users` is empty. The real database is `instance/interviews.sqlite` (git-ignored).
 - `app/config.py`: `TIMEZONE` (default `Europe/Warsaw`, override with env `INTERVIEW_TIMEZONE`) is the single time zone for the whole app. Python 3.13 on Windows needs the `tzdata` package for `zoneinfo`.
 - i18n (`app/i18n.py`): Flask-Babel with a cookie-based locale selector (`lang` cookie, `pl` or `en`, default `pl`; `Accept-Language` is ignored). `/lang/<code>?next=` sets the cookie and redirects (only local paths are accepted). Dates go through the `datetime_local` / `date_local` Jinja filters, which convert to `TIMEZONE` and use a fixed pattern per locale; use them for every date or time shown. The `.mo` files are committed.
+- Auth (`app/auth.py`): no passwords. `POST /login` stores only `user_id` in Flask's signed session cookie (`SameSite=Lax`); `POST /logout` clears it. Two `before_request` hooks load `g.user` (a session pointing at a deleted user is cleared) and redirect signed-out visitors to `/login`, except endpoints in `PUBLIC_ENDPOINTS` (login, `/lang/<code>`, static): add a new endpoint there only if it must be reachable signed out. Protect pages with `@role_required("admin")` (HTTP 403, translated page). Role home pages `/admin`, `/interviewer`, `/hr` extend `role_home.html`, whose `nav` block is where later stories add navigation. `SECRET_KEY` comes from the environment or a random key persisted in `instance/secret_key`.
+- Strings that are module-level constants (e.g. role labels) must use `lazy_gettext` imported as `_`, so the extractor finds them and they translate per request.
 - Routes live in blueprints (`app/routes.py`), templates extend `app/templates/base.html`.

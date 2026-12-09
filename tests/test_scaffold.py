@@ -3,8 +3,8 @@ import sqlite3
 from app import create_app
 
 
-def test_index_renders_base_layout(client):
-    response = client.get("/")
+def test_base_layout_is_rendered(client):
+    response = client.get("/login")
     assert response.status_code == 200
     assert b"<header>" in response.data
     assert "Menedżer rozmów rekrutacyjnych".encode() in response.data
