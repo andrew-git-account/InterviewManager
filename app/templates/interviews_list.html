@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Scheduled interviews") }} - {{ super() }}{% endblock %}
+{% block content %}
+  {% if current_user["role"] == "admin" %}
+    <a class="back-link" href="{{ url_for('main.admin_home') }}">{{ _("Back to administration") }}</a>
+  {% else %}
+    <a class="back-link" href="{{ url_for('main.hr_home') }}">{{ _("Back to the HR area") }}</a>
+  {% endif %}
+
+  <div class="card">
+    <h1>{{ _("Scheduled interviews") }}</h1>
+    <form method="get" action="{{ url_for('interviews.list_interviews') }}" id="interview-filters">
+      <div class="form-row">
+        <div class="field{% if errors.date_from %} has-error{% endif %}">
+          <label for="date_from">{{ _("From date") }}</label>
+          <input type="date" id="date_from" name="date_from" value="{{ values.date_from }}">
+          {% if errors.date_from %}<span class="field-error" role="alert">{{ errors.date_from }}</span>{% endif %}
+        </div>
+        <div class="field{% if errors.date_to %} has-error{% endif %}">
+          <label for="date_to">{{ _("To date") }}</label>
+          <input type="date" id="date_to" name="date_to" value="{{ values.date_to }}">
+          {% if errors.date_to %}<span class="field-error" role="alert">{{ errors.date_to }}</span>{% endif %}
+        </div>
+        <div class="field{% if errors.area %} has-error{% endif %}">
+          <label for="area">{{ _("Area") }}</label>
+          <select id="area" name="area">
+            <option value="">{{ _("All areas") }}</option>
+            {% for area in areas %}
+              <option value="{{ area['id'] }}"{% if values.area == area['id']|string %} selected{% endif %}>{{ area | localized_name }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.area %}<span class="field-error" role="alert">{{ errors.area }}</span>{% endif %}
+        </div>
+        <div class="field{% if errors.interviewer %} has-error{% endif %}">
+          <label for="interviewer">{{ _("Interviewer") }}</label>
+          <select id="interviewer" name="interviewer">
+            <option value="">{{ _("All interviewers") }}</option>
+            {% for person in interviewers %}
+              <option value="{{ person['id'] }}"{% if values.interviewer == person['id']|string %} selected{% endif %}>{{ person["name"] }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.interviewer %}<span class="field-error" role="alert">{{ errors.interviewer }}</span>{% endif %}
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn">{{ _("Filter") }}</button>
+        <a class="btn btn-outline" href="{{ url_for('interviews.list_interviews') }}">{{ _("Clear") }}</a>
+      </div>
+    </form>
+  </div>
+
+  {% if interviews is not none %}
+    <div class="card" id="interview-list">
+      {% if interviews %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{{ _("Date") }}</th>
+                <th>{{ _("Time") }}</th>
+                <th>{{ _("Duration") }}</th>
+                <th>{{ _("Candidate") }}</th>
+                <th>{{ _("Area") }}</th>
+                <th>{{ _("Seniority level") }}</th>
+                <th>{{ _("Interviewer") }}</th>
+                <th>{{ _("Booked by") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for interview in interviews %}
+                <tr{% if interview.past %} class="past"{% endif %}>
+                  <td>{{ interview.start | date_local }}</td>
+                  <td>{{ interview.start | time_local }} &ndash; {{ interview.end | time_local }}</td>
+                  <td>{{ interview.duration }}</td>
+                  <td>{{ interview.candidate }}</td>
+                  <td>{{ interview.area }}</td>
+                  <td>{{ interview.level }}</td>
+                  <td>{{ interview.interviewer }}</td>
+                  <td>{{ interview.booked_by }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% elif filtered %}
+        <p class="muted">{{ _("No interviews match these filters.") }}</p>
+      {% else %}
+        <p class="muted">{{ _("No interviews have been scheduled yet.") }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

@@ -764,3 +764,26 @@ dialog h3 {
 #availability .fc .fc-timegrid-event-harness:has(> .fc-event.interview) {
   inset-inline-start: 14% !important;
 }
+
+/* ---- Scheduled interviews list (SP-006) ------------------------------------------------ */
+
+#interview-filters .form-actions {
+  margin-top: 0.25rem;
+}
+
+#interview-list tr.past td {
+  color: var(--muted);
+  background: #f8f9fa;
+}
+
+#interview-list tr.past:hover {
+  background: #f8f9fa;
+}
+
+#interview-filters .form-row .field {
+  flex: 1 1 10rem;
+}
+
+#interview-filters input[type="date"] {
+  width: 100%;
+}

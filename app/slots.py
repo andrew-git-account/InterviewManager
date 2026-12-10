@@ -92,7 +92,7 @@ def find_slots(db, area_id: int, seniority_id: int, minutes: int) -> list[Slot]:
     return slots
 
 
-def _exists(db, table: str, raw) -> bool:
+def exists(db, table: str, raw) -> bool:
     try:
         item_id = int(raw)
     except (TypeError, ValueError):
@@ -113,9 +113,9 @@ def parse_search(db, args) -> tuple[dict, dict]:
         errors["name"] = _("Name is required.")
     elif len(values["name"]) > MAX_NAME_LENGTH:
         errors["name"] = _("Name must be at most %(max)d characters.", max=MAX_NAME_LENGTH)
-    if not _exists(db, "areas", values["area"]):
+    if not exists(db, "areas", values["area"]):
         errors["area"] = _("Select an area.")
-    if not _exists(db, "seniority_levels", values["seniority"]):
+    if not exists(db, "seniority_levels", values["seniority"]):
         errors["seniority"] = _("Select a seniority level.")
     if values["duration"] not in {str(minutes) for minutes in DURATIONS}:
         errors["duration"] = _("Select a duration.")

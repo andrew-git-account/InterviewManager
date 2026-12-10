@@ -21,6 +21,10 @@ PAGES = [
     ("/admin/areas", "admin"),
     ("/admin/seniority-levels", "admin"),
     ("/admin/seniority-levels/1/edit", "admin"),
+    ("/interviews", "hr"),
+    ("/interviews", "admin"),
+    ("/interviews?date_from=bad", "hr"),  # inline validation error
+    ("/interviews", "interviewer"),  # the 403 page
 ]
 
 
@@ -126,7 +130,7 @@ def test_every_page_renders_in_both_languages(client, sign_in, path, role, lang)
         sign_in(role)
     client.set_cookie("lang", lang)
     response = client.get(path)
-    assert response.status_code in (200, 403)
+    assert response.status_code in (200, 400, 403)
     assert f'<html lang="{lang}">'.encode() in response.data
 
 

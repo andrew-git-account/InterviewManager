@@ -6,5 +6,6 @@
     <li><a href="{{ url_for('users.list_users') }}">{{ _("Users") }}</a></li>
     <li><a href="{{ url_for('admin.list_items', slug='areas') }}">{{ _("Areas") }}</a></li>
     <li><a href="{{ url_for('admin.list_items', slug='seniority-levels') }}">{{ _("Seniority levels") }}</a></li>
+    <li><a href="{{ url_for('interviews.list_interviews') }}">{{ _("Scheduled interviews") }}</a></li>
   </ul>
 {% endblock %}

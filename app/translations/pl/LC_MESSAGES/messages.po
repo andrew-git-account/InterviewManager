@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 02:40+0100\n"
+"POT-Creation-Date: 2026-12-10 02:50+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -109,7 +109,8 @@ msgstr "Ta nazwa polska już istnieje."
 msgid "Admin"
 msgstr "Administrator"
 
-#: app/auth.py:13 app/templates/hr.html:59
+#: app/auth.py:13 app/templates/hr.html:64 app/templates/interviews_list.html:35
+#: app/templates/interviews_list.html:65
 msgid "Interviewer"
 msgstr "Prowadzący rozmowę"
 
@@ -170,7 +171,7 @@ msgstr ""
 msgid "A window that has already started cannot be changed."
 msgstr "Okna, które już się rozpoczęło, nie można zmienić."
 
-#: app/interviews.py:35
+#: app/interviews.py:36
 #, python-format
 msgid ""
 "Interview booked: %(candidate)s with %(interviewer)s on %(date)s, %(start)s – %(end)s "
@@ -179,9 +180,30 @@ msgstr ""
 "Zarezerwowano rozmowę: %(candidate)s z osobą prowadzącą %(interviewer)s, %(date)s, %(start)s – "
 "%(end)s (%(duration)s)."
 
-#: app/interviews.py:88
+#: app/interviews.py:90
 msgid "That time is no longer available. Please choose another."
 msgstr "Ten termin nie jest już dostępny. Wybierz inny."
+
+#: app/interviews.py:131
+msgid "Enter a valid date."
+msgstr "Podaj prawidłową datę."
+
+#: app/interviews.py:133
+msgid "The end date must not be before the start date."
+msgstr "Data końcowa nie może być wcześniejsza niż początkowa."
+
+#: app/interviews.py:135
+msgid "Select an area from the list."
+msgstr "Wybierz obszar z listy."
+
+#: app/interviews.py:145
+msgid "Select an interviewer from the list."
+msgstr "Wybierz prowadzącego rozmowę z listy."
+
+#: app/interviews.py:193
+#, python-format
+msgid "%(minutes)d minutes"
+msgstr "%(minutes)d min"
 
 #: app/slots.py:40
 msgid "30 minutes"
@@ -313,6 +335,11 @@ msgstr "Administracja"
 msgid "Users"
 msgstr "Użytkownicy"
 
+#: app/templates/admin.html:9 app/templates/hr.html:6 app/templates/interviews_list.html:2
+#: app/templates/interviews_list.html:11
+msgid "Scheduled interviews"
+msgstr "Zaplanowane rozmowy"
+
 #: app/templates/admin_catalog_form.html:11 app/templates/admin_user_form.html:11
 #: app/templates/admin_user_form.html:59
 msgid "Save"
@@ -324,10 +351,11 @@ msgid "Cancel"
 msgstr "Anuluj"
 
 #: app/templates/admin_catalog_list.html:4 app/templates/admin_users.html:4
+#: app/templates/interviews_list.html:5
 msgid "Back to administration"
 msgstr "Wróć do administracji"
 
-#: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15 app/templates/hr.html:60
+#: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15 app/templates/hr.html:65
 msgid "Actions"
 msgstr "Działania"
 
@@ -369,7 +397,8 @@ msgstr "Edytuj kwalifikacje obszaru"
 msgid "Add area qualifications"
 msgstr "Dodaj kwalifikacje obszaru"
 
-#: app/templates/admin_user_form.html:40 app/templates/hr.html:17
+#: app/templates/admin_user_form.html:40 app/templates/hr.html:22 app/templates/interviews_list.html:25
+#: app/templates/interviews_list.html:63
 msgid "Area"
 msgstr "Obszar"
 
@@ -399,43 +428,43 @@ msgstr "Wyloguj się"
 msgid "HR area"
 msgstr "Panel HR"
 
-#: app/templates/hr.html:6
+#: app/templates/hr.html:11
 msgid "Find a free interview slot"
 msgstr "Znajdź wolny termin rozmowy"
 
-#: app/templates/hr.html:8
+#: app/templates/hr.html:13
 msgid "There are no areas or seniority levels yet. Ask an administrator to add them."
 msgstr "Nie ma jeszcze obszarów ani poziomów doświadczenia. Poproś administratora o ich dodanie."
 
-#: app/templates/hr.html:12
+#: app/templates/hr.html:17
 msgid "Candidate name"
 msgstr "Imię i nazwisko kandydata"
 
-#: app/templates/hr.html:26
+#: app/templates/hr.html:31 app/templates/interviews_list.html:64
 msgid "Seniority level"
 msgstr "Poziom doświadczenia"
 
-#: app/templates/hr.html:35
+#: app/templates/hr.html:40 app/templates/interviews_list.html:61
 msgid "Duration"
 msgstr "Czas trwania"
 
-#: app/templates/hr.html:44
+#: app/templates/hr.html:49
 msgid "Find slots"
 msgstr "Szukaj terminów"
 
-#: app/templates/hr.html:51
+#: app/templates/hr.html:56
 msgid "Free slots"
 msgstr "Wolne terminy"
 
-#: app/templates/hr.html:57
+#: app/templates/hr.html:62 app/templates/interviews_list.html:59
 msgid "Date"
 msgstr "Data"
 
-#: app/templates/hr.html:58
+#: app/templates/hr.html:63 app/templates/interviews_list.html:60
 msgid "Time"
 msgstr "Godzina"
 
-#: app/templates/hr.html:69
+#: app/templates/hr.html:74
 msgid "No free slots found for this area, seniority level and duration."
 msgstr "Nie znaleziono wolnych terminów dla tego obszaru, poziomu doświadczenia i czasu trwania."
 
@@ -471,6 +500,50 @@ msgstr "Coś poszło nie tak. Spróbuj ponownie."
 #: app/templates/interviewer.html:22
 msgid "Delete this availability window?"
 msgstr "Usunąć to okno dostępności?"
+
+#: app/templates/interviews_list.html:7
+msgid "Back to the HR area"
+msgstr "Wróć do obszaru HR"
+
+#: app/templates/interviews_list.html:15
+msgid "From date"
+msgstr "Od dnia"
+
+#: app/templates/interviews_list.html:20
+msgid "To date"
+msgstr "Do dnia"
+
+#: app/templates/interviews_list.html:27
+msgid "All areas"
+msgstr "Wszystkie obszary"
+
+#: app/templates/interviews_list.html:37
+msgid "All interviewers"
+msgstr "Wszyscy prowadzący rozmowy"
+
+#: app/templates/interviews_list.html:46
+msgid "Filter"
+msgstr "Filtruj"
+
+#: app/templates/interviews_list.html:47
+msgid "Clear"
+msgstr "Wyczyść"
+
+#: app/templates/interviews_list.html:62
+msgid "Candidate"
+msgstr "Kandydat"
+
+#: app/templates/interviews_list.html:66
+msgid "Booked by"
+msgstr "Zarezerwował(a)"
+
+#: app/templates/interviews_list.html:86
+msgid "No interviews match these filters."
+msgstr "Żadne rozmowy nie pasują do tych filtrów."
+
+#: app/templates/interviews_list.html:88
+msgid "No interviews have been scheduled yet."
+msgstr "Nie zaplanowano jeszcze żadnych rozmów."
 
 #: app/templates/login.html:6
 msgid "Select a user to continue."

@@ -1,6 +1,11 @@
 {% extends "role_home.html" %}
 {% block heading_title %}{{ _("HR area") }}{% endblock %}
 {% block heading %}{{ _("HR area") }}{% endblock %}
+{% block nav %}
+  <ul class="tiles">
+    <li><a href="{{ url_for('interviews.list_interviews') }}">{{ _("Scheduled interviews") }}</a></li>
+  </ul>
+{% endblock %}
 {% block extra %}
   <section class="card" id="slot-search">
     <h2>{{ _("Find a free interview slot") }}</h2>
