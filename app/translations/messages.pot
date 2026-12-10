@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 01:31+0100\n"
+"POT-Creation-Date: 2026-12-10 01:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -116,6 +116,50 @@ msgstr ""
 msgid "HR representative"
 msgstr ""
 
+#: app/availability.py:65 app/availability.py:106
+msgid "The calendar sent a time that could not be read."
+msgstr ""
+
+#: app/availability.py:78
+msgid "That time does not exist on the day the clocks change."
+msgstr ""
+
+#: app/availability.py:86
+msgid "Times must be on the hour or half hour."
+msgstr ""
+
+#: app/availability.py:88
+msgid "The window must end after it starts."
+msgstr ""
+
+#: app/availability.py:91
+msgid "A window must stay within one day."
+msgstr ""
+
+#: app/availability.py:93
+msgid "A window must be at least 1 hour long."
+msgstr ""
+
+#: app/availability.py:95
+msgid "A window cannot start in the past."
+msgstr ""
+
+#: app/availability.py:98
+msgid "A window must be within the next two weeks."
+msgstr ""
+
+#: app/availability.py:103
+msgid "The request must be sent as JSON."
+msgstr ""
+
+#: app/availability.py:123
+msgid "This availability window does not exist."
+msgstr ""
+
+#: app/availability.py:222 app/availability.py:236
+msgid "A window that has already started cannot be changed."
+msgstr ""
+
 #: app/users.py:68
 msgid "Name is required."
 msgstr ""
@@ -219,7 +263,7 @@ msgid "Save"
 msgstr ""
 
 #: app/templates/admin_catalog_form.html:12
-#: app/templates/admin_user_form.html:12
+#: app/templates/admin_user_form.html:12 app/templates/interviewer.html:22
 msgid "Cancel"
 msgstr ""
 
@@ -237,6 +281,7 @@ msgid "Edit"
 msgstr ""
 
 #: app/templates/admin_catalog_list.html:24 app/templates/admin_users.html:43
+#: app/templates/interviewer.html:21
 msgid "Delete"
 msgstr ""
 
@@ -300,6 +345,29 @@ msgstr ""
 
 #: app/templates/interviewer.html:2 app/templates/interviewer.html:3
 msgid "Interviewer area"
+msgstr ""
+
+#: app/templates/interviewer.html:6
+msgid "My availability"
+msgstr ""
+
+#: app/templates/interviewer.html:7
+msgid ""
+"Drag across the calendar to add a time when you can conduct interviews "
+"(at least 1 hour, in 30-minute steps). Drag a window to move it, drag its"
+" edge to resize it, click it to delete it."
+msgstr ""
+
+#: app/templates/interviewer.html:15
+msgid "Available"
+msgstr ""
+
+#: app/templates/interviewer.html:16
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: app/templates/interviewer.html:18
+msgid "Delete this availability window?"
 msgstr ""
 
 #: app/templates/login.html:6

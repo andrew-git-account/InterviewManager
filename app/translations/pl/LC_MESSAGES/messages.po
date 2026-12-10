@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 01:31+0100\n"
+"POT-Creation-Date: 2026-12-10 01:49+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -117,6 +117,50 @@ msgstr "Prowadzący rozmowę"
 msgid "HR representative"
 msgstr "Przedstawiciel HR"
 
+#: app/availability.py:65 app/availability.py:106
+msgid "The calendar sent a time that could not be read."
+msgstr "Kalendarz wysłał godzinę, której nie można odczytać."
+
+#: app/availability.py:78
+msgid "That time does not exist on the day the clocks change."
+msgstr "Tej godziny nie ma w dniu zmiany czasu."
+
+#: app/availability.py:86
+msgid "Times must be on the hour or half hour."
+msgstr "Godziny muszą być pełne lub w połowie godziny."
+
+#: app/availability.py:88
+msgid "The window must end after it starts."
+msgstr "Okno musi kończyć się po swoim początku."
+
+#: app/availability.py:91
+msgid "A window must stay within one day."
+msgstr "Okno musi mieścić się w jednym dniu."
+
+#: app/availability.py:93
+msgid "A window must be at least 1 hour long."
+msgstr "Okno musi trwać co najmniej 1 godzinę."
+
+#: app/availability.py:95
+msgid "A window cannot start in the past."
+msgstr "Okno nie może zaczynać się w przeszłości."
+
+#: app/availability.py:98
+msgid "A window must be within the next two weeks."
+msgstr "Okno musi mieścić się w najbliższych dwóch tygodniach."
+
+#: app/availability.py:103
+msgid "The request must be sent as JSON."
+msgstr "Żądanie musi być wysłane jako JSON."
+
+#: app/availability.py:123
+msgid "This availability window does not exist."
+msgstr "To okno dostępności nie istnieje."
+
+#: app/availability.py:222 app/availability.py:236
+msgid "A window that has already started cannot be changed."
+msgstr "Okna, które już się rozpoczęło, nie można zmienić."
+
 #: app/users.py:68
 msgid "Name is required."
 msgstr "Nazwa jest wymagana."
@@ -221,6 +265,7 @@ msgid "Save"
 msgstr "Zapisz"
 
 #: app/templates/admin_catalog_form.html:12 app/templates/admin_user_form.html:12
+#: app/templates/interviewer.html:22
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -238,6 +283,7 @@ msgid "Edit"
 msgstr "Edytuj"
 
 #: app/templates/admin_catalog_list.html:24 app/templates/admin_users.html:43
+#: app/templates/interviewer.html:21
 msgid "Delete"
 msgstr "Usuń"
 
@@ -302,6 +348,31 @@ msgstr "Panel HR"
 #: app/templates/interviewer.html:2 app/templates/interviewer.html:3
 msgid "Interviewer area"
 msgstr "Panel prowadzącego"
+
+#: app/templates/interviewer.html:6
+msgid "My availability"
+msgstr "Moja dostępność"
+
+#: app/templates/interviewer.html:7
+msgid ""
+"Drag across the calendar to add a time when you can conduct interviews (at least 1 hour, in "
+"30-minute steps). Drag a window to move it, drag its edge to resize it, click it to delete it."
+msgstr ""
+"Przeciągnij myszą po kalendarzu, aby dodać czas, w którym możesz prowadzić rozmowy (co najmniej 1"
+" godzina, co 30 minut). Przeciągnij okno, aby je przesunąć, przeciągnij jego brzeg, aby zmienić "
+"długość, kliknij je, aby je usunąć."
+
+#: app/templates/interviewer.html:15
+msgid "Available"
+msgstr "Dostępny"
+
+#: app/templates/interviewer.html:16
+msgid "Something went wrong. Please try again."
+msgstr "Coś poszło nie tak. Spróbuj ponownie."
+
+#: app/templates/interviewer.html:18
+msgid "Delete this availability window?"
+msgstr "Usunąć to okno dostępności?"
 
 #: app/templates/login.html:6
 msgid "Select a user to continue."

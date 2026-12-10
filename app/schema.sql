@@ -37,3 +37,16 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_users_name_nocase ON users (name COLLATE N
 -- Later tables that point at users (availability windows, interviews) must declare a FOREIGN
 -- KEY to users(id) with the default NO ACTION: deleting a user and changing an interviewer's
 -- role are refused while such rows exist, found by inspecting the schema (see app/users.py).
+
+-- Times when an interviewer can conduct interviews, stored as UTC instants ("YYYY-MM-DDTHH:MM:SSZ",
+-- so text comparison orders them correctly). The default NO ACTION foreign key is what makes the
+-- SP-003 rules refuse deleting a user, or changing an interviewer's role, while windows exist.
+CREATE TABLE IF NOT EXISTS availability_windows (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    start_utc TEXT NOT NULL,
+    end_utc TEXT NOT NULL,
+    CHECK (end_utc > start_utc)
+);
+
+CREATE INDEX IF NOT EXISTS idx_availability_user_start ON availability_windows (user_id, start_utc);

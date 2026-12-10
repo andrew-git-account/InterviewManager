@@ -655,3 +655,51 @@ button.user-card.role-hr {
     transition: none !important;
   }
 }
+
+/* Availability calendar (SP-004): FullCalendar picks its colors up from these variables. */
+#availability .fc {
+  --fc-border-color: var(--line);
+  --fc-page-bg-color: var(--card);
+  --fc-neutral-bg-color: var(--line-soft);
+  --fc-button-bg-color: var(--brand);
+  --fc-button-border-color: var(--brand);
+  --fc-button-hover-bg-color: var(--brand-dark);
+  --fc-button-hover-border-color: var(--brand-dark);
+  --fc-button-active-bg-color: var(--brand-dark);
+  --fc-button-active-border-color: var(--brand-dark);
+  --fc-event-bg-color: var(--interviewer);
+  --fc-event-border-color: var(--interviewer);
+  --fc-now-indicator-color: var(--danger);
+  --fc-highlight-color: var(--interviewer-soft);
+  font-family: var(--font-text);
+}
+
+#availability .fc .fc-toolbar-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+#availability .fc .fc-event.locked {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#availability .fc .fc-timegrid-slot-minor {
+  border-top-style: dotted;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.5rem;
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgba(33, 37, 41, 0.4);
+}
+
+dialog h3 {
+  margin-top: 0;
+}

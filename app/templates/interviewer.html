@@ -1,3 +1,31 @@
 {% extends "role_home.html" %}
 {% block heading_title %}{{ _("Interviewer area") }}{% endblock %}
 {% block heading %}{{ _("Interviewer area") }}{% endblock %}
+{% block extra %}
+  <section class="card" id="availability">
+    <h2>{{ _("My availability") }}</h2>
+    <p class="muted">{{ _("Drag across the calendar to add a time when you can conduct interviews (at least 1 hour, in 30-minute steps). Drag a window to move it, drag its edge to resize it, click it to delete it.") }}</p>
+    <p id="calendar-message" class="flash flash-error" role="alert" hidden></p>
+    <div id="calendar"
+         data-url="{{ url_for('availability.list_windows') }}"
+         data-locale="{{ current_lang }}"
+         data-now="{{ now_local }}"
+         data-range-start="{{ range_start }}"
+         data-range-end="{{ range_end }}"
+         data-label="{{ _('Available') }}"
+         data-error="{{ _('Something went wrong. Please try again.') }}"></div>
+    <dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
+      <h3 id="delete-dialog-title">{{ _("Delete this availability window?") }}</h3>
+      <p id="delete-dialog-range" class="muted"></p>
+      <form method="dialog" class="form-row">
+        <button type="submit" value="delete" class="btn btn-danger">{{ _("Delete") }}</button>
+        <button type="submit" value="cancel" class="btn btn-outline">{{ _("Cancel") }}</button>
+      </form>
+    </dialog>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='vendor/fullcalendar/index.global.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/fullcalendar/pl.global.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='availability.js') }}"></script>
+{% endblock %}

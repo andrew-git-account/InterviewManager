@@ -1,6 +1,7 @@
 from flask import Blueprint, g, redirect, render_template, url_for
 
 from .auth import home_url, role_required
+from .availability import calendar_context
 
 bp = Blueprint("main", __name__)
 
@@ -22,7 +23,7 @@ def admin_home():
 @bp.route("/interviewer")
 @role_required("interviewer")
 def interviewer_home():
-    return render_template("interviewer.html")
+    return render_template("interviewer.html", **calendar_context())
 
 
 @bp.route("/hr")
