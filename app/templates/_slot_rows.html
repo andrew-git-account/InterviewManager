@@ -1,0 +1,7 @@
+{% for slot in found %}
+  <tr>
+    <td>{{ slot.start | date_local }}</td>
+    <td>{{ slot.start | time_local }} &ndash; {{ slot.end | time_local }}</td>
+    <td>{{ slot.interviewer_name }}</td>
+  </tr>
+{% endfor %}

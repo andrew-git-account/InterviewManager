@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 01:49+0100\n"
+"POT-Creation-Date: 2026-12-10 02:06+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -91,7 +91,7 @@ msgstr "English name is required."
 msgid "Polish name is required."
 msgstr "Polish name is required."
 
-#: app/admin.py:91 app/users.py:70
+#: app/admin.py:91 app/slots.py:102 app/users.py:70
 #, python-format
 msgid "Name must be at most %(max)d characters."
 msgstr "Name must be at most %(max)d characters."
@@ -108,7 +108,7 @@ msgstr "This Polish name already exists."
 msgid "Admin"
 msgstr "Admin"
 
-#: app/auth.py:13
+#: app/auth.py:13 app/templates/hr.html:59
 msgid "Interviewer"
 msgstr "Interviewer"
 
@@ -160,9 +160,37 @@ msgstr "This availability window does not exist."
 msgid "A window that has already started cannot be changed."
 msgstr "A window that has already started cannot be changed."
 
-#: app/users.py:68
+#: app/slots.py:39
+msgid "30 minutes"
+msgstr "30 minutes"
+
+#: app/slots.py:40
+msgid "1 hour"
+msgstr "1 hour"
+
+#: app/slots.py:41
+msgid "1 hour 30 minutes"
+msgstr "1 hour 30 minutes"
+
+#: app/slots.py:42
+msgid "2 hours"
+msgstr "2 hours"
+
+#: app/slots.py:100 app/users.py:68
 msgid "Name is required."
 msgstr "Name is required."
+
+#: app/slots.py:104
+msgid "Select an area."
+msgstr "Select an area."
+
+#: app/slots.py:106
+msgid "Select a seniority level."
+msgstr "Select a seniority level."
+
+#: app/slots.py:108
+msgid "Select a duration."
+msgstr "Select a duration."
 
 #: app/users.py:76
 msgid "A user with this name already exists."
@@ -314,7 +342,7 @@ msgstr "Edit area qualifications"
 msgid "Add area qualifications"
 msgstr "Add area qualifications"
 
-#: app/templates/admin_user_form.html:40
+#: app/templates/admin_user_form.html:40 app/templates/hr.html:17
 msgid "Area"
 msgstr "Area"
 
@@ -341,6 +369,46 @@ msgstr "Log out"
 #: app/templates/hr.html:2 app/templates/hr.html:3
 msgid "HR area"
 msgstr "HR area"
+
+#: app/templates/hr.html:6
+msgid "Find a free interview slot"
+msgstr "Find a free interview slot"
+
+#: app/templates/hr.html:8
+msgid "There are no areas or seniority levels yet. Ask an administrator to add them."
+msgstr "There are no areas or seniority levels yet. Ask an administrator to add them."
+
+#: app/templates/hr.html:12
+msgid "Candidate name"
+msgstr "Candidate name"
+
+#: app/templates/hr.html:26
+msgid "Seniority level"
+msgstr "Seniority level"
+
+#: app/templates/hr.html:35
+msgid "Duration"
+msgstr "Duration"
+
+#: app/templates/hr.html:44
+msgid "Find slots"
+msgstr "Find slots"
+
+#: app/templates/hr.html:51
+msgid "Free slots"
+msgstr "Free slots"
+
+#: app/templates/hr.html:57
+msgid "Date"
+msgstr "Date"
+
+#: app/templates/hr.html:58
+msgid "Time"
+msgstr "Time"
+
+#: app/templates/hr.html:68
+msgid "No free slots found for this area, seniority level and duration."
+msgstr "No free slots found for this area, seniority level and duration."
 
 #: app/templates/interviewer.html:2 app/templates/interviewer.html:3
 msgid "Interviewer area"

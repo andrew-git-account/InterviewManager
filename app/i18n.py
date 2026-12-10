@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
-from babel.dates import format_date, format_datetime
+from babel.dates import format_date, format_datetime, format_time
 from flask import Blueprint, abort, current_app, redirect, request
 from flask_babel import Babel, get_locale
 
@@ -12,6 +12,7 @@ COOKIE_MAX_AGE = 60 * 60 * 24 * 365
 
 DATETIME_PATTERNS = {"pl": "dd.MM.yyyy HH:mm", "en": "MMM d, yyyy h:mm a"}
 DATE_PATTERNS = {"pl": "dd.MM.yyyy", "en": "MMM d, yyyy"}
+TIME_PATTERNS = {"pl": "HH:mm", "en": "h:mm a"}
 
 babel = Babel()
 bp = Blueprint("i18n", __name__)
@@ -40,6 +41,11 @@ def date_local(value: datetime) -> str:
     return format_date(_local(value), format=DATE_PATTERNS[locale], locale=locale)
 
 
+def time_local(value: datetime) -> str:
+    locale = str(get_locale())
+    return format_time(_local(value), format=TIME_PATTERNS[locale], locale=locale)
+
+
 def _safe_next(target):
     """Only allow local absolute paths, to avoid an open redirect."""
     if target and target.startswith("/") and not target.startswith(("//", "/\\")):
@@ -62,6 +68,7 @@ def init_app(app):
     app.register_blueprint(bp)
     app.jinja_env.filters["datetime_local"] = datetime_local
     app.jinja_env.filters["date_local"] = date_local
+    app.jinja_env.filters["time_local"] = time_local
 
     @app.context_processor
     def inject_language():

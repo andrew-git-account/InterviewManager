@@ -1,3 +1,72 @@
 {% extends "role_home.html" %}
 {% block heading_title %}{{ _("HR area") }}{% endblock %}
 {% block heading %}{{ _("HR area") }}{% endblock %}
+{% block extra %}
+  <section class="card" id="slot-search">
+    <h2>{{ _("Find a free interview slot") }}</h2>
+    {% if not areas or not levels %}
+      <p class="muted">{{ _("There are no areas or seniority levels yet. Ask an administrator to add them.") }}</p>
+    {% else %}
+      <form method="get" action="{{ url_for('main.hr_home') }}">
+        <div class="field{% if errors.name %} has-error{% endif %}">
+          <label for="name">{{ _("Candidate name") }}</label>
+          <input type="text" id="name" name="name" value="{{ values.name }}" maxlength="100" required>
+          {% if errors.name %}<span class="field-error" role="alert">{{ errors.name }}</span>{% endif %}
+        </div>
+        <div class="field{% if errors.area %} has-error{% endif %}">
+          <label for="area">{{ _("Area") }}</label>
+          <select id="area" name="area">
+            {% for area in areas %}
+              <option value="{{ area['id'] }}"{% if values.area == area['id']|string %} selected{% endif %}>{{ area | localized_name }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.area %}<span class="field-error" role="alert">{{ errors.area }}</span>{% endif %}
+        </div>
+        <div class="field{% if errors.seniority %} has-error{% endif %}">
+          <label for="seniority">{{ _("Seniority level") }}</label>
+          <select id="seniority" name="seniority">
+            {% for level in levels %}
+              <option value="{{ level['id'] }}"{% if values.seniority == level['id']|string %} selected{% endif %}>{{ level | localized_name }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.seniority %}<span class="field-error" role="alert">{{ errors.seniority }}</span>{% endif %}
+        </div>
+        <div class="field{% if errors.duration %} has-error{% endif %}">
+          <label for="duration">{{ _("Duration") }}</label>
+          <select id="duration" name="duration">
+            {% for minutes, label in durations %}
+              <option value="{{ minutes }}"{% if values.duration == minutes|string %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.duration %}<span class="field-error" role="alert">{{ errors.duration }}</span>{% endif %}
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn">{{ _("Find slots") }}</button>
+        </div>
+      </form>
+    {% endif %}
+  </section>
+  {% if found is not none %}
+    <section class="card" id="slot-results">
+      <h2>{{ _("Free slots") }}</h2>
+      {% if found %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{{ _("Date") }}</th>
+                <th>{{ _("Time") }}</th>
+                <th>{{ _("Interviewer") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% include "_slot_rows.html" %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted">{{ _("No free slots found for this area, seniority level and duration.") }}</p>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}
