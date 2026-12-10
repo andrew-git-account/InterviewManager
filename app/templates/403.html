@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ _("Access denied") }} - {{ super() }}{% endblock %}
 {% block content %}
-  <h1>{{ _("Access denied") }}</h1>
-  <p>{{ _("You do not have permission to view this page.") }}</p>
-  {% if current_user %}
-    <p><a href="{{ url_for('main.index') }}">{{ _("Back to your home page") }}</a></p>
-  {% else %}
-    <p><a href="{{ url_for('auth.login') }}">{{ _("Log in") }}</a></p>
-  {% endif %}
+  <div class="card error-page">
+    <p class="error-code">403</p>
+    <h1>{{ _("Access denied") }}</h1>
+    <p class="muted">{{ _("You do not have permission to view this page.") }}</p>
+    {% if current_user %}
+      <a class="btn" href="{{ url_for('main.index') }}">{{ _("Back to your home page") }}</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('auth.login') }}">{{ _("Log in") }}</a>
+    {% endif %}
+  </div>
 {% endblock %}

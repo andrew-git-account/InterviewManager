@@ -1,0 +1,570 @@
+/*
+ * Interview Manager styles.
+ * Palette taken from primaris.eu: magenta accent #d10077, near-black text #212529, light grey
+ * lines #dcdfe4 / #eaedf2, plus the site's blue and teal for role colors.
+ * Fonts: Montserrat for headings and Open Sans for text when installed; no web fonts are loaded.
+ */
+
+:root {
+  --brand: #d10077;
+  --brand-dark: #a8005f;
+  --brand-soft: #fbe6f1;
+  --plum: #2b1030;
+
+  --ink: #212529;
+  --muted: #6c757d;
+  --line: #dcdfe4;
+  --line-soft: #eaedf2;
+  --page: #f6f7fb;
+  --card: #ffffff;
+
+  --admin: #a8005f;
+  --admin-soft: #fbe6f1;
+  --interviewer: #0b7a5a;
+  --interviewer-soft: #ddf5ec;
+  --hr: #0a58ca;
+  --hr-soft: #e1eeff;
+
+  --success: #1e7e34;
+  --success-soft: #e6f5ea;
+  --danger: #c82333;
+  --danger-soft: #fdeaec;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(33, 37, 41, 0.06), 0 4px 14px rgba(33, 37, 41, 0.06);
+
+  --font-text: "Open Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-heading: "Montserrat", "Open Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background: var(--brand);
+}
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+
+a {
+  color: var(--brand);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(209, 0, 119, 0.45);
+  outline-offset: 2px;
+}
+
+/* ---- Header ---------------------------------------------------------------------------- */
+
+.site-header {
+  background: linear-gradient(100deg, var(--plum) 0%, #7a0a55 55%, var(--brand) 100%);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(43, 16, 48, 0.25);
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: #fff;
+}
+
+.header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lang a,
+.lang strong {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.lang a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.lang a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.lang strong {
+  background: #fff;
+  color: var(--brand);
+}
+
+.user {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.user-name {
+  font-weight: 600;
+}
+
+.user form {
+  margin: 0;
+}
+
+/* ---- Layout ---------------------------------------------------------------------------- */
+
+main {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link::before {
+  content: "\2190\00a0";
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---- Flash messages -------------------------------------------------------------------- */
+
+.flash {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  border-left-width: 5px;
+  font-weight: 600;
+}
+
+.flash-success {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.flash-error {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---- Badges ---------------------------------------------------------------------------- */
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.badge-admin {
+  background: var(--admin-soft);
+  color: var(--admin);
+}
+
+.badge-interviewer {
+  background: var(--interviewer-soft);
+  color: var(--interviewer);
+}
+
+.badge-hr {
+  background: var(--hr-soft);
+  color: var(--hr);
+}
+
+/* ---- Buttons --------------------------------------------------------------------------- */
+
+button,
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--brand);
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--brand);
+}
+
+.btn-outline:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.site-header button {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+
+.site-header button:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--brand);
+}
+
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+
+/* ---- Forms ----------------------------------------------------------------------------- */
+
+.field {
+  margin: 0 0 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--brand);
+  outline: 3px solid rgba(209, 0, 119, 0.2);
+  outline-offset: 0;
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.has-error input[type="text"],
+.has-error select {
+  border-color: var(--danger);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ---- Tables ---------------------------------------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+}
+
+tbody tr:hover {
+  background: #fcf3f8;
+}
+
+td.actions,
+th.actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+td.actions > * + * {
+  margin-left: 0.4rem;
+}
+
+/* ---- Login: user cards ----------------------------------------------------------------- */
+
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user-grid form {
+  margin: 0;
+}
+
+button.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--brand);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+
+button.user-card:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--ink);
+}
+
+button.user-card.role-interviewer {
+  border-left-color: var(--interviewer);
+}
+
+button.user-card.role-hr {
+  border-left-color: var(--hr);
+}
+
+.user-card-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* ---- Home pages: navigation tiles ------------------------------------------------------ */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tiles a {
+  display: block;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--brand);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tiles a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(209, 0, 119, 0.18);
+  color: var(--brand-dark);
+}
+
+/* ---- Error page ------------------------------------------------------------------------ */
+
+.error-page {
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.error-page h1::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.error-code {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand);
+}
+
+/* ---- Small screens --------------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .header-inner,
+  .header-right {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 1.1rem;
+  }
+
+  td.actions > * + * {
+    margin-left: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

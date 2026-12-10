@@ -20,9 +20,13 @@ def test_login_page_lists_all_users_with_roles(client, make_user):
     make_user("Ewa Interviewer", "interviewer")
     make_user("Jan HR", "hr")
     html = client.get("/login").get_data(as_text=True)
-    assert "Admin (Administrator)" in html
-    assert "Ewa Interviewer (Prowadzący rozmowę)" in html
-    assert "Jan HR (Przedstawiciel HR)" in html
+    for name, role, label in [
+        ("Admin", "admin", "Administrator"),
+        ("Ewa Interviewer", "interviewer", "Prowadzący rozmowę"),
+        ("Jan HR", "hr", "Przedstawiciel HR"),
+    ]:
+        assert f'<span class="user-card-name">{name}</span>' in html
+        assert f'<span class="badge badge-{role}">{label}</span>' in html
 
 
 def test_login_page_has_language_switcher_and_works_signed_out(client):
@@ -36,7 +40,8 @@ def test_login_page_has_language_switcher_and_works_signed_out(client):
 
 def test_login_page_shows_user_roles_in_english(client):
     client.get("/lang/en")
-    assert "Admin (Admin)" in client.get("/login").get_data(as_text=True)
+    html = client.get("/login").get_data(as_text=True)
+    assert '<span class="badge badge-admin">Admin</span>' in html
 
 
 # --- signing in ---------------------------------------------------------------------------
@@ -198,3 +203,10 @@ def test_current_user_is_available_in_request_context(app, client, sign_in):
     with client:
         client.get("/admin")
         assert session["user_id"] == user_id
+
+
+def test_stylesheet_is_served_without_signing_in(client):
+    response = client.get("/static/style.css")
+    assert response.status_code == 200
+    assert response.mimetype == "text/css"
+    assert b"--brand: #d10077" in response.data

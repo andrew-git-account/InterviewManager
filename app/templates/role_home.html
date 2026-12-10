@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 {% block title %}{% block heading_title %}{% endblock %} - {{ super() }}{% endblock %}
 {% block content %}
-  <h1>{% block heading %}{% endblock %}</h1>
-  <p>{{ _("Signed in as %(name)s (%(role)s).", name=current_user["name"], role=role_labels[current_user["role"]]) }}</p>
-  <nav id="role-nav" aria-label="{{ _('Navigation') }}">
-    {% block nav %}{% endblock %}
-  </nav>
+  <div class="card">
+    <h1>{% block heading %}{% endblock %}</h1>
+    <p class="muted">{{ _("Signed in as %(name)s (%(role)s).", name=current_user["name"], role=role_labels[current_user["role"]]) }}</p>
+    <nav id="role-nav" aria-label="{{ _('Navigation') }}">
+      {% block nav %}{% endblock %}
+    </nav>
+  </div>
 {% endblock %}

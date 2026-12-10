@@ -36,9 +36,9 @@ Work follows the SDLC plugin (https://github.com/andrew-git-account/sdlc-plugin)
 - `/sdlc:list [active|done|all]` — list stories and their status
 - `/sdlc:done <SP number>` — close a story after it is implemented and tested (status `In Testing`). It moves the file to `backlog/done/` and commits and pushes.
 
-**Last SP number: 008**
+**Last SP number: 009**
 
-Implement against a backlog requirement rather than ad hoc, and drive status changes through these skills rather than editing backlog files by hand.
+**Rule: no change without a story.** Before changing anything in the repository (code, templates, styles, tests, configuration, dependencies, behavior-relevant documentation), a backlog story must cover it. If none does, create one with `/sdlc:create-requirement` and verify it with `/sdlc:verify-requirement` first, then implement. This applies to small fixes, refactors and visual tweaks too. Do not implement first and write the story afterwards; if asked to make a change with no story, create the story first. Drive status changes through the skills rather than editing backlog files by hand.
 
 ## Commands
 
@@ -72,5 +72,6 @@ Translation catalogs (`pybabel` from the venv; catalogs live in `app/translation
 - Auth (`app/auth.py`): no passwords. `POST /login` stores only `user_id` in Flask's signed session cookie (`SameSite=Lax`); `POST /logout` clears it. Two `before_request` hooks load `g.user` (a session pointing at a deleted user is cleared) and redirect signed-out visitors to `/login`, except endpoints in `PUBLIC_ENDPOINTS` (login, `/lang/<code>`, static): add a new endpoint there only if it must be reachable signed out. Protect pages with `@role_required("admin")` (HTTP 403, translated page). Role home pages `/admin`, `/interviewer`, `/hr` extend `role_home.html`, whose `nav` block is where later stories add navigation. `SECRET_KEY` comes from the environment or a random key persisted in `instance/secret_key`.
 - Admin lists (`app/admin.py`): areas and seniority levels are two instances of one generic handler set, described by the `KINDS` dict (URL slug, table, lazy labels). Each item stores `name_en` and `name_pl`; show it with the `localized_name` filter. Duplicates are checked in Python (trimmed, `casefold`, per language), because SQLite `NOCASE` is ASCII-only. Seniority levels are ordered by `sort_order` and seeded only when their table is first created (so deleted levels do not return).
 - Referencing areas or seniority levels: any later table that points at them (interviewer qualifications, interviews) must declare a `FOREIGN KEY` to `areas(id)` / `seniority_levels(id)` with the default NO ACTION. The delete screens catch the resulting `IntegrityError` to refuse deleting an item in use and need no other change.
+- Styling: one hand-written stylesheet, `app/static/style.css`, no build step and no external assets (no web fonts or CDNs). All colors are CSS variables at the top; the palette comes from primaris.eu (magenta `--brand: #d10077`, text `#212529`, grey lines) plus teal and blue for the interviewer and HR role colors. Use the existing classes (`card`, `btn` / `btn-outline` / `btn-danger` / `btn-sm`, `badge badge-<role>`, `field` / `field-error`, `table-wrap`, `tiles`, `flash flash-<category>`) instead of inline styles or new colors. Some tests assert on markup (language switcher `<strong aria-current>`, `action="/logout"`, badge and card spans on the login page), so update them together with the templates.
 - Strings that are module-level constants (e.g. role labels) must use `lazy_gettext` imported as `_`, so the extractor finds them and they translate per request.
 - Routes live in blueprints (`app/routes.py`), templates extend `app/templates/base.html`.

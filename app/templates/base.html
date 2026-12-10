@@ -3,29 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d10077">
   <title>{% block title %}{{ _("Interview Manager") }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header>
-    <strong>{{ _("Interview Manager") }}</strong>
-    <nav aria-label="{{ _('Language') }}">
-      {% for code in languages %}
-        {% if code == current_lang %}
-          <strong aria-current="true">{{ code | upper }}</strong>
-        {% else %}
-          <a href="{{ url_for('i18n.set_language', code=code, next=request.full_path.rstrip('?')) }}">{{ code | upper }}</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">{{ _("Interview Manager") }}</a>
+      <div class="header-right">
+        <nav class="lang" aria-label="{{ _('Language') }}">
+          {% for code in languages %}
+            {% if code == current_lang %}
+              <strong aria-current="true">{{ code | upper }}</strong>
+            {% else %}
+              <a href="{{ url_for('i18n.set_language', code=code, next=request.full_path.rstrip('?')) }}">{{ code | upper }}</a>
+            {% endif %}
+          {% endfor %}
+        </nav>
+        {% if current_user %}
+          <div id="user-info" class="user">
+            <span class="badge badge-{{ current_user['role'] }}">{{ role_labels[current_user["role"]] }}</span>
+            <span class="user-name">{{ current_user["name"] }}</span>
+            <form method="post" action="{{ url_for('auth.logout') }}">
+              <button type="submit" class="btn-sm">{{ _("Log out") }}</button>
+            </form>
+          </div>
         {% endif %}
-        {% if not loop.last %}|{% endif %}
-      {% endfor %}
-    </nav>
-    {% if current_user %}
-      <div id="user-info">
-        <span>{{ current_user["name"] }} ({{ role_labels[current_user["role"]] }})</span>
-        <form method="post" action="{{ url_for('auth.logout') }}" style="display:inline">
-          <button type="submit">{{ _("Log out") }}</button>
-        </form>
       </div>
-    {% endif %}
+    </div>
   </header>
   <main>
     {% with messages = get_flashed_messages(with_categories=true) %}
