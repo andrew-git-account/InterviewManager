@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 02:06+0100\n"
+"POT-Creation-Date: 2026-12-10 02:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -91,7 +91,7 @@ msgstr ""
 msgid "Polish name is required."
 msgstr ""
 
-#: app/admin.py:91 app/slots.py:102 app/users.py:70
+#: app/admin.py:91 app/slots.py:115 app/users.py:70
 #, python-format
 msgid "Name must be at most %(max)d characters."
 msgstr ""
@@ -160,35 +160,46 @@ msgstr ""
 msgid "A window that has already started cannot be changed."
 msgstr ""
 
-#: app/slots.py:39
-msgid "30 minutes"
+#: app/interviews.py:35
+#, python-format
+msgid ""
+"Interview booked: %(candidate)s with %(interviewer)s on %(date)s, "
+"%(start)s – %(end)s (%(duration)s)."
+msgstr ""
+
+#: app/interviews.py:88
+msgid "That time is no longer available. Please choose another."
 msgstr ""
 
 #: app/slots.py:40
-msgid "1 hour"
+msgid "30 minutes"
 msgstr ""
 
 #: app/slots.py:41
-msgid "1 hour 30 minutes"
+msgid "1 hour"
 msgstr ""
 
 #: app/slots.py:42
+msgid "1 hour 30 minutes"
+msgstr ""
+
+#: app/slots.py:43
 msgid "2 hours"
 msgstr ""
 
-#: app/slots.py:100 app/users.py:68
+#: app/slots.py:113 app/users.py:68
 msgid "Name is required."
 msgstr ""
 
-#: app/slots.py:104
+#: app/slots.py:117
 msgid "Select an area."
 msgstr ""
 
-#: app/slots.py:106
+#: app/slots.py:119
 msgid "Select a seniority level."
 msgstr ""
 
-#: app/slots.py:108
+#: app/slots.py:121
 msgid "Select a duration."
 msgstr ""
 
@@ -267,6 +278,10 @@ msgstr ""
 msgid "Name (Polish)"
 msgstr ""
 
+#: app/templates/_slot_rows.html:14
+msgid "Book"
+msgstr ""
+
 #: app/templates/_user_fields.html:2 app/templates/admin_catalog_list.html:13
 #: app/templates/admin_users.html:12
 msgid "Name"
@@ -300,6 +315,7 @@ msgid "Back to administration"
 msgstr ""
 
 #: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15
+#: app/templates/hr.html:60
 msgid "Actions"
 msgstr ""
 
@@ -409,7 +425,7 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: app/templates/hr.html:68
+#: app/templates/hr.html:69
 msgid "No free slots found for this area, seniority level and duration."
 msgstr ""
 

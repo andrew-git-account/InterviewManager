@@ -152,7 +152,7 @@ def _window_json(db, window_id) -> dict:
     }
 
 
-def _transaction(db, work):
+def transaction(db, work):
     """Run ``work`` holding the write lock, so concurrent edits cannot interleave."""
     db.execute("BEGIN IMMEDIATE")
     try:
@@ -207,7 +207,7 @@ def list_windows():
 def create_window():
     start, end = _body()
     db = get_db()
-    window_id = _transaction(db, lambda: _store_merged(db, to_utc_text(start), to_utc_text(end)))
+    window_id = transaction(db, lambda: _store_merged(db, to_utc_text(start), to_utc_text(end)))
     return jsonify(_window_json(db, window_id)), 201
 
 
@@ -223,7 +223,7 @@ def update_window(window_id):
         db.execute("DELETE FROM availability_windows WHERE id = ?", (window_id,))
         return _store_merged(db, to_utc_text(start), to_utc_text(end))
 
-    return jsonify(_window_json(db, _transaction(db, work)))
+    return jsonify(_window_json(db, transaction(db, work)))
 
 
 @bp.delete("/<int:window_id>")
@@ -236,7 +236,7 @@ def delete_window(window_id):
             raise Refused(_("A window that has already started cannot be changed."))
         db.execute("DELETE FROM availability_windows WHERE id = ?", (window_id,))
 
-    _transaction(db, work)
+    transaction(db, work)
     return "", 204
 
 

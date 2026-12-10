@@ -70,7 +70,10 @@ def rows(response):
         return []
     body = html.split('id="slot-results"')[1]
     found = re.findall(
-        r"<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>", body, re.S
+        r"<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*"
+        r'(?:<td class="actions">.*?</td>\s*)?</tr>',
+        body,
+        re.S,
     )
     return [(day, time.replace("&ndash;", "–"), who) for day, time, who in found]
 

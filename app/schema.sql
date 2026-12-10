@@ -50,3 +50,20 @@ CREATE TABLE IF NOT EXISTS availability_windows (
 );
 
 CREATE INDEX IF NOT EXISTS idx_availability_user_start ON availability_windows (user_id, start_utc);
+
+-- Booked interviews (SP-011). Every reference uses the default NO ACTION, so a user, area or
+-- seniority level that an interview points at cannot be deleted (SP-002 and SP-003 rely on the
+-- IntegrityError). The duration is end_utc - start_utc.
+CREATE TABLE IF NOT EXISTS interviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    candidate_name TEXT NOT NULL,
+    interviewer_id INTEGER NOT NULL REFERENCES users(id),
+    booked_by_id INTEGER NOT NULL REFERENCES users(id),
+    area_id INTEGER NOT NULL REFERENCES areas(id),
+    seniority_id INTEGER NOT NULL REFERENCES seniority_levels(id),
+    start_utc TEXT NOT NULL,
+    end_utc TEXT NOT NULL,
+    CHECK (end_utc > start_utc)
+);
+
+CREATE INDEX IF NOT EXISTS idx_interviews_interviewer_start ON interviews (interviewer_id, start_utc);

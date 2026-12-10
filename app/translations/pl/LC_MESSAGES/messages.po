@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 02:06+0100\n"
+"POT-Creation-Date: 2026-12-10 02:20+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -92,7 +92,7 @@ msgstr "Nazwa angielska jest wymagana."
 msgid "Polish name is required."
 msgstr "Nazwa polska jest wymagana."
 
-#: app/admin.py:91 app/slots.py:102 app/users.py:70
+#: app/admin.py:91 app/slots.py:115 app/users.py:70
 #, python-format
 msgid "Name must be at most %(max)d characters."
 msgstr "Nazwa może mieć co najwyżej %(max)d znaków."
@@ -161,35 +161,48 @@ msgstr "To okno dostępności nie istnieje."
 msgid "A window that has already started cannot be changed."
 msgstr "Okna, które już się rozpoczęło, nie można zmienić."
 
-#: app/slots.py:39
+#: app/interviews.py:35
+#, python-format
+msgid ""
+"Interview booked: %(candidate)s with %(interviewer)s on %(date)s, %(start)s – %(end)s "
+"(%(duration)s)."
+msgstr ""
+"Zarezerwowano rozmowę: %(candidate)s z osobą prowadzącą %(interviewer)s, %(date)s, %(start)s – "
+"%(end)s (%(duration)s)."
+
+#: app/interviews.py:88
+msgid "That time is no longer available. Please choose another."
+msgstr "Ten termin nie jest już dostępny. Wybierz inny."
+
+#: app/slots.py:40
 msgid "30 minutes"
 msgstr "30 minut"
 
-#: app/slots.py:40
+#: app/slots.py:41
 msgid "1 hour"
 msgstr "1 godzina"
 
-#: app/slots.py:41
+#: app/slots.py:42
 msgid "1 hour 30 minutes"
 msgstr "1,5 godziny"
 
-#: app/slots.py:42
+#: app/slots.py:43
 msgid "2 hours"
 msgstr "2 godziny"
 
-#: app/slots.py:100 app/users.py:68
+#: app/slots.py:113 app/users.py:68
 msgid "Name is required."
 msgstr "Nazwa jest wymagana."
 
-#: app/slots.py:104
+#: app/slots.py:117
 msgid "Select an area."
 msgstr "Wybierz obszar."
 
-#: app/slots.py:106
+#: app/slots.py:119
 msgid "Select a seniority level."
 msgstr "Wybierz poziom doświadczenia."
 
-#: app/slots.py:108
+#: app/slots.py:121
 msgid "Select a duration."
 msgstr "Wybierz czas trwania."
 
@@ -269,6 +282,10 @@ msgstr "Nazwa (angielska)"
 msgid "Name (Polish)"
 msgstr "Nazwa (polska)"
 
+#: app/templates/_slot_rows.html:14
+msgid "Book"
+msgstr "Zarezerwuj"
+
 #: app/templates/_user_fields.html:2 app/templates/admin_catalog_list.html:13
 #: app/templates/admin_users.html:12
 msgid "Name"
@@ -301,7 +318,7 @@ msgstr "Anuluj"
 msgid "Back to administration"
 msgstr "Wróć do administracji"
 
-#: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15
+#: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15 app/templates/hr.html:60
 msgid "Actions"
 msgstr "Działania"
 
@@ -409,7 +426,7 @@ msgstr "Data"
 msgid "Time"
 msgstr "Godzina"
 
-#: app/templates/hr.html:68
+#: app/templates/hr.html:69
 msgid "No free slots found for this area, seniority level and duration."
 msgstr "Nie znaleziono wolnych terminów dla tego obszaru, poziomu doświadczenia i czasu trwania."
 

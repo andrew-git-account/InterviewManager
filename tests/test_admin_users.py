@@ -323,14 +323,14 @@ def test_interviewer_with_windows_or_interviews_keeps_role(client, admin, sql, i
 
 
 def test_any_foreign_key_to_users_counts_even_with_other_names(client, admin, sql, interviewer):
-    simulate_windows_table(sql, interviewer, table="interviews", column="booked_for")
+    simulate_windows_table(sql, interviewer, table="later_interviews", column="booked_for")
     assert change_role(client, interviewer, "Ewa", "hr").status_code == 400
 
 
 def test_role_change_is_not_blocked_for_non_interviewers_with_references(client, admin, sql):
     add_user(client, "Jan", "hr")
     uid = user_id(sql, "Jan")
-    simulate_windows_table(sql, uid, table="interviews", column="booked_by")
+    simulate_windows_table(sql, uid, table="later_interviews", column="booked_by")
     assert change_role(client, uid, "Jan", "admin").status_code == 302
 
 
@@ -413,7 +413,7 @@ def test_user_with_windows_or_interviews_cannot_be_deleted(
 def test_hr_user_referenced_by_a_later_table_cannot_be_deleted(client, admin, sql):
     add_user(client, "Jan", "hr")
     uid = user_id(sql, "Jan")
-    simulate_windows_table(sql, uid, table="interviews", column="booked_by")
+    simulate_windows_table(sql, uid, table="later_interviews", column="booked_by")
     client.post(f"/admin/users/{uid}/delete")
     assert sql("SELECT COUNT(*) FROM users WHERE id = ?", (uid,)) == [(1,)]
 

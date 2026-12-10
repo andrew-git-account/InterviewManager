@@ -3,5 +3,16 @@
     <td>{{ slot.start | date_local }}</td>
     <td>{{ slot.start | time_local }} &ndash; {{ slot.end | time_local }}</td>
     <td>{{ slot.interviewer_name }}</td>
+    <td class="actions">
+      <form class="inline-form" method="post" action="{{ url_for('interviews.book') }}">
+        <input type="hidden" name="name" value="{{ values.name }}">
+        <input type="hidden" name="area" value="{{ values.area }}">
+        <input type="hidden" name="seniority" value="{{ values.seniority }}">
+        <input type="hidden" name="duration" value="{{ values.duration }}">
+        <input type="hidden" name="interviewer" value="{{ slot.interviewer_id }}">
+        <input type="hidden" name="start" value="{{ slot.start.strftime('%Y-%m-%dT%H:%M:%SZ') }}">
+        <button type="submit" class="btn btn-sm">{{ _("Book") }}</button>
+      </form>
+    </td>
   </tr>
 {% endfor %}

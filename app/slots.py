@@ -2,7 +2,8 @@
 
 A slot is a start time on the 30-minute clock grid (:00 or :30 in the configured zone) such that
 the whole interview fits inside one availability window of an interviewer who holds the exact
-(area, seniority) qualification. Booking comes later (SP-011), which also hides booked times.
+(area, seniority) qualification. Times taken by a booked interview of the same interviewer
+(SP-011) are left out.
 """
 
 from dataclasses import dataclass
@@ -68,12 +69,24 @@ def find_slots(db, area_id: int, seniority_id: int, minutes: int) -> list[Slot]:
         " WHERE q.area_id = ? AND q.seniority_id = ? AND w.end_utc > ?",
         (area_id, seniority_id, to_utc_text(now)),
     ).fetchall()
+    booked = {}
+    for row in db.execute(
+        "SELECT interviewer_id, start_utc, end_utc FROM interviews WHERE end_utc > ?",
+        (to_utc_text(now),),
+    ):
+        booked.setdefault(row["interviewer_id"], []).append(
+            (from_utc_text(row["start_utc"]), from_utc_text(row["end_utc"]))
+        )
     slots = []
     for row in rows:
+        taken = booked.get(row["id"], [])
         window_end = from_utc_text(row["end_utc"])
         start = _round_up_to_grid(max(from_utc_text(row["start_utc"]), now))
         while start < limit and start + length <= window_end:
-            slots.append(Slot(start, start + length, row["id"], row["name"]))
+            # An interview that ends exactly when the slot starts (or starts when it ends)
+            # does not block it.
+            if not any(begin < start + length and finish > start for begin, finish in taken):
+                slots.append(Slot(start, start + length, row["id"], row["name"]))
             start += STEP
     slots.sort(key=lambda slot: (slot.start, slot.interviewer_name.casefold(), slot.interviewer_id))
     return slots
