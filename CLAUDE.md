@@ -4,7 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-The repository has no code yet. This is a prototype of a browser-based application for managing an HR interview process. Update this file as soon as the project is scaffolded (run/lint/test commands, real structure).
+A prototype of a browser-based application for managing an HR interview process. The v1 scope is implemented (stories SP-001 to SP-012):
+
+- admin: areas, seniority levels, users and interviewer qualifications
+- interviewer: two-week availability calendar that also shows the interviews booked with them
+- HR: free-slot search, booking, and the list of scheduled interviews (also readable by admin)
+- Polish and English UI, user-picker login with role-based access
+
+Cancel and reschedule are out of scope for v1. The history of what was built is in `backlog/done/`; open stories are in `backlog/`.
 
 ## Stack (decided)
 
@@ -36,7 +43,7 @@ Work follows the SDLC plugin (https://github.com/andrew-git-account/sdlc-plugin)
 - `/sdlc:list [active|done|all]` — list stories and their status
 - `/sdlc:done <SP number>` — close a story after it is implemented and tested (status `In Testing`). It moves the file to `backlog/done/` and commits and pushes.
 
-**Last SP number: 012**
+**Last SP number: 013**
 
 **Rule: no change without a story.** Before changing anything in the repository (code, templates, styles, tests, configuration, dependencies, behavior-relevant documentation), a backlog story must cover it. If none does, create one with `/sdlc:create-requirement` and verify it with `/sdlc:verify-requirement` first, then implement. This applies to small fixes, refactors and visual tweaks too. Do not implement first and write the story afterwards; if asked to make a change with no story, create the story first. Drive status changes through the skills rather than editing backlog files by hand.
 
