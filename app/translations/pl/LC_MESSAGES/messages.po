@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 00:57+0100\n"
+"POT-Creation-Date: 2026-12-10 01:31+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -19,88 +19,89 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: app/admin.py:37 app/templates/admin.html:6
+#: app/admin.py:38 app/templates/admin.html:7 app/templates/admin_user_form.html:65
 msgid "Areas"
 msgstr "Obszary"
 
-#: app/admin.py:38
+#: app/admin.py:39
 msgid "Add area"
 msgstr "Dodaj obszar"
 
-#: app/admin.py:39
+#: app/admin.py:40
 msgid "Edit area"
 msgstr "Edytuj obszar"
 
-#: app/admin.py:40
+#: app/admin.py:41
 msgid "No areas defined yet."
 msgstr "Nie zdefiniowano jeszcze żadnych obszarów."
 
-#: app/admin.py:41
+#: app/admin.py:42
 msgid "Area added."
 msgstr "Dodano obszar."
 
-#: app/admin.py:42
+#: app/admin.py:43
 msgid "Area saved."
 msgstr "Zapisano obszar."
 
-#: app/admin.py:43
+#: app/admin.py:44
 msgid "Area deleted."
 msgstr "Usunięto obszar."
 
-#: app/admin.py:44
+#: app/admin.py:45
 msgid "This area is in use and cannot be deleted."
 msgstr "Ten obszar jest używany i nie można go usunąć."
 
-#: app/admin.py:50 app/templates/admin.html:7
+#: app/admin.py:51 app/templates/admin.html:8 app/templates/admin_user_form.html:50
+#: app/templates/admin_user_form.html:66
 msgid "Seniority levels"
 msgstr "Poziomy doświadczenia"
 
-#: app/admin.py:51
+#: app/admin.py:52
 msgid "Add seniority level"
 msgstr "Dodaj poziom doświadczenia"
 
-#: app/admin.py:52
+#: app/admin.py:53
 msgid "Edit seniority level"
 msgstr "Edytuj poziom doświadczenia"
 
-#: app/admin.py:53
+#: app/admin.py:54
 msgid "No seniority levels defined yet."
 msgstr "Nie zdefiniowano jeszcze poziomów doświadczenia."
 
-#: app/admin.py:54
+#: app/admin.py:55
 msgid "Seniority level added."
 msgstr "Dodano poziom doświadczenia."
 
-#: app/admin.py:55
+#: app/admin.py:56
 msgid "Seniority level saved."
 msgstr "Zapisano poziom doświadczenia."
 
-#: app/admin.py:56
+#: app/admin.py:57
 msgid "Seniority level deleted."
 msgstr "Usunięto poziom doświadczenia."
 
-#: app/admin.py:57
+#: app/admin.py:58
 msgid "This seniority level is in use and cannot be deleted."
 msgstr "Ten poziom doświadczenia jest używany i nie można go usunąć."
 
-#: app/admin.py:85
+#: app/admin.py:86
 msgid "English name is required."
 msgstr "Nazwa angielska jest wymagana."
 
-#: app/admin.py:87
+#: app/admin.py:88
 msgid "Polish name is required."
 msgstr "Nazwa polska jest wymagana."
 
-#: app/admin.py:90
+#: app/admin.py:91 app/users.py:70
 #, python-format
 msgid "Name must be at most %(max)d characters."
 msgstr "Nazwa może mieć co najwyżej %(max)d znaków."
 
-#: app/admin.py:96
+#: app/admin.py:97
 msgid "This English name already exists."
 msgstr "Ta nazwa angielska już istnieje."
 
-#: app/admin.py:99
+#: app/admin.py:100
 msgid "This Polish name already exists."
 msgstr "Ta nazwa polska już istnieje."
 
@@ -116,19 +117,75 @@ msgstr "Prowadzący rozmowę"
 msgid "HR representative"
 msgstr "Przedstawiciel HR"
 
-#: app/templates/403.html:2 app/templates/403.html:4
+#: app/users.py:68
+msgid "Name is required."
+msgstr "Nazwa jest wymagana."
+
+#: app/users.py:76
+msgid "A user with this name already exists."
+msgstr "Użytkownik o tej nazwie już istnieje."
+
+#: app/users.py:79
+msgid "Select a valid role."
+msgstr "Wybierz prawidłową rolę."
+
+#: app/users.py:82
+msgid "The last administrator cannot be given another role."
+msgstr "Ostatniemu administratorowi nie można zmienić roli."
+
+#: app/users.py:87
+msgid ""
+"This user has qualifications, availability windows or interviews, so the role cannot be changed "
+"from interviewer."
+msgstr ""
+"Ten użytkownik ma kwalifikacje, terminy dostępności lub rozmowy, więc nie można zmienić jego roli"
+" z osoby prowadzącej rozmowy."
+
+#: app/users.py:151
+msgid "User added."
+msgstr "Dodano użytkownika."
+
+#: app/users.py:180
+msgid "User saved."
+msgstr "Zapisano użytkownika."
+
+#: app/users.py:219
+msgid "You cannot delete your own account."
+msgstr "Nie możesz usunąć własnego konta."
+
+#: app/users.py:229
+msgid "This user has availability windows or interviews and cannot be deleted."
+msgstr "Ten użytkownik ma terminy dostępności lub rozmowy i nie można go usunąć."
+
+#: app/users.py:233
+msgid "User deleted."
+msgstr "Usunięto użytkownika."
+
+#: app/users.py:275
+msgid "Select an area and at least one seniority level."
+msgstr "Wybierz obszar i co najmniej jeden poziom doświadczenia."
+
+#: app/users.py:295
+msgid "Qualifications saved."
+msgstr "Zapisano kwalifikacje."
+
+#: app/users.py:311
+msgid "Qualifications removed."
+msgstr "Usunięto kwalifikacje."
+
+#: app/templates/403.html:2 app/templates/403.html:6
 msgid "Access denied"
 msgstr "Brak dostępu"
 
-#: app/templates/403.html:5
+#: app/templates/403.html:7
 msgid "You do not have permission to view this page."
 msgstr "Nie masz uprawnień do wyświetlenia tej strony."
 
-#: app/templates/403.html:7
+#: app/templates/403.html:9
 msgid "Back to your home page"
 msgstr "Wróć do swojej strony głównej"
 
-#: app/templates/403.html:9 app/templates/login.html:2 app/templates/login.html:4
+#: app/templates/403.html:11 app/templates/login.html:2 app/templates/login.html:5
 msgid "Log in"
 msgstr "Zaloguj się"
 
@@ -140,51 +197,101 @@ msgstr "Nazwa (angielska)"
 msgid "Name (Polish)"
 msgstr "Nazwa (polska)"
 
+#: app/templates/_user_fields.html:2 app/templates/admin_catalog_list.html:13
+#: app/templates/admin_users.html:12
+msgid "Name"
+msgstr "Nazwa"
+
+#: app/templates/_user_fields.html:7 app/templates/admin_users.html:13
+msgid "Role"
+msgstr "Rola"
+
 #: app/templates/admin.html:2 app/templates/admin.html:3
 msgid "Administration"
 msgstr "Administracja"
 
-#: app/templates/admin_catalog_form.html:8
+#: app/templates/admin.html:6 app/templates/admin_user_form.html:4 app/templates/admin_users.html:2
+#: app/templates/admin_users.html:7
+msgid "Users"
+msgstr "Użytkownicy"
+
+#: app/templates/admin_catalog_form.html:11 app/templates/admin_user_form.html:11
+#: app/templates/admin_user_form.html:59
 msgid "Save"
 msgstr "Zapisz"
 
-#: app/templates/admin_catalog_form.html:9
+#: app/templates/admin_catalog_form.html:12 app/templates/admin_user_form.html:12
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: app/templates/admin_catalog_list.html:4
+#: app/templates/admin_catalog_list.html:4 app/templates/admin_users.html:4
 msgid "Back to administration"
 msgstr "Wróć do administracji"
 
-#: app/templates/admin_catalog_list.html:11
-msgid "Name"
-msgstr "Nazwa"
-
-#: app/templates/admin_catalog_list.html:12
+#: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15
 msgid "Actions"
 msgstr "Działania"
 
-#: app/templates/admin_catalog_list.html:20
+#: app/templates/admin_catalog_list.html:22 app/templates/admin_user_form.html:25
+#: app/templates/admin_users.html:40
 msgid "Edit"
 msgstr "Edytuj"
 
-#: app/templates/admin_catalog_list.html:22
+#: app/templates/admin_catalog_list.html:24 app/templates/admin_users.html:43
 msgid "Delete"
 msgstr "Usuń"
 
-#: app/templates/admin_catalog_list.html:36
+#: app/templates/admin_catalog_list.html:42 app/templates/admin_users.html:59
 msgid "Add"
 msgstr "Dodaj"
 
-#: app/templates/base.html:6 app/templates/base.html:10
+#: app/templates/admin_user_form.html:2 app/templates/admin_user_form.html:7
+msgid "Edit user"
+msgstr "Edytuj użytkownika"
+
+#: app/templates/admin_user_form.html:19 app/templates/admin_users.html:14
+msgid "Qualifications"
+msgstr "Kwalifikacje"
+
+#: app/templates/admin_user_form.html:27
+msgid "Remove"
+msgstr "Usuń"
+
+#: app/templates/admin_user_form.html:33 app/templates/admin_users.html:33
+msgid "No qualifications yet."
+msgstr "Brak kwalifikacji."
+
+#: app/templates/admin_user_form.html:37
+msgid "Edit area qualifications"
+msgstr "Edytuj kwalifikacje obszaru"
+
+#: app/templates/admin_user_form.html:37
+msgid "Add area qualifications"
+msgstr "Dodaj kwalifikacje obszaru"
+
+#: app/templates/admin_user_form.html:40
+msgid "Area"
+msgstr "Obszar"
+
+#: app/templates/admin_user_form.html:63
+msgid "Qualifications need at least one area and one seniority level. Add them first:"
+msgstr ""
+"Kwalifikacje wymagają co najmniej jednego obszaru i jednego poziomu doświadczenia. Najpierw je "
+"dodaj:"
+
+#: app/templates/admin_users.html:55
+msgid "Add user"
+msgstr "Dodaj użytkownika"
+
+#: app/templates/base.html:7 app/templates/base.html:13
 msgid "Interview Manager"
 msgstr "Menedżer rozmów rekrutacyjnych"
 
-#: app/templates/base.html:11
+#: app/templates/base.html:15
 msgid "Language"
 msgstr "Język"
 
-#: app/templates/base.html:25
+#: app/templates/base.html:29
 msgid "Log out"
 msgstr "Wyloguj się"
 
@@ -196,16 +303,16 @@ msgstr "Panel HR"
 msgid "Interviewer area"
 msgstr "Panel prowadzącego"
 
-#: app/templates/login.html:5
+#: app/templates/login.html:6
 msgid "Select a user to continue."
 msgstr "Wybierz użytkownika, aby kontynuować."
 
-#: app/templates/role_home.html:5
+#: app/templates/role_home.html:6
 #, python-format
 msgid "Signed in as %(name)s (%(role)s)."
 msgstr "Zalogowano jako %(name)s (%(role)s)."
 
-#: app/templates/role_home.html:6
+#: app/templates/role_home.html:7
 msgid "Navigation"
 msgstr "Nawigacja"
 

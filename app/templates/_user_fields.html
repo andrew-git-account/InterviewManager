@@ -1,0 +1,14 @@
+<div class="field{% if errors.name %} has-error{% endif %}">
+  <label for="name">{{ _("Name") }}</label>
+  <input type="text" id="name" name="name" value="{{ values.name }}" maxlength="100" required>
+  {% if errors.name %}<span class="field-error" role="alert">{{ errors.name }}</span>{% endif %}
+</div>
+<div class="field{% if errors.role %} has-error{% endif %}">
+  <label for="role">{{ _("Role") }}</label>
+  <select id="role" name="role">
+    {% for role in roles %}
+      <option value="{{ role }}"{% if values.role == role %} selected{% endif %}>{{ role_labels[role] }}</option>
+    {% endfor %}
+  </select>
+  {% if errors.role %}<span class="field-error" role="alert">{{ errors.role }}</span>{% endif %}
+</div>

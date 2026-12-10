@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Edit user") }} - {{ super() }}{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('users.list_users') }}">{{ _("Users") }}</a>
+
+  <div class="card">
+    <h1>{{ _("Edit user") }}</h1>
+    <form method="post" action="{{ url_for('users.edit_user', user_id=user['id']) }}">
+      {% include "_user_fields.html" %}
+      <div class="form-actions">
+        <button type="submit">{{ _("Save") }}</button>
+        <a class="btn btn-outline" href="{{ url_for('users.list_users') }}">{{ _("Cancel") }}</a>
+      </div>
+    </form>
+  </div>
+
+  {% if user["role"] == "interviewer" %}
+    <div class="card" id="qualifications">
+      <h2>{{ _("Qualifications") }}</h2>
+      {% if groups %}
+        <ul class="qualification-list">
+          {% for group in groups %}
+            <li>
+              <span class="chip">{{ group.label }}</span>
+              <a class="btn btn-outline btn-sm" href="{{ url_for('users.edit_user', user_id=user['id'], area=group.area_id, _anchor='qualification-form') }}">{{ _("Edit") }}</a>
+              <form class="inline-form" method="post" action="{{ url_for('users.remove_area_qualifications', user_id=user['id'], area_id=group.area_id) }}">
+                <button type="submit" class="btn-danger btn-sm">{{ _("Remove") }}</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">{{ _("No qualifications yet.") }}</p>
+      {% endif %}
+
+      {% if areas and levels %}
+        <h3 id="qualification-form">{% if editing_area %}{{ _("Edit area qualifications") }}{% else %}{{ _("Add area qualifications") }}{% endif %}</h3>
+        <form method="post" action="{{ url_for('users.save_qualifications', user_id=user['id']) }}">
+          <div class="field">
+            <label for="area_id">{{ _("Area") }}</label>
+            <select id="area_id" name="area_id"
+                    data-base="{{ url_for('users.edit_user', user_id=user['id']) }}"
+                    onchange="window.location = this.dataset.base + '?area=' + this.value + '#qualification-form'">
+              {% for area in areas %}
+                <option value="{{ area['id'] }}"{% if area['id'] == selected_area_id %} selected{% endif %}>{{ area | localized_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend>{{ _("Seniority levels") }}</legend>
+            {% for level in levels %}
+              <label class="checkbox">
+                <input type="checkbox" name="seniority_id" value="{{ level['id'] }}"{% if level['id'] in ticked_level_ids %} checked{% endif %}>
+                {{ level | localized_name }}
+              </label>
+            {% endfor %}
+          </fieldset>
+          <div class="form-actions">
+            <button type="submit">{{ _("Save") }}</button>
+          </div>
+        </form>
+      {% else %}
+        <p class="muted">{{ _("Qualifications need at least one area and one seniority level. Add them first:") }}</p>
+        <ul>
+          {% if not areas %}<li><a href="{{ url_for('admin.list_items', slug='areas') }}">{{ _("Areas") }}</a></li>{% endif %}
+          {% if not levels %}<li><a href="{{ url_for('admin.list_items', slug='seniority-levels') }}">{{ _("Seniority levels") }}</a></li>{% endif %}
+        </ul>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,10 +1,11 @@
 import sqlite3
 from dataclasses import dataclass
 
-from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_babel import get_locale
 from flask_babel import lazy_gettext as _
 
+from .auth import require_admin
 from .db import get_db
 
 MAX_NAME_LENGTH = 100
@@ -100,7 +101,7 @@ def _validate(db, kind, name_en, name_pl, exclude_id=None):
     return {field: str(message) for field, message in errors.items()}
 
 
-def _list_items(db, kind):
+def list_catalog_items(db, kind):
     rows = db.execute(f"SELECT * FROM {kind.table}").fetchall()
     if kind.ordered:
         return sorted(rows, key=lambda row: row["sort_order"])
@@ -111,11 +112,7 @@ def _read_form():
     return request.form.get("name_en", "").strip(), request.form.get("name_pl", "").strip()
 
 
-@bp.before_request
-def require_admin():
-    # App-level hooks have already redirected signed-out visitors to the login page.
-    if g.user is None or g.user["role"] != "admin":
-        abort(403)
+bp.before_request(require_admin)
 
 
 @bp.route("/<slug>", methods=["GET", "POST"])
@@ -146,7 +143,7 @@ def list_items(slug):
     page = render_template(
         "admin_catalog_list.html",
         kind=kind,
-        items=_list_items(db, kind),
+        items=list_catalog_items(db, kind),
         errors=errors,
         values=values,
     )

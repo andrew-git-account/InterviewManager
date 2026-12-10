@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Users") }} - {{ super() }}{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('main.admin_home') }}">{{ _("Back to administration") }}</a>
+
+  <div class="card">
+    <h1>{{ _("Users") }}</h1>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ _("Name") }}</th>
+            <th>{{ _("Role") }}</th>
+            <th>{{ _("Qualifications") }}</th>
+            <th class="actions">{{ _("Actions") }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <td>{{ user["name"] }}</td>
+              <td><span class="badge badge-{{ user['role'] }}">{{ role_labels[user["role"]] }}</span></td>
+              <td>
+                {% if user["role"] == "interviewer" %}
+                  {% set user_qualifications = qualifications.get(user["id"], []) %}
+                  {% if user_qualifications %}
+                    <ul class="chips">
+                      {% for qualification in user_qualifications %}
+                        <li class="chip">{{ qualification.label }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% else %}
+                    <span class="muted">{{ _("No qualifications yet.") }}</span>
+                  {% endif %}
+                {% else %}
+                  <span class="muted">&mdash;</span>
+                {% endif %}
+              </td>
+              <td class="actions">
+                <a class="btn btn-outline btn-sm" href="{{ url_for('users.edit_user', user_id=user['id']) }}">{{ _("Edit") }}</a>
+                {% if user["id"] != current_user["id"] %}
+                  <form class="inline-form" method="post" action="{{ url_for('users.delete_user', user_id=user['id']) }}">
+                    <button type="submit" class="btn-danger btn-sm">{{ _("Delete") }}</button>
+                  </form>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>{{ _("Add user") }}</h2>
+    <form method="post" action="{{ url_for('users.list_users') }}">
+      {% include "_user_fields.html" %}
+      <div class="form-actions">
+        <button type="submit">{{ _("Add") }}</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

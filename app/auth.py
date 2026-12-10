@@ -40,6 +40,12 @@ def require_login():
     return None
 
 
+def require_admin():
+    """Blueprint-level guard for the admin screens; signed-out visitors never get this far."""
+    if g.user is None or g.user["role"] != "admin":
+        abort(403)
+
+
 def role_required(*roles):
     def decorator(view):
         @wraps(view)

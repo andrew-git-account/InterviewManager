@@ -19,3 +19,21 @@ CREATE TABLE IF NOT EXISTS seniority_levels (
     name_pl TEXT NOT NULL UNIQUE,
     sort_order INTEGER NOT NULL
 );
+
+-- What an interviewer can interview: one row per (area, seniority) pair. Deleting the user
+-- removes their rows; areas and seniority levels use the default NO ACTION, so an item that
+-- is in use cannot be deleted.
+CREATE TABLE IF NOT EXISTS interviewer_qualifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    area_id INTEGER NOT NULL REFERENCES areas(id),
+    seniority_id INTEGER NOT NULL REFERENCES seniority_levels(id),
+    UNIQUE (user_id, area_id, seniority_id)
+);
+
+-- Backstop for the case-insensitive name check done in Python (NOCASE covers ASCII only).
+CREATE UNIQUE INDEX IF NOT EXISTS idx_users_name_nocase ON users (name COLLATE NOCASE);
+
+-- Later tables that point at users (availability windows, interviews) must declare a FOREIGN
+-- KEY to users(id) with the default NO ACTION: deleting a user and changing an interviewer's
+-- role are refused while such rows exist, found by inspecting the schema (see app/users.py).
