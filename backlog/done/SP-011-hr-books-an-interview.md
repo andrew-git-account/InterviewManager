@@ -1,7 +1,7 @@
 # SP-011: HR books an interview
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 An HR representative selects one of the free slots found by the search (SP-005) and books the interview for the candidate. Cancel and reschedule are out of scope for this version.
@@ -27,4 +27,9 @@ An HR representative selects one of the free slots found by the search (SP-005) 
 Depends on SP-005. The booked interviews appear on the interviewer's calendar and protect their windows in SP-012, and in the HR list in SP-006. Candidate name only, no separate candidate record. The duration is stored as the interview's start and end instants (the duration is their difference), so the two cannot disagree. Booking re-runs the SP-005 search inside the transaction and accepts only a slot it returns, so search and booking always apply the same rules.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/interviews.py`: `POST /hr/book` (HR only) re-runs `slots.find_slots` inside `availability.transaction` (`BEGIN IMMEDIATE`) and inserts only a slot the search still returns, so a taken time cannot be double-booked; success and "no longer available" are flashed and redirected to the refreshed results.
+- `app/schema.sql`: `interviews` table (all references NO ACTION, so it also blocks deleting users, areas and levels in use); `app/slots.py` hides times overlapping a booked interview of the same interviewer.
+- `app/templates/_slot_rows.html`: a Book button per slot.
+- Tests: `tests/test_booking.py` (24 test functions, including the lock race); full suite 428 passing at the time.

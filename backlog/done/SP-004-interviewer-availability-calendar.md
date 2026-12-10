@@ -1,7 +1,7 @@
 # SP-004: Interviewer availability calendar
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 An interviewer sees a calendar for the next two weeks and marks, with the mouse, the time windows in which they can conduct interviews. This story covers creating, moving, resizing and deleting windows; showing booked interviews and protecting booked windows come later (SP-012).
@@ -31,4 +31,10 @@ An interviewer sees a calendar for the next two weeks and marks, with the mouse,
 Depends on SP-001, SP-007 and SP-008. This is the largest story; the JavaScript part is checked in the browser, the rules by automated tests of the endpoints. FullCalendar (MIT license) is downloaded once and committed under `app/static/vendor`; the download needs the project owner's approval when the story is implemented. The calendar is mouse-driven by design; no keyboard alternative in v1. Booked interviews on the calendar and the protection of booked windows are in SP-012, after booking exists (SP-011).
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/availability.py`: availability windows stored as UTC instants; JSON endpoints (list, create, move/resize, delete) that accept and return Warsaw wall-clock times; 30-minute steps, minimum 1 hour, one local day, within today to today+13, started windows locked; overlapping or touching windows merged in a `BEGIN IMMEDIATE` transaction; POST/PUT require `application/json`.
+- `app/clock.py`: single source of the current time (tests set a fixed `NOW`).
+- `app/static/availability.js` and vendored FullCalendar 6.1.22 (`app/static/vendor/fullcalendar`): fortnight calendar with drag-to-create, move, resize and a delete dialog; `app/templates/interviewer.html`; styles.
+- `app/schema.sql`: `availability_windows`.
+- Tests: `tests/test_availability.py`; full suite 338 passing at the time.

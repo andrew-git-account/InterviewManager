@@ -1,7 +1,7 @@
 # SP-003: Admin manages users and interviewer qualifications
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 The admin creates and manages users (interviewer, hr, admin) and defines for each interviewer which kinds of interviews they can conduct, as a set of (area, seniority) qualifications.
@@ -32,4 +32,10 @@ The admin creates and manages users (interviewer, hr, admin) and defines for eac
 Depends on SP-001, SP-002, SP-007 and SP-008. Decisions taken at verification: users are deleted only when unused (no deactivation in v1); user names are unique so the login list is unambiguous; the qualification table has foreign keys to `users`, `areas` and `seniority_levels`, and deleting a user cascades only to that user's qualifications. Validation messages and the delete-refusal pattern follow SP-002.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/users.py` (`/admin/users`): list, create, edit and delete users with role rules (no self-delete, the sole admin keeps the role, case-insensitive unique names); an interviewer's qualifications are (area, seniority) pairs.
+- `app/schema.sql`: `users` constraints and `interviewer_qualifications` (user FK `ON DELETE CASCADE`, area and level FKs NO ACTION).
+- Deleting a user, or changing an interviewer's role, is refused when any other table references the user (schema inspection), so later tables only declare a foreign key.
+- Templates `admin_users.html`, `admin_user_form.html`, `_user_fields.html`; styles.
+- Tests: `tests/test_admin_users.py` (67 test functions).

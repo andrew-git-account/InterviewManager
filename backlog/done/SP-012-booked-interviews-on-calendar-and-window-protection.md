@@ -1,7 +1,7 @@
 # SP-012: Booked interviews on the calendar and protection of booked windows
 
 **Priority**: Medium
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 The interviewer's calendar (SP-004) also shows the interviews that HR has booked for them (SP-011), and availability windows that hold a booked interview can no longer be changed in a way that would leave the interview outside the interviewer's availability.
@@ -23,4 +23,8 @@ The interviewer's calendar (SP-004) also shows the interviews that HR has booked
 Depends on SP-004 and SP-011. Split from the original SP-004 because bookings do not exist before SP-011. The protection is enforced on the server; the calendar only reflects the server's answer.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/availability.py`: `GET /interviewer/availability/interviews` lists the signed-in interviewer's own interviews; `_ensure_interviews_covered` runs after a move, resize or delete inside the same transaction and refuses (HTTP 400, rolled back, translated message naming the interview) a change that would leave an interview outside the union of the interviewer's windows.
+- `app/static/availability.js`, `app/templates/interviewer.html`, styles: interviews as blue read-only calendar entries rendered with text nodes only, plus a legend.
+- Tests: `tests/test_interview_calendar.py` (29 cases); full suite 457 passing at the time.

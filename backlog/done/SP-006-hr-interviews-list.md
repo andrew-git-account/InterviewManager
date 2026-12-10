@@ -1,7 +1,7 @@
 # SP-006: List of scheduled interviews
 
 **Priority**: Medium
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 HR representatives see a list of all scheduled interviews and can filter it. Admin can open the same list read-only.
@@ -27,4 +27,9 @@ HR representatives see a list of all scheduled interviews and can filter it. Adm
 Depends on SP-011 (interviews exist). Cancel and reschedule are not part of this version.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/interviews.py`: read-only `GET /interviews` for HR and admin; filters `date_from`, `date_to` (inclusive, local start date), `area`, `interviewer` validated in `parse_filters`, invalid input gives 400 with inline errors and no list; rows sorted by start, then interviewer, then id; `past` class when the interview has ended. Booking access moved from a blueprint guard to a per-view `role_required("hr")`.
+- `app/templates/interviews_list.html`, tiles in `hr.html` and `admin.html`, styles; `app/slots.py` `exists` made public.
+- Polish and English catalogs updated; pages added to `tests/test_i18n.py`.
+- Tests: `tests/test_interview_list.py` (71 cases); full suite 536 passing.

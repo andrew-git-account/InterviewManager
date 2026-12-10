@@ -1,7 +1,7 @@
 # SP-008: User-picker login and role-based access
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 Provide a login page where a visitor picks an existing user from a list (no password in this version), a logout, and access control by role (admin, interviewer, hr).
@@ -21,4 +21,8 @@ Provide a login page where a visitor picks an existing user from a list (no pass
 Depends on SP-001 and SP-007. No passwords in v1. Users are created by the admin (SP-003); until then only the seeded "Admin" exists.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/auth.py`: no passwords; `POST /login` stores only `user_id` in the signed session, `POST /logout` clears it; `before_request` hooks load `g.user` and redirect signed-out visitors to `/login`; `role_required` gives a translated 403 page.
+- Templates `login.html`, `403.html`, `role_home.html` and role home pages for admin, interviewer and HR; `app/config.py` secret key handling.
+- Tests: `tests/test_auth.py` (25 test functions); `tests/conftest.py` gains `make_user` and `sign_in`.

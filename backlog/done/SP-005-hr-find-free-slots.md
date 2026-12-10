@@ -1,7 +1,7 @@
 # SP-005: HR finds free interview slots
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 An HR representative provides the candidate's name, area, seniority and the interview duration, and sees the free slots of the interviewers who can conduct such an interview. Booking a slot is a separate story (SP-011).
@@ -31,4 +31,8 @@ An HR representative provides the candidate's name, area, seniority and the inte
 Depends on SP-001, SP-003, SP-004, SP-007 and SP-008. Results are plain slots without a Book action; SP-011 adds booking and removes already booked times from the results. The candidate name is part of the search form so that it can be carried into the booking. No upper limit on the number of results in v1. The tests use the same injectable "current time" as SP-004.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/slots.py`: `find_slots` and `parse_search`; start times on the :00/:30 grid inside availability windows of interviewers holding the exact (area, seniority) pair, not before now, within the 14-day range; sorted by start then interviewer name.
+- `app/routes.py`, `app/templates/hr.html`, `_slot_rows.html`: HR search form (GET) with inline validation errors and a results table; `app/i18n.py` gains the `time_local` filter.
+- Tests: `tests/test_slots.py`; full suite 382 passing at the time.

@@ -1,7 +1,7 @@
 # SP-010: Qualifications grouped by area with seniority checkboxes
 
 **Priority**: Medium
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 Change how an admin manages an interviewer's qualifications (SP-003): instead of adding one (area, seniority) pair at a time, the admin picks an area and ticks one or more seniority levels with checkboxes, and each assigned area can be edited. Qualifications are shown grouped by area as "Area (Level, Level)".
@@ -32,4 +32,8 @@ Change how an admin manages an interviewer's qualifications (SP-003): instead of
 Builds on SP-003 and SP-002. Decisions taken with the product owner: levels are listed in seniority-list order; the form always shows all areas, and the areas and levels already assigned are pre-selected and pre-ticked.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/users.py`: qualifications shown grouped per area as "Area (Level, Level)"; the edit page has one form (area select plus a checkbox per level) that saves the exact set for that area, `?area=<id>` preselects it, and changing the select reloads the form.
+- `app/templates/admin_user_form.html`, `admin_users.html`; styles.
+- Tests: grouped display and save-as-exact-set cases in `tests/test_admin_users.py`.

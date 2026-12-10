@@ -1,7 +1,7 @@
 # SP-002: Admin manages areas and seniority levels
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 The admin defines the interview areas (e.g. Java development, Business Analyst) and seniority levels (e.g. Senior, Regular, Junior) that are used for interviewer qualifications and candidate searches.
@@ -20,4 +20,9 @@ The admin defines the interview areas (e.g. Java development, Business Analyst) 
 Depends on SP-001, SP-007 and SP-008. Names are stored as data in both languages, not in gettext catalogs.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/admin.py`: generic handler set for areas and seniority levels (`KINDS`): list, add, edit, delete; names stored in English and Polish, case-insensitive duplicate checks in Python, deleting an item in use refused via the foreign-key `IntegrityError`.
+- `app/schema.sql`, `app/db.py`: `areas` and `seniority_levels` tables; levels seeded (Senior, Regular, Junior) only when their table is first created.
+- Templates: `admin_catalog_list.html`, `admin_catalog_form.html`, `_catalog_fields.html`; admin home tiles.
+- Tests: `tests/test_admin_catalogs.py` (35 test functions, parametrised over both kinds).

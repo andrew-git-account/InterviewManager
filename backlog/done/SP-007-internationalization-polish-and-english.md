@@ -1,7 +1,7 @@
 # SP-007: Internationalization (Polish and English)
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 Add multi-language support so every page can be shown in Polish (default) or English, with a language switcher and locale-aware date and time formatting.
@@ -19,4 +19,8 @@ Add multi-language support so every page can be shown in Polish (default) or Eng
 Depends on SP-001. Every later story must keep its own text complete in both languages. Admin-defined names (areas, seniority levels) are stored data and are handled in SP-002, not in the catalogs. Candidate and user names are never translated.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/i18n.py`: Flask-Babel with a cookie-based locale (`lang`, Polish default, `Accept-Language` ignored), `/lang/<code>?next=` with a local-path check, and the `datetime_local` / `date_local` filters in the configured time zone.
+- `app/templates/base.html`: EN | PL switcher on every page; `babel.cfg`, `app/translations/{pl,en}` catalogs (committed `.mo`); `requirements.txt` adds Flask-Babel.
+- Tests: `tests/test_i18n.py` fails on a missing or empty translation, a Polish string identical to English, or a stale `.mo`, and renders every page in both languages.

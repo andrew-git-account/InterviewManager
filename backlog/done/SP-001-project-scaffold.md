@@ -1,7 +1,7 @@
 # SP-001: Project scaffold
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 Set up the Flask + SQLite application skeleton with the project tooling, a database that is created and seeded on first start, and a base page layout. This is the foundation for all other stories.
@@ -19,4 +19,9 @@ Set up the Flask + SQLite application skeleton with the project tooling, a datab
 Stack: Flask, Jinja, SQLite. The user picker and role access are in SP-008, and the i18n framework in SP-007.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/__init__.py`, `app/config.py`, `app/db.py`, `app/schema.sql`: Flask app factory, fixed time zone (`Europe/Warsaw`), plain sqlite3 with one connection per request, schema run at every start, seeded Admin.
+- `app/routes.py`, `app/templates/base.html`: first blueprint and base layout.
+- `pyproject.toml`, `requirements.txt`, `.gitignore`: ruff and pytest configuration, dependencies (Flask, Flask-Babel, tzdata), ignored instance data.
+- Tests: `tests/test_scaffold.py`, `tests/conftest.py` (temporary database per test).

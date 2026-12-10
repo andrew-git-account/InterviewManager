@@ -1,7 +1,7 @@
 # SP-009: Visual styling with brand palette
 
 **Priority**: Medium
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 Give the application a consistent, colorful look based on the colors of https://primaris.eu/en/home, so it is pleasant to present to the Polish-speaking audience. This is a visual change only; no behavior changes.
@@ -22,4 +22,8 @@ Give the application a consistent, colorful look based on the colors of https://
 Only the colors and fonts of the reference page were taken; no logo or other branding. The change was made before this story was written, which is why the story is retroactive; CLAUDE.md now requires a story before any change. Checked by eye in the browser on desktop and phone sizes, in both languages; there is no automated visual test.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-10.
+
+- `app/static/style.css`: one hand-written stylesheet with the primaris.eu-based palette as CSS variables and reusable classes (card, btn, badge, field, table-wrap, tiles, flash); no build step, no external assets.
+- Templates restyled to use these classes; CLAUDE.md gains the styling notes and the no-change-without-story rule.
+- Tests that assert on markup were updated together with the templates.
