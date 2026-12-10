@@ -1,23 +1,34 @@
 # SP-004: Interviewer availability calendar
 
 **Priority**: High
-**Status**: Open
+**Status**: Ready
 
 ## Description
-An interviewer sees a calendar covering the next two weeks and marks, with the mouse, the time windows in which they can conduct interviews.
+An interviewer sees a calendar for the next two weeks and marks, with the mouse, the time windows in which they can conduct interviews. This story covers creating, moving, resizing and deleting windows; showing booked interviews and protecting booked windows come later (SP-012).
 
 ## Acceptance Criteria
-- [ ] The interviewer home page shows a time-grid calendar (FullCalendar) for the next 14 days, in the active language and the configured time zone.
-- [ ] Dragging across a time range creates an availability window; windows can be at any time of day (not limited to working hours), snap to 30-minute steps and are at least 1 hour long.
-- [ ] A window can be moved, resized or deleted with the mouse; changes are saved to the database and persist after reload.
-- [ ] Windows cannot be created in the past or beyond the two-week range; overlapping windows are merged or rejected with a clear message.
-- [ ] Windows that contain a booked interview cannot be deleted, and cannot be shrunk or moved so that the interview falls outside; the free parts can still be changed.
-- [ ] Booked interviews are shown on the calendar, visually distinct from availability, with the candidate name, time and duration.
-- [ ] An interviewer sees and edits only their own calendar.
-- [ ] All text, including calendar labels and day/month names, is available in EN and PL.
+**Calendar page**
+- [ ] The interviewer home page (`/interviewer`) shows a FullCalendar time-grid calendar of the 24 hours of each day on a 30-minute grid, with day and month names in the active language and times in the configured time zone.
+- [ ] The calendar covers 14 days, from today to today plus 13 days, shown as two pages of 7 days; the previous and next buttons switch between the two pages, and days outside the range cannot be reached or edited.
+- [ ] FullCalendar is served from the application itself (a vendored copy in `app/static`), not from a CDN.
+
+**Editing with the mouse**
+- [ ] Dragging across a time range on one day creates an availability window. A window is at least 1 hour long, starts and ends on a 30-minute step, stays within one day (00:00 to 24:00), does not start before the current time and lies inside the 14-day range.
+- [ ] A window can be moved to another time or day and resized by dragging its edges, under the same rules.
+- [ ] Clicking a window offers a Delete action that removes it.
+- [ ] Windows of the same interviewer that overlap or touch are merged into one window; the calendar then shows the merged window. This also applies when one of them has already started: the merged window keeps the earlier start.
+- [ ] A window that has already started cannot be moved, resized or deleted.
+- [ ] Every change is saved immediately and is still there after reloading the page. When the server refuses a change, the calendar returns to the previous state and shows the translated reason.
+
+**Server side**
+- [ ] JSON endpoints list the windows of a date range and create, update (move or resize) and delete a window. They work only for the signed-in interviewer and only on their own windows: other roles get 403, a signed-out visitor is redirected to login, and a window id of another user gives 404.
+- [ ] The server checks every rule above itself (30-minute step, minimum length, one day, not in the past, inside the range, already started); a violation returns HTTP 400 with a translated message and nothing is saved.
+- [ ] Windows are stored as UTC instants and converted to the configured time zone for display and for the day boundaries; a test with a fixed "current time" covers a day with a daylight-saving change.
+- [ ] The windows table has a foreign key to `users(id)` (default NO ACTION), so the SP-003 rules apply: a user with windows cannot be deleted, and an interviewer with windows cannot be given another role. A test proves both with real windows.
+- [ ] All text is available in EN and PL.
 
 ## Notes / Context
-Depends on SP-001 and SP-008. Interview booking itself is in SP-005; this story must display bookings once they exist. Server-side validation is required in addition to UI constraints.
+Depends on SP-001, SP-007 and SP-008. This is the largest story; the JavaScript part is checked in the browser, the rules by automated tests of the endpoints. FullCalendar (MIT license) is downloaded once and committed under `app/static/vendor`; the download needs the project owner's approval when the story is implemented. The calendar is mouse-driven by design; no keyboard alternative in v1. Booked interviews on the calendar and the protection of booked windows are in SP-012, after booking exists (SP-011).
 
 ## Implementation Notes
 _Filled in when the work is done, before moving to backlog/done/._

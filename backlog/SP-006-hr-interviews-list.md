@@ -1,22 +1,30 @@
-# SP-006: HR list of scheduled interviews
+# SP-006: List of scheduled interviews
 
 **Priority**: Medium
-**Status**: Open
+**Status**: Ready
 
 ## Description
-HR representatives see a list of all scheduled interviews and can filter it.
+HR representatives see a list of all scheduled interviews and can filter it. Admin can open the same list read-only.
 
 ## Acceptance Criteria
-- [ ] The list shows all interviews of all HR users: candidate name, area, seniority, interviewer, date, start-end time, duration, and who booked it.
-- [ ] Interviews are sorted by start time, upcoming first.
-- [ ] The list can be filtered by date range, area and interviewer; filters can be combined and cleared.
-- [ ] Area and seniority are shown in the active UI language; dates and times are formatted per language in the configured time zone.
-- [ ] An empty result shows a clear message.
-- [ ] Only HR (and admin, if agreed during verification) can open the page.
+**List**
+- [ ] The page lists all interviews booked by any HR user, one row each, with candidate name, area, seniority level (in the active language), interviewer, date, start and end time, duration and the HR user who booked it; dates and times are formatted for the active language in the configured time zone.
+- [ ] Interviews are sorted by start time, earliest first. Interviews that have already ended get the CSS class `past` and are shown in a muted style.
+- [ ] When there are no interviews, or none match the filters, a clear message is shown.
+
+**Filters**
+- [ ] The list can be filtered by date range, area and interviewer; the filters can be combined, are submitted with GET (so the filtered list can be reloaded), keep their values after submitting, and a Clear action removes them.
+- [ ] The date range refers to the interview's start date in the configured time zone; both the from and the to date are inclusive, and either can be left empty.
+- [ ] An invalid date, or a from date after the to date, shows an inline error and the unfiltered list is not shown as if it were filtered.
+- [ ] The area and interviewer filters list all areas and all users with the interviewer role.
+
+**Access**
+- [ ] HR and admin can open the page; the page has no create, change or delete actions, so it is read-only for both. Interviewers get 403 and a signed-out visitor is redirected to login.
+- [ ] Automated tests cover the columns, the sort order, each filter and their combinations, inclusive date boundaries, the `past` class (with a fixed "current time"), the empty states, the validation errors and the access rules.
 - [ ] All text is available in EN and PL.
 
 ## Notes / Context
-Depends on SP-005. No cancel or reschedule actions in this version.
+Depends on SP-011 (interviews exist). Cancel and reschedule are not part of this version.
 
 ## Implementation Notes
 _Filled in when the work is done, before moving to backlog/done/._
