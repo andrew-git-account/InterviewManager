@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 00:53+0100\n"
+"POT-Creation-Date: 2026-12-10 00:57+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,91 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#: app/admin.py:37 app/templates/admin.html:6
+msgid "Areas"
+msgstr ""
+
+#: app/admin.py:38
+msgid "Add area"
+msgstr ""
+
+#: app/admin.py:39
+msgid "Edit area"
+msgstr ""
+
+#: app/admin.py:40
+msgid "No areas defined yet."
+msgstr ""
+
+#: app/admin.py:41
+msgid "Area added."
+msgstr ""
+
+#: app/admin.py:42
+msgid "Area saved."
+msgstr ""
+
+#: app/admin.py:43
+msgid "Area deleted."
+msgstr ""
+
+#: app/admin.py:44
+msgid "This area is in use and cannot be deleted."
+msgstr ""
+
+#: app/admin.py:50 app/templates/admin.html:7
+msgid "Seniority levels"
+msgstr ""
+
+#: app/admin.py:51
+msgid "Add seniority level"
+msgstr ""
+
+#: app/admin.py:52
+msgid "Edit seniority level"
+msgstr ""
+
+#: app/admin.py:53
+msgid "No seniority levels defined yet."
+msgstr ""
+
+#: app/admin.py:54
+msgid "Seniority level added."
+msgstr ""
+
+#: app/admin.py:55
+msgid "Seniority level saved."
+msgstr ""
+
+#: app/admin.py:56
+msgid "Seniority level deleted."
+msgstr ""
+
+#: app/admin.py:57
+msgid "This seniority level is in use and cannot be deleted."
+msgstr ""
+
+#: app/admin.py:85
+msgid "English name is required."
+msgstr ""
+
+#: app/admin.py:87
+msgid "Polish name is required."
+msgstr ""
+
+#: app/admin.py:90
+#, python-format
+msgid "Name must be at most %(max)d characters."
+msgstr ""
+
+#: app/admin.py:96
+msgid "This English name already exists."
+msgstr ""
+
+#: app/admin.py:99
+msgid "This Polish name already exists."
+msgstr ""
 
 #: app/auth.py:12
 msgid "Admin"
@@ -46,8 +131,48 @@ msgstr ""
 msgid "Log in"
 msgstr ""
 
+#: app/templates/_catalog_fields.html:2
+msgid "Name (English)"
+msgstr ""
+
+#: app/templates/_catalog_fields.html:7
+msgid "Name (Polish)"
+msgstr ""
+
 #: app/templates/admin.html:2 app/templates/admin.html:3
 msgid "Administration"
+msgstr ""
+
+#: app/templates/admin_catalog_form.html:8
+msgid "Save"
+msgstr ""
+
+#: app/templates/admin_catalog_form.html:9
+msgid "Cancel"
+msgstr ""
+
+#: app/templates/admin_catalog_list.html:4
+msgid "Back to administration"
+msgstr ""
+
+#: app/templates/admin_catalog_list.html:11
+msgid "Name"
+msgstr ""
+
+#: app/templates/admin_catalog_list.html:12
+msgid "Actions"
+msgstr ""
+
+#: app/templates/admin_catalog_list.html:20
+msgid "Edit"
+msgstr ""
+
+#: app/templates/admin_catalog_list.html:22
+msgid "Delete"
+msgstr ""
+
+#: app/templates/admin_catalog_list.html:36
+msgid "Add"
 msgstr ""
 
 #: app/templates/base.html:6 app/templates/base.html:10

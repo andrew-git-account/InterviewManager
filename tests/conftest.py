@@ -55,3 +55,20 @@ def sign_in(app, client, make_user):
         return user_id
 
     return _sign_in
+
+
+@pytest.fixture
+def sql(app):
+    """Run a statement against the test database (foreign keys on) and return its rows."""
+
+    def _sql(statement, params=()):
+        con = sqlite3.connect(app.config["DATABASE"])
+        con.execute("PRAGMA foreign_keys = ON")
+        try:
+            rows = con.execute(statement, params).fetchall()
+            con.commit()
+            return rows
+        finally:
+            con.close()
+
+    return _sql

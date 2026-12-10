@@ -1,3 +1,9 @@
 {% extends "role_home.html" %}
 {% block heading_title %}{{ _("Administration") }}{% endblock %}
 {% block heading %}{{ _("Administration") }}{% endblock %}
+{% block nav %}
+  <ul>
+    <li><a href="{{ url_for('admin.list_items', slug='areas') }}">{{ _("Areas") }}</a></li>
+    <li><a href="{{ url_for('admin.list_items', slug='seniority-levels') }}">{{ _("Seniority levels") }}</a></li>
+  </ul>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ kind.title }} - {{ super() }}{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('main.admin_home') }}">{{ _("Back to administration") }}</a></p>
+  <h1>{{ kind.title }}</h1>
+
+  {% if items %}
+    <table>
+      <thead>
+        <tr>
+          <th>{{ _("Name") }}</th>
+          <th>{{ _("Actions") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item | localized_name }}</td>
+            <td>
+              <a href="{{ url_for('admin.edit_item', slug=kind.slug, item_id=item['id']) }}">{{ _("Edit") }}</a>
+              <form method="post" action="{{ url_for('admin.delete_item', slug=kind.slug, item_id=item['id']) }}" style="display:inline">
+                <button type="submit">{{ _("Delete") }}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>{{ kind.empty }}</p>
+  {% endif %}
+
+  <h2>{{ kind.add_title }}</h2>
+  <form method="post" action="{{ url_for('admin.list_items', slug=kind.slug) }}">
+    {% include "_catalog_fields.html" %}
+    <button type="submit">{{ _("Add") }}</button>
+  </form>
+{% endblock %}

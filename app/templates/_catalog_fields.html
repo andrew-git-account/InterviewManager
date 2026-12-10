@@ -1,0 +1,10 @@
+<p>
+  <label for="name_en">{{ _("Name (English)") }}</label><br>
+  <input type="text" id="name_en" name="name_en" value="{{ values.name_en }}" maxlength="100" required>
+  {% if errors.name_en %}<br><span class="error" role="alert">{{ errors.name_en }}</span>{% endif %}
+</p>
+<p>
+  <label for="name_pl">{{ _("Name (Polish)") }}</label><br>
+  <input type="text" id="name_pl" name="name_pl" value="{{ values.name_pl }}" maxlength="100" required>
+  {% if errors.name_pl %}<br><span class="error" role="alert">{{ errors.name_pl }}</span>{% endif %}
+</p>

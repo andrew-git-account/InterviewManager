@@ -16,6 +16,9 @@ PAGES = [
     ("/interviewer", "interviewer"),
     ("/hr", "hr"),
     ("/admin", "hr"),  # the 403 page
+    ("/admin/areas", "admin"),
+    ("/admin/seniority-levels", "admin"),
+    ("/admin/seniority-levels/1/edit", "admin"),
 ]
 
 

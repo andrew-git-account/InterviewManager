@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 00:53+0100\n"
+"POT-Creation-Date: 2026-12-10 00:57+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -18,6 +18,91 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#: app/admin.py:37 app/templates/admin.html:6
+msgid "Areas"
+msgstr "Obszary"
+
+#: app/admin.py:38
+msgid "Add area"
+msgstr "Dodaj obszar"
+
+#: app/admin.py:39
+msgid "Edit area"
+msgstr "Edytuj obszar"
+
+#: app/admin.py:40
+msgid "No areas defined yet."
+msgstr "Nie zdefiniowano jeszcze żadnych obszarów."
+
+#: app/admin.py:41
+msgid "Area added."
+msgstr "Dodano obszar."
+
+#: app/admin.py:42
+msgid "Area saved."
+msgstr "Zapisano obszar."
+
+#: app/admin.py:43
+msgid "Area deleted."
+msgstr "Usunięto obszar."
+
+#: app/admin.py:44
+msgid "This area is in use and cannot be deleted."
+msgstr "Ten obszar jest używany i nie można go usunąć."
+
+#: app/admin.py:50 app/templates/admin.html:7
+msgid "Seniority levels"
+msgstr "Poziomy doświadczenia"
+
+#: app/admin.py:51
+msgid "Add seniority level"
+msgstr "Dodaj poziom doświadczenia"
+
+#: app/admin.py:52
+msgid "Edit seniority level"
+msgstr "Edytuj poziom doświadczenia"
+
+#: app/admin.py:53
+msgid "No seniority levels defined yet."
+msgstr "Nie zdefiniowano jeszcze poziomów doświadczenia."
+
+#: app/admin.py:54
+msgid "Seniority level added."
+msgstr "Dodano poziom doświadczenia."
+
+#: app/admin.py:55
+msgid "Seniority level saved."
+msgstr "Zapisano poziom doświadczenia."
+
+#: app/admin.py:56
+msgid "Seniority level deleted."
+msgstr "Usunięto poziom doświadczenia."
+
+#: app/admin.py:57
+msgid "This seniority level is in use and cannot be deleted."
+msgstr "Ten poziom doświadczenia jest używany i nie można go usunąć."
+
+#: app/admin.py:85
+msgid "English name is required."
+msgstr "Nazwa angielska jest wymagana."
+
+#: app/admin.py:87
+msgid "Polish name is required."
+msgstr "Nazwa polska jest wymagana."
+
+#: app/admin.py:90
+#, python-format
+msgid "Name must be at most %(max)d characters."
+msgstr "Nazwa może mieć co najwyżej %(max)d znaków."
+
+#: app/admin.py:96
+msgid "This English name already exists."
+msgstr "Ta nazwa angielska już istnieje."
+
+#: app/admin.py:99
+msgid "This Polish name already exists."
+msgstr "Ta nazwa polska już istnieje."
 
 #: app/auth.py:12
 msgid "Admin"
@@ -47,9 +132,49 @@ msgstr "Wróć do swojej strony głównej"
 msgid "Log in"
 msgstr "Zaloguj się"
 
+#: app/templates/_catalog_fields.html:2
+msgid "Name (English)"
+msgstr "Nazwa (angielska)"
+
+#: app/templates/_catalog_fields.html:7
+msgid "Name (Polish)"
+msgstr "Nazwa (polska)"
+
 #: app/templates/admin.html:2 app/templates/admin.html:3
 msgid "Administration"
 msgstr "Administracja"
+
+#: app/templates/admin_catalog_form.html:8
+msgid "Save"
+msgstr "Zapisz"
+
+#: app/templates/admin_catalog_form.html:9
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: app/templates/admin_catalog_list.html:4
+msgid "Back to administration"
+msgstr "Wróć do administracji"
+
+#: app/templates/admin_catalog_list.html:11
+msgid "Name"
+msgstr "Nazwa"
+
+#: app/templates/admin_catalog_list.html:12
+msgid "Actions"
+msgstr "Działania"
+
+#: app/templates/admin_catalog_list.html:20
+msgid "Edit"
+msgstr "Edytuj"
+
+#: app/templates/admin_catalog_list.html:22
+msgid "Delete"
+msgstr "Usuń"
+
+#: app/templates/admin_catalog_list.html:36
+msgid "Add"
+msgstr "Dodaj"
 
 #: app/templates/base.html:6 app/templates/base.html:10
 msgid "Interview Manager"
