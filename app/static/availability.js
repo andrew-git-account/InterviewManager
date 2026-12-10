@@ -69,6 +69,56 @@
     return end - start >= HOUR && sameDay(start, end) && start >= now();
   }
 
+  function windowEvent(w) {
+    return {
+      id: String(w.id),
+      title: element.dataset.label,
+      start: w.start,
+      end: w.end,
+      editable: !w.locked,
+      classNames: w.locked ? ["locked"] : [],
+    };
+  }
+
+  // Booked interviews are read-only: they cannot be dragged, resized or deleted.
+  function interviewEvent(i) {
+    return {
+      id: "interview-" + i.id,
+      title: i.candidate,
+      start: i.start,
+      end: i.end,
+      editable: false,
+      classNames: ["interview"],
+      extendedProps: {
+        interview: true,
+        candidate: i.candidate,
+        detail: i.area + ", " + i.level,
+      },
+    };
+  }
+
+  // An event source that asks the server for the entries overlapping the visible range.
+  function source(address, convert) {
+    return function (info, success, failure) {
+      var query = "?start=" + encodeURIComponent(wallClock(info.start)) +
+        "&end=" + encodeURIComponent(wallClock(info.end));
+      fetch(address + query, { headers: { Accept: "application/json" } })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("failed");
+          }
+          return response.json();
+        })
+        .then(function (items) {
+          success(items.map(convert));
+        })
+        .catch(function (error) {
+          showError();
+          failure(error);
+        });
+    };
+  }
+
   var calendar = new FullCalendar.Calendar(element, {
     timeZone: "UTC",
     locale: element.dataset.locale,
@@ -101,34 +151,29 @@
     eventAllow: function (info) {
       return acceptable(info.start, info.end);
     },
-    events: function (info, success, failure) {
-      var query = "?start=" + encodeURIComponent(wallClock(info.start)) +
-        "&end=" + encodeURIComponent(wallClock(info.end));
-      fetch(url + query, { headers: { Accept: "application/json" } })
-        .then(function (response) {
-          if (!response.ok) {
-            throw new Error("failed");
-          }
-          return response.json();
-        })
-        .then(function (windows) {
-          success(
-            windows.map(function (w) {
-              return {
-                id: String(w.id),
-                title: element.dataset.label,
-                start: w.start,
-                end: w.end,
-                editable: !w.locked,
-                classNames: w.locked ? ["locked"] : [],
-              };
-            })
-          );
-        })
-        .catch(function (error) {
-          showError();
-          failure(error);
-        });
+    eventSources: [
+      { events: source(url, windowEvent) },
+      { events: source(url + "/interviews", interviewEvent) },
+    ],
+    // Windows use FullCalendar's default rendering; interviews show the candidate and the
+    // area and level. Everything is set as text, never as HTML: candidate names are user data.
+    eventContent: function (arg) {
+      if (!arg.event.extendedProps.interview) {
+        return true;
+      }
+      var lines = [
+        ["fc-event-time", arg.timeText],
+        ["fc-event-title", arg.event.extendedProps.candidate],
+        ["fc-event-detail", arg.event.extendedProps.detail],
+      ];
+      return {
+        domNodes: lines.map(function (line) {
+          var node = document.createElement("div");
+          node.className = line[0];
+          node.textContent = line[1];
+          return node;
+        }),
+      };
     },
     select: function (info) {
       calendar.unselect();
@@ -138,8 +183,21 @@
     },
     eventDrop: change,
     eventResize: change,
+    // The full text as a tooltip, since a short interview clips its lines.
+    eventDidMount: function (info) {
+      if (info.event.extendedProps.interview) {
+        info.el.title = [
+          info.timeText,
+          info.event.extendedProps.candidate,
+          info.event.extendedProps.detail,
+        ].join(" \u2013 ");
+      }
+    },
     eventClick: function (info) {
-      if (info.event.classNames.indexOf("locked") !== -1) {
+      if (
+        info.event.extendedProps.interview ||
+        info.event.classNames.indexOf("locked") !== -1
+      ) {
         return;
       }
       var formatter = new Intl.DateTimeFormat(element.dataset.locale, {

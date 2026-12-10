@@ -12,7 +12,9 @@ from flask import Blueprint, abort, current_app, g, jsonify, request
 from flask_babel import gettext as _
 
 from . import clock
+from .admin import localized_name
 from .db import get_db
+from .i18n import date_local, time_local
 
 bp = Blueprint("availability", __name__, url_prefix="/interviewer/availability")
 
@@ -152,6 +154,45 @@ def _window_json(db, window_id) -> dict:
     }
 
 
+def _ensure_interviews_covered(db):
+    """Refuse a change that would leave a booked interview outside this interviewer's windows.
+
+    Runs inside the editing transaction, after the change: the windows are merged (overlapping and
+    touching ones count as one) and every interview of this interviewer must lie completely
+    inside one merged stretch. A refusal rolls the whole change back.
+    """
+    merged = []
+    for row in db.execute(
+        "SELECT start_utc, end_utc FROM availability_windows WHERE user_id = ? ORDER BY start_utc",
+        (g.user["id"],),
+    ):
+        if merged and row["start_utc"] <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], row["end_utc"])
+        else:
+            merged.append([row["start_utc"], row["end_utc"]])
+    interviews = db.execute(
+        "SELECT candidate_name, start_utc, end_utc FROM interviews"
+        " WHERE interviewer_id = ? ORDER BY start_utc",
+        (g.user["id"],),
+    )
+    for interview in interviews:
+        if not any(
+            begin <= interview["start_utc"] and interview["end_utc"] <= finish
+            for begin, finish in merged
+        ):
+            start = from_utc_text(interview["start_utc"])
+            raise Refused(
+                _(
+                    "This change would leave the interview with %(candidate)s "
+                    "(%(date)s, %(start)s – %(end)s) outside your availability.",
+                    candidate=interview["candidate_name"],
+                    date=date_local(start),
+                    start=time_local(start),
+                    end=time_local(from_utc_text(interview["end_utc"])),
+                )
+            )
+
+
 def transaction(db, work):
     """Run ``work`` holding the write lock, so concurrent edits cannot interleave."""
     db.execute("BEGIN IMMEDIATE")
@@ -203,6 +244,41 @@ def list_windows():
     )
 
 
+@bp.get("/interviews")
+def list_interviews():
+    """The interviews booked for the signed-in interviewer that overlap the range (read-only)."""
+    first = parse_wall_clock(request.args.get("start", ""))
+    last = parse_wall_clock(request.args.get("end", ""))
+    rows = (
+        get_db()
+        .execute(
+            "SELECT i.id, i.candidate_name, i.start_utc, i.end_utc,"
+            " a.name_en AS area_en, a.name_pl AS area_pl,"
+            " s.name_en AS level_en, s.name_pl AS level_pl"
+            " FROM interviews i"
+            " JOIN areas a ON a.id = i.area_id"
+            " JOIN seniority_levels s ON s.id = i.seniority_id"
+            " WHERE i.interviewer_id = ? AND i.start_utc < ? AND i.end_utc > ?"
+            " ORDER BY i.start_utc",
+            (g.user["id"], to_utc_text(last), to_utc_text(first)),
+        )
+        .fetchall()
+    )
+    return jsonify(
+        [
+            {
+                "id": row["id"],
+                "candidate": row["candidate_name"],
+                "area": localized_name({"name_en": row["area_en"], "name_pl": row["area_pl"]}),
+                "level": localized_name({"name_en": row["level_en"], "name_pl": row["level_pl"]}),
+                "start": to_local_text(row["start_utc"]),
+                "end": to_local_text(row["end_utc"]),
+            }
+            for row in rows
+        ]
+    )
+
+
 @bp.post("")
 def create_window():
     start, end = _body()
@@ -221,7 +297,9 @@ def update_window(window_id):
         if _started(current["start_utc"]):
             raise Refused(_("A window that has already started cannot be changed."))
         db.execute("DELETE FROM availability_windows WHERE id = ?", (window_id,))
-        return _store_merged(db, to_utc_text(start), to_utc_text(end))
+        new_id = _store_merged(db, to_utc_text(start), to_utc_text(end))
+        _ensure_interviews_covered(db)
+        return new_id
 
     return jsonify(_window_json(db, transaction(db, work)))
 
@@ -235,6 +313,7 @@ def delete_window(window_id):
         if _started(current["start_utc"]):
             raise Refused(_("A window that has already started cannot be changed."))
         db.execute("DELETE FROM availability_windows WHERE id = ?", (window_id,))
+        _ensure_interviews_covered(db)
 
     transaction(db, work)
     return "", 204

@@ -703,3 +703,64 @@ dialog::backdrop {
 dialog h3 {
   margin-top: 0;
 }
+
+/* Booked interviews on the interviewer calendar (SP-012): blue, read-only, above the windows. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+}
+
+.swatch-window {
+  background: var(--interviewer);
+}
+
+.swatch-interview {
+  background: var(--hr);
+}
+
+#availability .fc .fc-event.interview {
+  --fc-event-bg-color: var(--hr);
+  --fc-event-border-color: var(--hr);
+  cursor: default;
+}
+
+#availability .fc .fc-event.interview {
+  overflow: hidden;
+}
+
+#availability .fc .fc-event.interview .fc-event-main > div {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+#availability .fc .fc-event.interview .fc-event-detail {
+  opacity: 0.9;
+}
+
+/* An interview lies on top of its window: keep a strip of the window visible on the left, so the
+   window can still be grabbed, and give the interview the rest of the width. Without :has()
+   support FullCalendar's own narrower layout is used. */
+#availability .fc .fc-timegrid-event-harness:has(> .fc-event.interview) {
+  inset-inline-start: 14% !important;
+}

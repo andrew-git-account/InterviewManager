@@ -5,6 +5,10 @@
   <section class="card" id="availability">
     <h2>{{ _("My availability") }}</h2>
     <p class="muted">{{ _("Drag across the calendar to add a time when you can conduct interviews (at least 1 hour, in 30-minute steps). Drag a window to move it, drag its edge to resize it, click it to delete it.") }}</p>
+    <ul class="legend">
+      <li><span class="swatch swatch-window"></span>{{ _("Available") }}</li>
+      <li><span class="swatch swatch-interview"></span>{{ _("Booked interview (cannot be changed)") }}</li>
+    </ul>
     <p id="calendar-message" class="flash flash-error" role="alert" hidden></p>
     <div id="calendar"
          data-url="{{ url_for('availability.list_windows') }}"

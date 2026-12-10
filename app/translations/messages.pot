@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 02:20+0100\n"
+"POT-Creation-Date: 2026-12-10 02:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -116,47 +116,54 @@ msgstr ""
 msgid "HR representative"
 msgstr ""
 
-#: app/availability.py:65 app/availability.py:106
+#: app/availability.py:67 app/availability.py:108
 msgid "The calendar sent a time that could not be read."
 msgstr ""
 
-#: app/availability.py:78
+#: app/availability.py:80
 msgid "That time does not exist on the day the clocks change."
 msgstr ""
 
-#: app/availability.py:86
+#: app/availability.py:88
 msgid "Times must be on the hour or half hour."
 msgstr ""
 
-#: app/availability.py:88
+#: app/availability.py:90
 msgid "The window must end after it starts."
 msgstr ""
 
-#: app/availability.py:91
+#: app/availability.py:93
 msgid "A window must stay within one day."
 msgstr ""
 
-#: app/availability.py:93
+#: app/availability.py:95
 msgid "A window must be at least 1 hour long."
 msgstr ""
 
-#: app/availability.py:95
+#: app/availability.py:97
 msgid "A window cannot start in the past."
 msgstr ""
 
-#: app/availability.py:98
+#: app/availability.py:100
 msgid "A window must be within the next two weeks."
 msgstr ""
 
-#: app/availability.py:103
+#: app/availability.py:105
 msgid "The request must be sent as JSON."
 msgstr ""
 
-#: app/availability.py:123
+#: app/availability.py:125
 msgid "This availability window does not exist."
 msgstr ""
 
-#: app/availability.py:222 app/availability.py:236
+#: app/availability.py:186
+#, python-format
+msgid ""
+"This change would leave the interview with %(candidate)s (%(date)s, "
+"%(start)s – %(end)s) outside your availability."
+msgstr ""
+
+#: app/availability.py:298 app/availability.py:314
 msgid "A window that has already started cannot be changed."
 msgstr ""
 
@@ -306,7 +313,7 @@ msgid "Save"
 msgstr ""
 
 #: app/templates/admin_catalog_form.html:12
-#: app/templates/admin_user_form.html:12 app/templates/interviewer.html:22
+#: app/templates/admin_user_form.html:12 app/templates/interviewer.html:26
 msgid "Cancel"
 msgstr ""
 
@@ -325,7 +332,7 @@ msgid "Edit"
 msgstr ""
 
 #: app/templates/admin_catalog_list.html:24 app/templates/admin_users.html:43
-#: app/templates/interviewer.html:21
+#: app/templates/interviewer.html:25
 msgid "Delete"
 msgstr ""
 
@@ -444,15 +451,19 @@ msgid ""
 " edge to resize it, click it to delete it."
 msgstr ""
 
-#: app/templates/interviewer.html:15
+#: app/templates/interviewer.html:9 app/templates/interviewer.html:19
 msgid "Available"
 msgstr ""
 
-#: app/templates/interviewer.html:16
+#: app/templates/interviewer.html:10
+msgid "Booked interview (cannot be changed)"
+msgstr ""
+
+#: app/templates/interviewer.html:20
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: app/templates/interviewer.html:18
+#: app/templates/interviewer.html:22
 msgid "Delete this availability window?"
 msgstr ""
 
