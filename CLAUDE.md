@@ -43,9 +43,9 @@ Work follows the SDLC plugin (https://github.com/andrew-git-account/sdlc-plugin)
 - `/sdlc:list [active|done|all]` — list stories and their status
 - `/sdlc:done <SP number>` — close a story after it is implemented and tested (status `In Testing`). It moves the file to `backlog/done/` and commits and pushes.
 
-**Last SP number: 013**
+**Last SP number: 014**
 
-**Rule: no change without a story.** Before changing anything in the repository (code, templates, styles, tests, configuration, dependencies, behavior-relevant documentation), a backlog story must cover it. If none does, create one with `/sdlc:create-requirement` and verify it with `/sdlc:verify-requirement` first, then implement. This applies to small fixes, refactors and visual tweaks too. Do not implement first and write the story afterwards; if asked to make a change with no story, create the story first. Drive status changes through the skills rather than editing backlog files by hand.
+**Rule: every change that modifies the application is made under a backlog story.** Modifying the application means changing code, templates, styles and static assets, translation catalogs, the database schema, dependencies, or runtime configuration (settings that change how the app runs, such as `app/config.py`; tool settings such as the ruff and pytest sections of `pyproject.toml` or `.claude/launch.json` do not count). Tests and documentation that describe a changed behavior belong to the story for that change. This applies to small fixes, refactors and visual tweaks too. No story is needed for edits to `CLAUDE.md`, for backlog files (the sdlc skills manage them), or for documentation that does not describe a changed behavior, such as a README. When no story covers a change that modifies the application, create one with `/sdlc:create-requirement` and verify it with `/sdlc:verify-requirement` first, then implement. Do not implement first and write the story afterwards. Drive status changes through the skills rather than editing backlog files by hand.
 
 ## Commands
 
