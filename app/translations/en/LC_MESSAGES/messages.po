@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 02:50+0100\n"
+"POT-Creation-Date: 2026-12-16 00:16+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -91,7 +91,7 @@ msgstr "English name is required."
 msgid "Polish name is required."
 msgstr "Polish name is required."
 
-#: app/admin.py:91 app/slots.py:115 app/users.py:70
+#: app/admin.py:91 app/hr_candidates.py:33 app/users.py:70
 #, python-format
 msgid "Name must be at most %(max)d characters."
 msgstr "Name must be at most %(max)d characters."
@@ -108,8 +108,8 @@ msgstr "This Polish name already exists."
 msgid "Admin"
 msgstr "Admin"
 
-#: app/auth.py:13 app/templates/hr.html:64 app/templates/interviews_list.html:35
-#: app/templates/interviews_list.html:65
+#: app/auth.py:13 app/templates/candidate_arrange.html:39 app/templates/hr.html:37
+#: app/templates/interviews_list.html:35 app/templates/interviews_list.html:65
 msgid "Interviewer"
 msgstr "Interviewer"
 
@@ -117,47 +117,47 @@ msgstr "Interviewer"
 msgid "HR representative"
 msgstr "HR representative"
 
-#: app/availability.py:67 app/availability.py:108
+#: app/availability.py:68 app/availability.py:109
 msgid "The calendar sent a time that could not be read."
 msgstr "The calendar sent a time that could not be read."
 
-#: app/availability.py:80
+#: app/availability.py:81
 msgid "That time does not exist on the day the clocks change."
 msgstr "That time does not exist on the day the clocks change."
 
-#: app/availability.py:88
+#: app/availability.py:89
 msgid "Times must be on the hour or half hour."
 msgstr "Times must be on the hour or half hour."
 
-#: app/availability.py:90
+#: app/availability.py:91
 msgid "The window must end after it starts."
 msgstr "The window must end after it starts."
 
-#: app/availability.py:93
+#: app/availability.py:94
 msgid "A window must stay within one day."
 msgstr "A window must stay within one day."
 
-#: app/availability.py:95
+#: app/availability.py:96
 msgid "A window must be at least 1 hour long."
 msgstr "A window must be at least 1 hour long."
 
-#: app/availability.py:97
+#: app/availability.py:98
 msgid "A window cannot start in the past."
 msgstr "A window cannot start in the past."
 
-#: app/availability.py:100
+#: app/availability.py:101
 msgid "A window must be within the next two weeks."
 msgstr "A window must be within the next two weeks."
 
-#: app/availability.py:105
+#: app/availability.py:106
 msgid "The request must be sent as JSON."
 msgstr "The request must be sent as JSON."
 
-#: app/availability.py:125
+#: app/availability.py:126
 msgid "This availability window does not exist."
 msgstr "This availability window does not exist."
 
-#: app/availability.py:186
+#: app/availability.py:187
 #, python-format
 msgid ""
 "This change would leave the interview with %(candidate)s (%(date)s, %(start)s – %(end)s) outside "
@@ -166,11 +166,56 @@ msgstr ""
 "This change would leave the interview with %(candidate)s (%(date)s, %(start)s – %(end)s) outside "
 "your availability."
 
-#: app/availability.py:298 app/availability.py:314
+#: app/availability.py:300 app/availability.py:316
 msgid "A window that has already started cannot be changed."
 msgstr "A window that has already started cannot be changed."
 
-#: app/interviews.py:36
+#: app/candidates.py:25
+msgid "New"
+msgstr "New"
+
+#: app/candidates.py:26
+msgid "Planned"
+msgstr "Planned"
+
+#: app/candidates.py:27
+msgid "Done"
+msgstr "Done"
+
+#: app/candidates.py:28
+msgid "Cancelled"
+msgstr "Cancelled"
+
+#: app/hr_candidates.py:31 app/users.py:68
+msgid "Name is required."
+msgstr "Name is required."
+
+#: app/hr_candidates.py:35
+msgid "Select an area."
+msgstr "Select an area."
+
+#: app/hr_candidates.py:37
+msgid "Select a seniority level."
+msgstr "Select a seniority level."
+
+#: app/hr_candidates.py:62
+#, python-format
+msgid "Candidate added: %(name)s."
+msgstr "Candidate added: %(name)s."
+
+#: app/hr_candidates.py:82
+msgid ""
+"Importing candidates from an external system is not available in this prototype. Please add "
+"candidates manually."
+msgstr ""
+"Importing candidates from an external system is not available in this prototype. Please add "
+"candidates manually."
+
+#: app/hr_candidates.py:118
+msgid "An interview can only be arranged for a new candidate."
+msgstr "An interview can only be arranged for a new candidate."
+
+#: app/hr_candidates.py:130
 #, python-format
 msgid ""
 "Interview booked: %(candidate)s with %(interviewer)s on %(date)s, %(start)s – %(end)s "
@@ -179,62 +224,50 @@ msgstr ""
 "Interview booked: %(candidate)s with %(interviewer)s on %(date)s, %(start)s – %(end)s "
 "(%(duration)s)."
 
-#: app/interviews.py:90
+#: app/hr_candidates.py:157
+msgid "Select a duration."
+msgstr "Select a duration."
+
+#: app/hr_candidates.py:227
 msgid "That time is no longer available. Please choose another."
 msgstr "That time is no longer available. Please choose another."
 
-#: app/interviews.py:131
+#: app/interviews.py:58
 msgid "Enter a valid date."
 msgstr "Enter a valid date."
 
-#: app/interviews.py:133
+#: app/interviews.py:60
 msgid "The end date must not be before the start date."
 msgstr "The end date must not be before the start date."
 
-#: app/interviews.py:135
+#: app/interviews.py:62
 msgid "Select an area from the list."
 msgstr "Select an area from the list."
 
-#: app/interviews.py:145
+#: app/interviews.py:72
 msgid "Select an interviewer from the list."
 msgstr "Select an interviewer from the list."
 
-#: app/interviews.py:193
+#: app/interviews.py:120
 #, python-format
 msgid "%(minutes)d minutes"
 msgstr "%(minutes)d minutes"
 
-#: app/slots.py:40
+#: app/slots.py:41
 msgid "30 minutes"
 msgstr "30 minutes"
 
-#: app/slots.py:41
+#: app/slots.py:42
 msgid "1 hour"
 msgstr "1 hour"
 
-#: app/slots.py:42
+#: app/slots.py:43
 msgid "1 hour 30 minutes"
 msgstr "1 hour 30 minutes"
 
-#: app/slots.py:43
+#: app/slots.py:44
 msgid "2 hours"
 msgstr "2 hours"
-
-#: app/slots.py:113 app/users.py:68
-msgid "Name is required."
-msgstr "Name is required."
-
-#: app/slots.py:117
-msgid "Select an area."
-msgstr "Select an area."
-
-#: app/slots.py:119
-msgid "Select a seniority level."
-msgstr "Select a seniority level."
-
-#: app/slots.py:121
-msgid "Select a duration."
-msgstr "Select a duration."
 
 #: app/users.py:76
 msgid "A user with this name already exists."
@@ -312,7 +345,7 @@ msgstr "Name (English)"
 msgid "Name (Polish)"
 msgstr "Name (Polish)"
 
-#: app/templates/_slot_rows.html:14
+#: app/templates/_slot_rows.html:11
 msgid "Book"
 msgstr "Book"
 
@@ -345,7 +378,7 @@ msgid "Save"
 msgstr "Save"
 
 #: app/templates/admin_catalog_form.html:12 app/templates/admin_user_form.html:12
-#: app/templates/interviewer.html:26
+#: app/templates/candidate_form.html:37 app/templates/interviewer.html:26
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -354,7 +387,8 @@ msgstr "Cancel"
 msgid "Back to administration"
 msgstr "Back to administration"
 
-#: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15 app/templates/hr.html:65
+#: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15
+#: app/templates/candidate_arrange.html:40 app/templates/hr.html:40
 msgid "Actions"
 msgstr "Actions"
 
@@ -396,7 +430,8 @@ msgstr "Edit area qualifications"
 msgid "Add area qualifications"
 msgstr "Add area qualifications"
 
-#: app/templates/admin_user_form.html:40 app/templates/hr.html:22 app/templates/interviews_list.html:25
+#: app/templates/admin_user_form.html:40 app/templates/candidate_arrange.html:10
+#: app/templates/candidate_form.html:18 app/templates/hr.html:34 app/templates/interviews_list.html:25
 #: app/templates/interviews_list.html:63
 msgid "Area"
 msgstr "Area"
@@ -421,49 +456,100 @@ msgstr "Language"
 msgid "Log out"
 msgstr "Log out"
 
+#: app/templates/candidate_arrange.html:2 app/templates/candidate_arrange.html:7
+#: app/templates/hr.html:55
+msgid "Arrange interview"
+msgstr "Arrange interview"
+
+#: app/templates/candidate_arrange.html:4 app/templates/candidate_form.html:4
+#: app/templates/interviews_list.html:7
+msgid "Back to the HR area"
+msgstr "Back to the HR area"
+
+#: app/templates/candidate_arrange.html:9 app/templates/hr.html:33
+#: app/templates/interviews_list.html:62
+msgid "Candidate"
+msgstr "Candidate"
+
+#: app/templates/candidate_arrange.html:11 app/templates/candidate_form.html:27
+#: app/templates/hr.html:35 app/templates/interviews_list.html:64
+msgid "Seniority level"
+msgstr "Seniority level"
+
+#: app/templates/candidate_arrange.html:15 app/templates/interviews_list.html:61
+msgid "Duration"
+msgstr "Duration"
+
+#: app/templates/candidate_arrange.html:24
+msgid "Find slots"
+msgstr "Find slots"
+
+#: app/templates/candidate_arrange.html:31
+msgid "Free slots"
+msgstr "Free slots"
+
+#: app/templates/candidate_arrange.html:37 app/templates/hr.html:38
+#: app/templates/interviews_list.html:59
+msgid "Date"
+msgstr "Date"
+
+#: app/templates/candidate_arrange.html:38 app/templates/hr.html:39
+#: app/templates/interviews_list.html:60
+msgid "Time"
+msgstr "Time"
+
+#: app/templates/candidate_arrange.html:49
+msgid "No free slots found for this area, seniority level and duration."
+msgstr "No free slots found for this area, seniority level and duration."
+
+#: app/templates/candidate_form.html:2 app/templates/candidate_form.html:7
+#: app/templates/candidate_form.html:36 app/templates/hr.html:13
+msgid "Add candidate"
+msgstr "Add candidate"
+
+#: app/templates/candidate_form.html:9
+msgid "There are no areas or seniority levels yet. Ask an administrator to add them."
+msgstr "There are no areas or seniority levels yet. Ask an administrator to add them."
+
+#: app/templates/candidate_form.html:13
+msgid "Candidate name"
+msgstr "Candidate name"
+
 #: app/templates/hr.html:2 app/templates/hr.html:3
 msgid "HR area"
 msgstr "HR area"
 
 #: app/templates/hr.html:11
-msgid "Find a free interview slot"
-msgstr "Find a free interview slot"
+msgid "Candidates"
+msgstr "Candidates"
 
-#: app/templates/hr.html:13
-msgid "There are no areas or seniority levels yet. Ask an administrator to add them."
-msgstr "There are no areas or seniority levels yet. Ask an administrator to add them."
+#: app/templates/hr.html:15
+msgid "Import from external system"
+msgstr "Import from external system"
 
-#: app/templates/hr.html:17
-msgid "Candidate name"
-msgstr "Candidate name"
+#: app/templates/hr.html:18
+msgid "Candidate status"
+msgstr "Candidate status"
 
-#: app/templates/hr.html:31 app/templates/interviews_list.html:64
-msgid "Seniority level"
-msgstr "Seniority level"
+#: app/templates/hr.html:20
+msgid "All"
+msgstr "All"
 
-#: app/templates/hr.html:40 app/templates/interviews_list.html:61
-msgid "Duration"
-msgstr "Duration"
+#: app/templates/hr.html:27
+msgid "Unknown status."
+msgstr "Unknown status."
 
-#: app/templates/hr.html:49
-msgid "Find slots"
-msgstr "Find slots"
+#: app/templates/hr.html:36
+msgid "Status"
+msgstr "Status"
 
-#: app/templates/hr.html:56
-msgid "Free slots"
-msgstr "Free slots"
+#: app/templates/hr.html:64
+msgid "There are no candidates with this status."
+msgstr "There are no candidates with this status."
 
-#: app/templates/hr.html:62 app/templates/interviews_list.html:59
-msgid "Date"
-msgstr "Date"
-
-#: app/templates/hr.html:63 app/templates/interviews_list.html:60
-msgid "Time"
-msgstr "Time"
-
-#: app/templates/hr.html:74
-msgid "No free slots found for this area, seniority level and duration."
-msgstr "No free slots found for this area, seniority level and duration."
+#: app/templates/hr.html:66
+msgid "There are no candidates yet."
+msgstr "There are no candidates yet."
 
 #: app/templates/interviewer.html:2 app/templates/interviewer.html:3
 msgid "Interviewer area"
@@ -497,10 +583,6 @@ msgstr "Something went wrong. Please try again."
 msgid "Delete this availability window?"
 msgstr "Delete this availability window?"
 
-#: app/templates/interviews_list.html:7
-msgid "Back to the HR area"
-msgstr "Back to the HR area"
-
 #: app/templates/interviews_list.html:15
 msgid "From date"
 msgstr "From date"
@@ -524,10 +606,6 @@ msgstr "Filter"
 #: app/templates/interviews_list.html:47
 msgid "Clear"
 msgstr "Clear"
-
-#: app/templates/interviews_list.html:62
-msgid "Candidate"
-msgstr "Candidate"
 
 #: app/templates/interviews_list.html:66
 msgid "Booked by"

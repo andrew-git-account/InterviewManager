@@ -3,7 +3,18 @@ import secrets
 
 from flask import Flask
 
-from . import admin, auth, availability, config, db, i18n, interviews, routes, users
+from . import (
+    admin,
+    auth,
+    availability,
+    config,
+    db,
+    hr_candidates,
+    i18n,
+    interviews,
+    routes,
+    users,
+)
 
 
 def _load_secret_key(instance_path):
@@ -36,5 +47,6 @@ def create_app(test_config=None):
     app.register_blueprint(users.bp)
     app.register_blueprint(availability.bp)
     app.register_blueprint(interviews.bp)
+    app.register_blueprint(hr_candidates.bp)
     app.register_blueprint(routes.bp)
     return app

@@ -787,3 +787,95 @@ dialog h3 {
 #interview-filters input[type="date"] {
   width: 100%;
 }
+
+/* ---- HR candidate list (SP-016): status tabs and badges -------------------------------- */
+
+.tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs a {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tabs a:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+.tabs a[aria-current="page"] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+
+.tabs .count {
+  margin-left: 0.2rem;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+.badge-status-new {
+  background: var(--line-soft);
+  color: var(--muted);
+}
+
+.badge-status-planned {
+  background: var(--hr-soft);
+  color: var(--hr);
+}
+
+.badge-status-done {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.badge-status-cancelled {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ---- Info flash and the candidate actions (SP-017) ------------------------------------- */
+
+.flash-info {
+  background: var(--hr-soft);
+  border-color: #b6d4fe;
+  color: var(--hr);
+}
+
+.candidate-actions {
+  margin-bottom: 1rem;
+}
+
+/* ---- Arrange an interview (SP-018) ----------------------------------------------------- */
+
+.summary {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.summary dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.summary dd {
+  margin: 0;
+}

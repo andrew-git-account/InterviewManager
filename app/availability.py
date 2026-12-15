@@ -13,6 +13,7 @@ from flask_babel import gettext as _
 
 from . import clock
 from .admin import localized_name
+from .candidates import SCHEDULED_SQL
 from .db import get_db
 from .i18n import date_local, time_local
 
@@ -172,7 +173,7 @@ def _ensure_interviews_covered(db):
             merged.append([row["start_utc"], row["end_utc"]])
     interviews = db.execute(
         "SELECT candidate_name, start_utc, end_utc FROM interviews"
-        " WHERE interviewer_id = ? ORDER BY start_utc",
+        f" WHERE {SCHEDULED_SQL} AND interviewer_id = ? ORDER BY start_utc",
         (g.user["id"],),
     )
     for interview in interviews:
@@ -258,7 +259,8 @@ def list_interviews():
             " FROM interviews i"
             " JOIN areas a ON a.id = i.area_id"
             " JOIN seniority_levels s ON s.id = i.seniority_id"
-            " WHERE i.interviewer_id = ? AND i.start_utc < ? AND i.end_utc > ?"
+            f" WHERE i.{SCHEDULED_SQL} AND i.interviewer_id = ?"
+            " AND i.start_utc < ? AND i.end_utc > ?"
             " ORDER BY i.start_utc",
             (g.user["id"], to_utc_text(last), to_utc_text(first)),
         )

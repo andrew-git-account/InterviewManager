@@ -21,6 +21,11 @@ PAGES = [
     ("/admin/areas", "admin"),
     ("/admin/seniority-levels", "admin"),
     ("/admin/seniority-levels/1/edit", "admin"),
+    ("/hr/candidates/new", "hr"),
+    ("/hr/candidates/1/arrange", "hr"),
+    ("/hr/candidates/1/arrange?duration=45", "hr"),  # inline validation error
+    ("/hr?status=planned", "hr"),
+    ("/hr?status=bogus", "hr"),  # inline validation error
     ("/interviews", "hr"),
     ("/interviews", "admin"),
     ("/interviews?date_from=bad", "hr"),  # inline validation error
@@ -125,7 +130,13 @@ def test_formatting_uses_configured_time_zone(app):
 
 @pytest.mark.parametrize("lang", ["pl", "en"])
 @pytest.mark.parametrize(("path", "role"), PAGES)
-def test_every_page_renders_in_both_languages(client, sign_in, path, role, lang):
+def test_every_page_renders_in_both_languages(client, sign_in, sql, path, role, lang):
+    # One new candidate (id 1), so that the arrange page has something to show.
+    sql("INSERT INTO areas (name_en, name_pl) VALUES ('Seeded area', 'Obszar z danych')")
+    sql(
+        "INSERT INTO interviews (candidate_name, area_id, seniority_id, status, created_by_id,"
+        " created_at) VALUES ('Seeded', 1, 1, 'new', 1, '2026-12-01T08:00:00Z')"
+    )
     if role:
         sign_in(role)
     client.set_cookie("lang", lang)

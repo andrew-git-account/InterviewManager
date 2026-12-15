@@ -50,9 +50,19 @@ def add(sql, people, areas):
         level=SENIOR,
     ):
         sql(
-            "INSERT INTO interviews (candidate_name, interviewer_id, booked_by_id, area_id,"
-            " seniority_id, start_utc, end_utc) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (name, people[interviewer], people[booked_by], areas[area], level, start, end),
+            "INSERT INTO interviews (candidate_name, area_id, seniority_id, status,"
+            " created_by_id, created_at, interviewer_id, booked_by_id, start_utc, end_utc)"
+            " VALUES (?, ?, ?, 'planned', ?, '2026-12-01T08:00:00Z', ?, ?, ?, ?)",
+            (
+                name,
+                areas[area],
+                level,
+                people[booked_by],
+                people[interviewer],
+                people[booked_by],
+                start,
+                end,
+            ),
         )
 
     return _add
@@ -280,9 +290,10 @@ def test_date_boundaries_in_summer_time(client, hr, sql, people, areas):
         ("july-15-first", "2027-07-14T22:00:00Z", "2027-07-14T23:00:00Z"),
     ]:
         sql(
-            "INSERT INTO interviews (candidate_name, interviewer_id, booked_by_id, area_id,"
-            " seniority_id, start_utc, end_utc) VALUES (?, ?, ?, 1, 1, ?, ?)",
-            (name, people["ann"], people["hanna"], start, end),
+            "INSERT INTO interviews (candidate_name, area_id, seniority_id, status,"
+            " created_by_id, created_at, interviewer_id, booked_by_id, start_utc, end_utc)"
+            " VALUES (?, 1, 1, 'planned', ?, '2027-07-01T08:00:00Z', ?, ?, ?, ?)",
+            (name, people["hanna"], people["ann"], people["hanna"], start, end),
         )
     assert candidates(page(client, date_from="2027-07-15", date_to="2027-07-15")) == [
         "july-15-first"
@@ -425,7 +436,7 @@ def test_the_page_has_no_actions(client, sign_in, role, add):
 
 def test_booking_is_still_for_hr_only(client, sign_in):
     sign_in("admin")
-    assert client.post("/hr/book", data={}).status_code == 403
+    assert client.post("/hr/candidates/1/book", data={}).status_code == 403
 
 
 # --- navigation ---------------------------------------------------------------------------------

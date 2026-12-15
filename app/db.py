@@ -24,9 +24,23 @@ def _table_exists(db, name):
     return row.fetchone() is not None
 
 
+def _drop_old_interviews(db):
+    """SP-015: the interviews table before candidates had no status column.
+
+    Existing data of the prototype may be thrown away, so instead of a migration the old table is
+    dropped and then created again in the new shape by schema.sql. Nothing else is touched, and
+    once the table has the status column this does nothing.
+    """
+    if _table_exists(db, "interviews"):
+        columns = {row[1] for row in db.execute("PRAGMA table_info(interviews)")}
+        if "status" not in columns:
+            db.execute("DROP TABLE interviews")
+
+
 def init_db():
     """Create tables if missing; seed the admin user and seniority levels once."""
     db = get_db()
+    _drop_old_interviews(db)
     # Seniority levels are seeded only when their table is first created, so levels the admin
     # deleted do not come back on the next start.
     seed_seniority = not _table_exists(db, "seniority_levels")

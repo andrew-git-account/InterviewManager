@@ -1,4 +1,4 @@
-"""SP-011: HR books an interview.
+"""SP-011 and SP-018: HR books an interview for a candidate.
 
 The clock is fixed at 2026-12-10 12:00 in Warsaw (11:00 UTC, winter time). The interviewer "Ann"
 holds Java development / Senior and is available 2026-12-14 10:00-12:00 Warsaw time
@@ -6,9 +6,9 @@ holds Java development / Senior and is available 2026-12-14 10:00-12:00 Warsaw t
 """
 
 import re
+import sqlite3
 import threading
 from datetime import UTC, datetime
-from urllib.parse import parse_qs, urlparse
 
 import pytest
 
@@ -67,30 +67,55 @@ def ann(sql, java, make_interviewer):
     return user_id
 
 
-def fields(area, interviewer, start=FIRST, level=SENIOR, minutes=60, name="Jan Kowalski"):
-    data = {"name": name, "area": area, "seniority": level, "duration": minutes, "start": start}
+def new_candidate(client, area, level=SENIOR, name="Jan Kowalski", status="new"):
+    """Insert a candidate (an unplanned record) for the HR user and return its id."""
+    con = sqlite3.connect(client.application.config["DATABASE"])
+    try:
+        (hr_id,) = con.execute("SELECT id FROM users WHERE role = 'hr' ORDER BY id").fetchone()
+        cur = con.execute(
+            "INSERT INTO interviews (candidate_name, area_id, seniority_id, status, created_by_id,"
+            " created_at) VALUES (?, ?, ?, ?, ?, '2026-12-01T08:00:00Z')",
+            (name, area, level, status, hr_id),
+        )
+        con.commit()
+        return cur.lastrowid
+    finally:
+        con.close()
+
+
+def fields(interviewer, start=FIRST, minutes=60):
+    data = {"duration": minutes, "start": start}
     if interviewer is not None:
         data["interviewer"] = interviewer
     return data
 
 
-def book(client, area, interviewer, lang="en", follow=False, **rest):
+def book(client, area, interviewer, lang="en", follow=False, candidate=None, **rest):
+    """Book a slot for a candidate (a fresh new one for this area and level unless given)."""
+    if candidate is None:
+        candidate = new_candidate(
+            client, area, rest.pop("level", SENIOR), rest.pop("name", "Jan Kowalski")
+        )
     client.set_cookie("lang", lang)
-    return client.post("/hr/book", data=fields(area, interviewer, **rest), follow_redirects=follow)
+    return client.post(
+        f"/hr/candidates/{candidate}/book",
+        data=fields(interviewer, **rest),
+        follow_redirects=follow,
+    )
 
 
 def stored(sql):
+    """The records that hold an interview (new candidates have none)."""
     return sql(
         "SELECT candidate_name, interviewer_id, booked_by_id, area_id, seniority_id,"
-        " start_utc, end_utc FROM interviews ORDER BY start_utc, id"
+        " start_utc, end_utc FROM interviews WHERE start_utc IS NOT NULL ORDER BY start_utc, id"
     )
 
 
 def search_times(client, area, level=SENIOR, minutes=60):
+    candidate = new_candidate(client, area, level)
     client.set_cookie("lang", "pl")
-    response = client.get(
-        "/hr", query_string={"name": "X", "area": area, "seniority": level, "duration": minutes}
-    )
+    response = client.get(f"/hr/candidates/{candidate}/arrange", query_string={"duration": minutes})
     html = response.get_data(as_text=True)
     if 'id="slot-results"' not in html:
         return []
@@ -105,11 +130,32 @@ def search_times(client, area, level=SENIOR, minutes=60):
 
 
 def test_booking_stores_the_interview(client, hr, sql, java, ann):
-    response = book(client, java, ann, name="  Jan Kowalski  ")
+    response = book(client, java, ann, name="Jan Kowalski")
     assert response.status_code == 302
     assert stored(sql) == [
         ("Jan Kowalski", ann, hr, java, SENIOR, "2026-12-14T09:00:00Z", "2026-12-14T10:00:00Z")
     ]
+
+
+def test_booking_makes_the_existing_record_planned_and_keeps_its_candidate_fields(
+    client, hr, sql, java, ann
+):
+    candidate = new_candidate(client, java, name="Jan Kowalski")
+    book(client, java, ann, candidate=candidate)
+    assert sql(
+        "SELECT id, status, created_by_id, booked_by_id, created_at, interviewer_id, area_id,"
+        " seniority_id FROM interviews"
+    ) == [(candidate, "planned", hr, hr, "2026-12-01T08:00:00Z", ann, java, SENIOR)]
+
+
+def test_booking_records_who_booked_it_when_another_hr_user_booked(
+    client, hr, sql, java, ann, make_user
+):
+    candidate = new_candidate(client, java)
+    hugo = make_user("Hugo", "hr")
+    client.post("/login", data={"user_id": hugo})
+    book(client, java, ann, candidate=candidate)
+    assert sql("SELECT created_by_id, booked_by_id FROM interviews") == [(hr, hugo)]
 
 
 def test_booking_stores_the_chosen_duration_area_and_level(client, hr, sql, make_interviewer, java):
@@ -122,16 +168,9 @@ def test_booking_stores_the_chosen_duration_area_and_level(client, hr, sql, make
     ]
 
 
-def test_booking_goes_back_to_the_same_search(client, hr, java, ann):
+def test_a_successful_booking_goes_to_the_planned_tab(client, hr, java, ann):
     response = book(client, java, ann, minutes=90)
-    location = urlparse(response.headers["Location"])
-    assert location.path == "/hr"
-    assert parse_qs(location.query) == {
-        "name": ["Jan Kowalski"],
-        "area": [str(java)],
-        "seniority": [str(SENIOR)],
-        "duration": ["90"],
-    }
+    assert response.status_code == 302 and response.headers["Location"] == "/hr?status=planned"
 
 
 @pytest.mark.parametrize(
@@ -162,16 +201,18 @@ def test_candidate_name_is_escaped_in_the_confirmation(client, hr, java, ann):
     assert "&lt;b&gt;x&lt;/b&gt;" in html and "<b>x</b>" not in html
 
 
-def test_every_result_row_has_a_book_form_with_the_search_values(client, hr, java, ann):
+def test_every_result_row_has_a_book_form_for_the_candidate(client, hr, java, ann):
     client.set_cookie("lang", "en")
+    candidate = new_candidate(client, java)
     html = client.get(
-        "/hr", query_string={"name": "Jan", "area": java, "seniority": SENIOR, "duration": 60}
+        f"/hr/candidates/{candidate}/arrange", query_string={"duration": 90}
     ).get_data(as_text=True)
-    assert html.count('action="/hr/book"') == 3  # 09:00Z, 09:30Z and 10:00Z
+    assert html.count(f'action="/hr/candidates/{candidate}/book"') == 2  # 09:00Z and 09:30Z
     assert f'name="interviewer" value="{ann}"' in html
     assert 'name="start" value="2026-12-14T09:30:00Z"' in html
-    assert 'name="name" value="Jan"' in html and f'name="area" value="{java}"' in html
-    assert html.count(">Book</button>") == 3
+    assert html.count('name="duration" value="90"') == 2
+    assert html.count(">Book</button>") == 2
+    assert 'name="name"' not in html and 'name="area"' not in html  # the candidate decides these
 
 
 # --- what the search offers afterwards ----------------------------------------------------------
@@ -255,11 +296,15 @@ def test_a_refused_booking_stores_nothing_and_shows_the_results_again(refused, s
 
 
 def test_missing_start_parameter_is_refused(client, hr, sql, java, ann):
-    data = fields(java, ann)
+    data = fields(ann)
     del data["start"]
     client.set_cookie("lang", "en")
-    html = client.post("/hr/book", data=data, follow_redirects=True).get_data(as_text=True)
+    candidate = new_candidate(client, java)
+    html = client.post(
+        f"/hr/candidates/{candidate}/book", data=data, follow_redirects=True
+    ).get_data(as_text=True)
     assert GONE in html and stored(sql) == []
+    assert sql("SELECT status FROM interviews") == [("new",)]
 
 
 def test_refusal_message_is_translated(client, hr, java, ann):
@@ -269,26 +314,22 @@ def test_refusal_message_is_translated(client, hr, java, ann):
     assert "Ten termin nie jest już dostępny. Wybierz inny." in html
 
 
-@pytest.mark.parametrize(
-    ("changes", "message"),
-    [
-        ({"name": ""}, "Name is required."),
-        ({"name": "x" * 101}, "Name must be at most 100 characters."),
-        ({"area": "999"}, "Select an area."),
-        ({"seniority": "abc"}, "Select a seniority level."),
-        ({"duration": "45"}, "Select a duration."),
-    ],
-)
-def test_invalid_form_values_show_inline_errors_and_book_nothing(
-    client, hr, sql, java, ann, changes, message
-):
-    data = {**fields(java, ann), **changes}
+def test_an_invalid_duration_shows_an_inline_error_and_books_nothing(client, hr, sql, java, ann):
+    candidate = new_candidate(client, java)
     client.set_cookie("lang", "en")
-    response = client.post("/hr/book", data=data, follow_redirects=True)
+    response = client.post(
+        f"/hr/candidates/{candidate}/book", data=fields(ann, minutes=45), follow_redirects=True
+    )
     assert response.status_code == 400
-    assert f'<span class="field-error" role="alert">{message}</span>' in response.get_data(
+    assert '<span class="field-error" role="alert">Select a duration.</span>' in response.get_data(
         as_text=True
     )
+    assert stored(sql) == [] and sql("SELECT status FROM interviews") == [("new",)]
+
+
+def test_an_unknown_candidate_gives_404(client, hr, sql, java, ann):
+    assert client.post("/hr/candidates/999/book", data=fields(ann)).status_code == 404
+    assert client.get("/hr/candidates/999/arrange").status_code == 404
     assert stored(sql) == []
 
 
@@ -317,21 +358,97 @@ def test_an_overlapping_slot_cannot_be_booked_after_one_booking(client, hr, sql,
 def test_two_simultaneous_bookings_of_one_slot_produce_one_interview(app, hr, sql, java, ann):
     barrier = threading.Barrier(2)
     outcomes = []
+    candidates = [new_candidate(app.test_client(), java, name=f"Candidate {n}") for n in (1, 2)]
 
-    def attempt(name):
+    def attempt(candidate):
         client = app.test_client()
         client.post("/login", data={"user_id": hr})
         barrier.wait()
-        response = client.post("/hr/book", data=fields(java, ann, name=name))
+        response = client.post(f"/hr/candidates/{candidate}/book", data=fields(ann))
         outcomes.append(response.status_code)
 
-    threads = [threading.Thread(target=attempt, args=(f"Candidate {n}",)) for n in (1, 2)]
+    threads = [threading.Thread(target=attempt, args=(c,)) for c in candidates]
     for thread in threads:
         thread.start()
     for thread in threads:
         thread.join()
-    assert outcomes == [302, 302]  # both are sent back to the search; one of them with an error
+    assert outcomes == [302, 302]  # both are sent back; one of them with an error
     assert len(stored(sql)) == 1
+    assert sorted(row[0] for row in sql("SELECT status FROM interviews")) == ["new", "planned"]
+
+
+def test_two_simultaneous_bookings_for_one_candidate_produce_one_interview(app, hr, sql, java, ann):
+    barrier = threading.Barrier(2)
+    (candidate,) = [new_candidate(app.test_client(), java)]
+
+    def attempt(start):
+        client = app.test_client()
+        client.post("/login", data={"user_id": hr})
+        barrier.wait()
+        client.post(f"/hr/candidates/{candidate}/book", data=fields(ann, start=start))
+
+    threads = [
+        threading.Thread(target=attempt, args=(start,))
+        for start in ("2026-12-14T09:00:00Z", "2026-12-14T10:00:00Z")
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert len(stored(sql)) == 1
+    assert sql("SELECT status FROM interviews") == [("planned",)]
+
+
+# --- one candidate, one interview ---------------------------------------------------------------
+
+NOT_NEW = "An interview can only be arranged for a new candidate."
+
+
+def test_a_planned_candidate_cannot_be_booked_again(client, hr, sql, java, ann):
+    candidate = new_candidate(client, java)
+    assert book(client, java, ann, candidate=candidate).status_code == 302
+    before = stored(sql)
+    response = book(client, java, ann, candidate=candidate, start="2026-12-14T10:00:00Z")
+    assert response.status_code == 302 and response.headers["Location"] == "/hr"
+    html = book(
+        client, java, ann, candidate=candidate, start="2026-12-14T10:00:00Z", follow=True
+    ).get_data(as_text=True)
+    assert NOT_NEW in html and 'class="flash flash-error"' in html
+    assert stored(sql) == before  # the second, still free, slot was not used
+    assert search_times(client, java) == ["11:00 – 12:00"]  # the slot we tried is still free
+
+
+@pytest.mark.parametrize("status", ["done", "cancelled"])
+def test_done_and_cancelled_candidates_cannot_be_booked(client, hr, sql, java, ann, status):
+    candidate = new_candidate(client, java)
+    if status == "cancelled":
+        sql("UPDATE interviews SET status = 'cancelled' WHERE id = ?", (candidate,))
+    else:
+        book(client, java, ann, candidate=candidate, start="2026-12-14T10:00:00Z")
+        sql("UPDATE interviews SET status = 'done' WHERE id = ?", (candidate,))
+    before = sql("SELECT * FROM interviews")
+    html = book(client, java, ann, candidate=candidate, follow=True).get_data(as_text=True)
+    assert NOT_NEW in html
+    assert sql("SELECT * FROM interviews") == before
+
+
+def test_booking_one_candidate_leaves_the_others_alone(client, hr, sql, java, ann):
+    first = new_candidate(client, java, name="First")
+    second = new_candidate(client, java, name="Second")
+    book(client, java, ann, candidate=first)
+    assert sql("SELECT id, status FROM interviews ORDER BY id") == [
+        (first, "planned"),
+        (second, "new"),
+    ]
+
+
+def test_the_message_for_a_candidate_who_is_not_new_is_translated(client, hr, java, ann):
+    candidate = new_candidate(client, java)
+    book(client, java, ann, candidate=candidate)
+    html = book(client, java, ann, lang="pl", candidate=candidate, follow=True).get_data(
+        as_text=True
+    )
+    assert "Rozmowę można umówić tylko dla nowego kandydata." in html
 
 
 # --- foreign keys: what an interview protects ---------------------------------------------------
@@ -382,21 +499,33 @@ def test_a_level_used_by_an_interview_cannot_be_deleted(admin, sql, booked):
 
 
 @pytest.mark.parametrize("role", ["interviewer", "admin"])
-def test_other_roles_cannot_book(client, sign_in, sql, java, ann, role):
+def test_other_roles_cannot_book(client, sign_in, sql, java, ann, make_user, role):
+    make_user("Hanna", "hr")
+    candidate = new_candidate(client, java)
     sign_in(role)
-    response = client.post("/hr/book", data=fields(java, ann))
+    response = client.post(f"/hr/candidates/{candidate}/book", data=fields(ann))
     assert response.status_code == 403
-    assert stored(sql) == []
+    assert client.get(f"/hr/candidates/{candidate}/arrange").status_code == 403
+    assert stored(sql) == [] and sql("SELECT status FROM interviews") == [("new",)]
 
 
-def test_signed_out_visitors_are_sent_to_login(client, sql, java, ann):
-    response = client.post("/hr/book", data=fields(java, ann))
-    assert response.status_code == 302 and response.headers["Location"] == "/login"
+def test_signed_out_visitors_are_sent_to_login(client, sql, java, ann, make_user):
+    make_user("Hanna", "hr")
+    candidate = new_candidate(client, java)
+    for response in (
+        client.post(f"/hr/candidates/{candidate}/book", data=fields(ann)),
+        client.get(f"/hr/candidates/{candidate}/arrange"),
+    ):
+        assert response.status_code == 302 and response.headers["Location"] == "/login"
     assert stored(sql) == []
 
 
 def test_booking_needs_a_post(client, hr):
-    assert client.get("/hr/book").status_code == 405
+    assert client.get("/hr/candidates/1/book").status_code == 405
+
+
+def test_the_old_name_based_booking_is_gone(client, hr, java, ann):
+    assert client.post("/hr/book", data={"name": "Jan", "area": java}).status_code == 404
 
 
 # --- daylight saving ----------------------------------------------------------------------------

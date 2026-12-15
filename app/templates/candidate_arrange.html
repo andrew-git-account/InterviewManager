@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Arrange interview") }} - {{ super() }}{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('main.hr_home') }}">{{ _("Back to the HR area") }}</a>
+
+  <div class="card" id="candidate-summary">
+    <h1>{{ _("Arrange interview") }}</h1>
+    <dl class="summary">
+      <dt>{{ _("Candidate") }}</dt><dd>{{ candidate.name }}</dd>
+      <dt>{{ _("Area") }}</dt><dd>{{ candidate.area }}</dd>
+      <dt>{{ _("Seniority level") }}</dt><dd>{{ candidate.level }}</dd>
+    </dl>
+    <form method="get" action="{{ url_for('hr_candidates.arrange', candidate_id=candidate.id) }}">
+      <div class="field{% if error %} has-error{% endif %}">
+        <label for="duration">{{ _("Duration") }}</label>
+        <select id="duration" name="duration">
+          {% for minutes, label in durations %}
+            <option value="{{ minutes }}"{% if duration == minutes|string %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        {% if error %}<span class="field-error" role="alert">{{ error }}</span>{% endif %}
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn">{{ _("Find slots") }}</button>
+      </div>
+    </form>
+  </div>
+
+  {% if found is not none %}
+    <section class="card" id="slot-results">
+      <h2>{{ _("Free slots") }}</h2>
+      {% if found %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{{ _("Date") }}</th>
+                <th>{{ _("Time") }}</th>
+                <th>{{ _("Interviewer") }}</th>
+                <th class="actions">{{ _("Actions") }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% include "_slot_rows.html" %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted">{{ _("No free slots found for this area, seniority level and duration.") }}</p>
+      {% endif %}
+    </section>
+  {% endif %}
+{% endblock %}

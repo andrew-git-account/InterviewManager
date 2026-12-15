@@ -1,7 +1,6 @@
 from flask import Blueprint, g, redirect, render_template, request, url_for
 
-from . import slots
-from .admin import KINDS, list_catalog_items
+from . import candidate_list, candidates
 from .auth import home_url, role_required
 from .availability import calendar_context
 from .db import get_db
@@ -32,27 +31,21 @@ def interviewer_home():
 @bp.route("/hr")
 @role_required("hr")
 def hr_home():
+    """The HR candidate list: tabs by status, chosen with ?status= (none means all)."""
     db = get_db()
-    areas = list_catalog_items(db, KINDS["areas"])
-    levels = list_catalog_items(db, KINDS["seniority-levels"])
-    values = {"name": "", "area": "", "seniority": "", "duration": str(slots.DEFAULT_DURATION)}
-    errors, found = {}, None
-    # The search form is submitted with GET and always carries "name"; that marks a search.
-    if "name" in request.args:
-        values, errors = slots.parse_search(db, request.args)
-        if not errors:
-            found = slots.find_slots(
-                db, int(values["area"]), int(values["seniority"]), int(values["duration"])
-            )
+    status = request.args.get("status") or None
+    status_error = status is not None and status not in candidates.STATUSES
+    counts = candidate_list.status_counts(db)
     return (
         render_template(
             "hr.html",
-            areas=areas,
-            levels=levels,
-            durations=slots.duration_options(),
-            values=values,
-            errors=errors,
-            found=found,
+            statuses=candidates.STATUSES,
+            status_labels=candidates.STATUS_LABELS,
+            status=status,
+            status_error=status_error,
+            counts=counts,
+            total=sum(counts.values()),
+            candidates=None if status_error else candidate_list.list_candidates(db, status),
         ),
-        400 if errors else 200,
+        400 if status_error else 200,
     )

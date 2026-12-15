@@ -1,4 +1,4 @@
-"""SP-005: HR search for free interview slots.
+"""SP-005: the free interview slots (since SP-018 shown on the arrange page of a new candidate).
 
 The clock is fixed at 2026-12-10 12:00 in Warsaw (11:00 UTC, winter time), so the range is
 2026-12-10 to 2026-12-23. Windows and qualifications are inserted directly; the SP-004 rules that
@@ -6,6 +6,7 @@ keep real windows tidy are tested there, so these tests may also use windows the
 """
 
 import re
+import sqlite3
 from datetime import UTC, datetime
 
 import pytest
@@ -56,11 +57,27 @@ def add_window(sql, user_id, start_utc, end_utc):
     )
 
 
+def new_candidate(client, area, level, name="Jan Kowalski"):
+    """Insert a new candidate (an unplanned record) for the HR user and return its id."""
+    con = sqlite3.connect(client.application.config["DATABASE"])
+    try:
+        (hr_id,) = con.execute("SELECT id FROM users WHERE role = 'hr' ORDER BY id").fetchone()
+        cur = con.execute(
+            "INSERT INTO interviews (candidate_name, area_id, seniority_id, status, created_by_id,"
+            " created_at) VALUES (?, ?, ?, 'new', ?, '2026-12-01T08:00:00Z')",
+            (name, area, level, hr_id),
+        )
+        con.commit()
+        return cur.lastrowid
+    finally:
+        con.close()
+
+
 def search(client, area, level=SENIOR, minutes=60, name="Jan Kowalski", lang="en"):
+    """The arrange page of a fresh candidate of this area and level, for this duration."""
+    candidate = new_candidate(client, area, level, name)
     client.set_cookie("lang", lang)
-    return client.get(
-        "/hr", query_string={"name": name, "area": area, "seniority": level, "duration": minutes}
-    )
+    return client.get(f"/hr/candidates/{candidate}/arrange", query_string={"duration": minutes})
 
 
 def rows(response):
@@ -249,125 +266,6 @@ def test_interviewer_names_are_escaped(client, hr, sql, java, make_interviewer):
     add_window(sql, ann, "2026-12-14T09:00:00Z", "2026-12-14T10:00:00Z")
     html = search(client, java, SENIOR).get_data(as_text=True)
     assert "&lt;b&gt;Ann&lt;/b&gt;" in html and "<b>Ann</b>" not in html
-
-
-# --- the form ---------------------------------------------------------------------------------
-
-
-def test_form_without_a_search_shows_defaults_and_no_results(client, hr, sql, java):
-    client.set_cookie("lang", "en")
-    response = client.get("/hr")
-    html = response.get_data(as_text=True)
-    assert response.status_code == 200
-    assert '<option value="60" selected>1 hour</option>' in html
-    assert 'id="slot-results"' not in html
-    assert 'method="get"' in html
-
-
-def test_selects_list_areas_and_levels_in_the_active_language_and_order(client, hr, sql):
-    add_area(sql, "Zeta", "Alfa PL")
-    add_area(sql, "Alpha", "Zulu PL")
-    client.set_cookie("lang", "en")
-    en = client.get("/hr").get_data(as_text=True)
-    assert en.index(">Alpha</option>") < en.index(">Zeta</option>")
-    client.set_cookie("lang", "pl")
-    pl = client.get("/hr").get_data(as_text=True)
-    assert pl.index(">Alfa PL</option>") < pl.index(">Zulu PL</option>")
-    assert (
-        pl.index(">Starszy</option>") < pl.index(">Średni</option>") < pl.index(">Młodszy</option>")
-    )
-    for label in ("30 minut", "1 godzina", "1,5 godziny", "2 godziny"):
-        assert f">{label}</option>" in pl
-
-
-def test_search_values_stay_in_the_form(client, hr, sql, java):
-    other = add_area(sql, "Business Analyst", "Analityk biznesowy")
-    response = search(client, other, JUNIOR, 90, name="  Jan Kowalski  ")
-    html = response.get_data(as_text=True)
-    assert 'value="Jan Kowalski"' in html  # trimmed
-    assert f'<option value="{other}" selected>' in html
-    assert f'<option value="{JUNIOR}" selected>' in html
-    assert '<option value="90" selected>' in html
-
-
-def test_candidate_name_is_escaped_in_the_form(client, hr, sql, java):
-    html = search(client, java, name='"><script>x</script>').get_data(as_text=True)
-    assert "<script>x</script>" not in html
-
-
-@pytest.mark.parametrize(
-    ("changes", "field", "message"),
-    [
-        ({"name": ""}, "name", "Name is required."),
-        ({"name": "   "}, "name", "Name is required."),
-        ({"name": "x" * 101}, "name", "Name must be at most 100 characters."),
-        ({"area": ""}, "area", "Select an area."),
-        ({"area": "999"}, "area", "Select an area."),
-        ({"area": "abc"}, "area", "Select an area."),
-        ({"seniority": ""}, "seniority", "Select a seniority level."),
-        ({"seniority": "999"}, "seniority", "Select a seniority level."),
-        ({"seniority": "abc"}, "seniority", "Select a seniority level."),
-        ({"duration": "45"}, "duration", "Select a duration."),
-        ({"duration": "150"}, "duration", "Select a duration."),
-        ({"duration": "abc"}, "duration", "Select a duration."),
-        ({"duration": ""}, "duration", "Select a duration."),
-    ],
-)
-def test_invalid_input_shows_an_inline_error_and_no_results(
-    client, hr, sql, java, make_interviewer, changes, field, message
-):
-    ann = make_interviewer("Ann", java, SENIOR)
-    add_window(sql, ann, "2026-12-14T09:00:00Z", "2026-12-14T10:00:00Z")
-    params = {"name": "Jan", "area": java, "seniority": SENIOR, "duration": 60, **changes}
-    client.set_cookie("lang", "en")
-    response = client.get("/hr", query_string=params)
-    html = response.get_data(as_text=True)
-    assert response.status_code == 400
-    assert f'<span class="field-error" role="alert">{message}</span>' in html
-    assert html.count('class="field-error"') == 1
-    assert 'id="slot-results"' not in html
-
-
-def test_missing_parameters_are_all_reported(client, hr, sql, java):
-    client.set_cookie("lang", "pl")
-    response = client.get("/hr", query_string={"name": ""})
-    html = response.get_data(as_text=True)
-    assert response.status_code == 400
-    for message in (
-        "Nazwa jest wymagana.",
-        "Wybierz obszar.",
-        "Wybierz poziom doświadczenia.",
-    ):
-        assert message in html
-
-
-def test_without_areas_or_levels_a_message_replaces_the_form(client, hr, sql, java):
-    client.set_cookie("lang", "en")
-    sql("DELETE FROM seniority_levels")
-    html = client.get("/hr").get_data(as_text=True)
-    assert "There are no areas or seniority levels yet. Ask an administrator to add them." in html
-    assert 'name="area"' not in html
-    sql("DELETE FROM areas")
-    assert 'name="area"' not in client.get("/hr").get_data(as_text=True)
-
-
-def test_search_is_a_get_request(client, hr):
-    assert client.post("/hr", data={"name": "Jan"}).status_code == 405
-
-
-# --- access -----------------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize("role", ["interviewer", "admin"])
-def test_other_roles_get_403(client, sign_in, role):
-    sign_in(role)
-    assert client.get("/hr").status_code == 403
-    assert client.get("/hr", query_string={"name": "Jan"}).status_code == 403
-
-
-def test_signed_out_visitors_are_sent_to_login(client):
-    response = client.get("/hr", query_string={"name": "Jan"})
-    assert response.status_code == 302 and response.headers["Location"] == "/login"
 
 
 # --- daylight saving --------------------------------------------------------------------------

@@ -19,6 +19,7 @@ from .availability import (
     to_utc_text,
     zone,
 )
+from .candidates import SCHEDULED_SQL
 
 MAX_NAME_LENGTH = 100
 DURATIONS = (30, 60, 90, 120)
@@ -71,7 +72,8 @@ def find_slots(db, area_id: int, seniority_id: int, minutes: int) -> list[Slot]:
     ).fetchall()
     booked = {}
     for row in db.execute(
-        "SELECT interviewer_id, start_utc, end_utc FROM interviews WHERE end_utc > ?",
+        "SELECT interviewer_id, start_utc, end_utc FROM interviews"
+        f" WHERE {SCHEDULED_SQL} AND end_utc > ?",
         (to_utc_text(now),),
     ):
         booked.setdefault(row["interviewer_id"], []).append(
@@ -100,23 +102,6 @@ def exists(db, table: str, raw) -> bool:
     return db.execute(f"SELECT 1 FROM {table} WHERE id = ?", (item_id,)).fetchone() is not None
 
 
-def parse_search(db, args) -> tuple[dict, dict]:
-    """Read the search form from the query string: (values to show again, errors by field)."""
-    values = {
-        "name": (args.get("name") or "").strip(),
-        "area": args.get("area", ""),
-        "seniority": args.get("seniority", ""),
-        "duration": args.get("duration", str(DEFAULT_DURATION)),
-    }
-    errors = {}
-    if not values["name"]:
-        errors["name"] = _("Name is required.")
-    elif len(values["name"]) > MAX_NAME_LENGTH:
-        errors["name"] = _("Name must be at most %(max)d characters.", max=MAX_NAME_LENGTH)
-    if not exists(db, "areas", values["area"]):
-        errors["area"] = _("Select an area.")
-    if not exists(db, "seniority_levels", values["seniority"]):
-        errors["seniority"] = _("Select a seniority level.")
-    if values["duration"] not in {str(minutes) for minutes in DURATIONS}:
-        errors["duration"] = _("Select a duration.")
-    return values, errors
+def valid_duration(text) -> bool:
+    """Whether ``text`` is one of the offered durations (30 to 120 minutes in 30-minute steps)."""
+    return text in {str(minutes) for minutes in DURATIONS}

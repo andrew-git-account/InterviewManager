@@ -1,96 +1,23 @@
-"""Interviews: booking (SP-011) and the list of scheduled interviews (SP-006).
+"""The list of scheduled interviews (SP-006), read-only, for HR and admin.
 
-Booking is the Book button next to every slot found by the HR search.
-
-Booking runs the SP-005 search again inside a write-locked transaction and accepts only a slot
-that the search returns, so search and booking always apply the same rules (qualification, grid,
-range, availability window, no overlap with a booked interview) and two bookings cannot both
-take the same time.
+Only records with a slot (status planned or done) are listed; booking lives in
+app/hr_candidates.py.
 """
 
 import re
 from datetime import UTC, date, datetime, time, timedelta
 
-from flask import Blueprint, flash, g, redirect, render_template, request, url_for
+from flask import Blueprint, render_template, request
 from flask_babel import gettext as _
 
 from . import clock, slots
 from .admin import KINDS, list_catalog_items, localized_name
 from .auth import role_required
-from .availability import from_utc_text, to_utc_text, transaction, zone
+from .availability import from_utc_text, to_utc_text, zone
+from .candidates import SCHEDULED_SQL
 from .db import get_db
-from .i18n import date_local, time_local
 
 bp = Blueprint("interviews", __name__)
-
-
-def _parse_instant(text):
-    try:
-        return from_utc_text(text or "")
-    except ValueError:
-        return None
-
-
-def _confirmation(slot, candidate, minutes):
-    return _(
-        "Interview booked: %(candidate)s with %(interviewer)s on %(date)s, "
-        "%(start)s – %(end)s (%(duration)s).",
-        candidate=candidate,
-        interviewer=slot.interviewer_name,
-        date=date_local(slot.start),
-        start=time_local(slot.start),
-        end=time_local(slot.end),
-        duration=dict(slots.duration_options())[minutes],
-    )
-
-
-@bp.post("/hr/book")
-@role_required("hr")
-def book():
-    db = get_db()
-    values, errors = slots.parse_search(db, request.form)
-    # Both outcomes go back to the same search: invalid input shows the form errors there,
-    # anything else shows the refreshed results.
-    back = redirect(
-        url_for(
-            "main.hr_home",
-            name=values["name"],
-            area=values["area"],
-            seniority=values["seniority"],
-            duration=values["duration"],
-        )
-    )
-    if errors:
-        return back
-    minutes = int(values["duration"])
-    start = _parse_instant(request.form.get("start"))
-    interviewer_id = request.form.get("interviewer", type=int)
-
-    def work():
-        for slot in slots.find_slots(db, int(values["area"]), int(values["seniority"]), minutes):
-            if slot.interviewer_id == interviewer_id and slot.start == start:
-                db.execute(
-                    "INSERT INTO interviews (candidate_name, interviewer_id, booked_by_id,"
-                    " area_id, seniority_id, start_utc, end_utc) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    (
-                        values["name"],
-                        slot.interviewer_id,
-                        g.user["id"],
-                        int(values["area"]),
-                        int(values["seniority"]),
-                        slot.start.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                        slot.end.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    ),
-                )
-                return slot
-        return None
-
-    booked = transaction(db, work) if start is not None and interviewer_id else None
-    if booked is None:
-        flash(_("That time is no longer available. Please choose another."), "error")
-    else:
-        flash(_confirmation(booked, values["name"], minutes), "success")
-    return back
 
 
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -148,7 +75,7 @@ def parse_filters(db, args):
 
 def _scheduled(db, values):
     """The interviews matching the (already validated) filters, earliest first."""
-    where, params = [], []
+    where, params = [f"i.{SCHEDULED_SQL}"], []
     if values["date_from"]:
         where.append("i.start_utc >= ?")
         params.append(to_utc_text(_local_midnight_utc(_parse_day(values["date_from"]))))

@@ -51,9 +51,10 @@ def add_interview(
     sql, interviewer, hr, area, start_utc, end_utc, name="Jan Kowalski", level=SENIOR
 ):
     sql(
-        "INSERT INTO interviews (candidate_name, interviewer_id, booked_by_id, area_id,"
-        " seniority_id, start_utc, end_utc) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        (name, interviewer, hr, area, level, start_utc, end_utc),
+        "INSERT INTO interviews (candidate_name, area_id, seniority_id, status, created_by_id,"
+        " created_at, interviewer_id, booked_by_id, start_utc, end_utc)"
+        " VALUES (?, ?, ?, 'planned', ?, '2026-12-01T08:00:00Z', ?, ?, ?, ?)",
+        (name, area, level, hr, interviewer, hr, start_utc, end_utc),
     )
 
 

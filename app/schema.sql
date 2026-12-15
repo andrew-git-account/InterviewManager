@@ -51,19 +51,34 @@ CREATE TABLE IF NOT EXISTS availability_windows (
 
 CREATE INDEX IF NOT EXISTS idx_availability_user_start ON availability_windows (user_id, start_utc);
 
--- Booked interviews (SP-011). Every reference uses the default NO ACTION, so a user, area or
--- seniority level that an interview points at cannot be deleted (SP-002 and SP-003 rely on the
--- IntegrityError). The duration is end_utc - start_utc.
+-- Interview records, which are also the candidates (SP-011, SP-015). A record starts as "new" (no
+-- interview arranged: the four slot fields are NULL) and becomes "planned" when a slot is booked;
+-- "done" and "cancelled" are set by later stories. The slot fields are all set or all empty, and
+-- planned and done records always have them. Every reference uses the default NO ACTION, so a
+-- user, area or seniority level that a record points at cannot be deleted (SP-002 and SP-003 rely
+-- on the IntegrityError). The duration is end_utc - start_utc. The status values are also listed in
+-- app/candidates.py.
 CREATE TABLE IF NOT EXISTS interviews (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     candidate_name TEXT NOT NULL,
-    interviewer_id INTEGER NOT NULL REFERENCES users(id),
-    booked_by_id INTEGER NOT NULL REFERENCES users(id),
     area_id INTEGER NOT NULL REFERENCES areas(id),
     seniority_id INTEGER NOT NULL REFERENCES seniority_levels(id),
-    start_utc TEXT NOT NULL,
-    end_utc TEXT NOT NULL,
-    CHECK (end_utc > start_utc)
+    status TEXT NOT NULL CHECK (status IN ('new', 'planned', 'done', 'cancelled')),
+    created_by_id INTEGER NOT NULL REFERENCES users(id),
+    created_at TEXT NOT NULL,
+    interviewer_id INTEGER REFERENCES users(id),
+    booked_by_id INTEGER REFERENCES users(id),
+    start_utc TEXT,
+    end_utc TEXT,
+    CHECK (end_utc > start_utc),
+    CHECK (
+        (interviewer_id IS NULL AND booked_by_id IS NULL AND start_utc IS NULL AND end_utc IS NULL)
+        OR (interviewer_id IS NOT NULL AND booked_by_id IS NOT NULL
+            AND start_utc IS NOT NULL AND end_utc IS NOT NULL)
+    ),
+    CHECK (status <> 'new' OR start_utc IS NULL),
+    CHECK (status NOT IN ('planned', 'done') OR start_utc IS NOT NULL)
 );
 
 CREATE INDEX IF NOT EXISTS idx_interviews_interviewer_start ON interviews (interviewer_id, start_utc);
+CREATE INDEX IF NOT EXISTS idx_interviews_status ON interviews (status);
