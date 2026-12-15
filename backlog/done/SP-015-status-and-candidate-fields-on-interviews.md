@@ -1,7 +1,7 @@
 # SP-015: Status and candidate fields on interviews
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 HR will work with candidates, and a candidate is an interview record with a status: `new` (no interview arranged yet), `planned`, `done` or `cancelled`. This story changes the `interviews` table to hold that: candidate fields, a stored status, and slot fields that stay empty until an interview is arranged. The existing free-text slot search and booking keep working on the new model, so the application stays usable until SP-018 replaces them. Nothing sets `done` or `cancelled` yet; cancel and marking as done are separate, later stories.
@@ -20,4 +20,10 @@ HR will work with candidates, and a candidate is an interview record with a stat
 Cancel is out of scope for now; when built it will work from any status except `cancelled`. Marking as done is meant for the recruiter (the interviewer) and is also a later story. Existing data may be deleted, so no migration is written. The unplanned (`new`) record is later shown to HR as a candidate (SP-016).
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-16.
+
+- `app/schema.sql`: `interviews` is now the candidate / interview record (`candidate_name`, `area_id`, `seniority_id`, `status` new/planned/done/cancelled, `created_by_id`, `created_at`, nullable slot fields) with CHECK constraints (slot all-null or all-set; new has no slot, planned and done have one).
+- `app/db.py`: `_drop_old_interviews` drops an `interviews` table without a `status` column once at start (old data intentionally discarded).
+- `app/candidates.py` (new): status constants and `SCHEDULED_SQL`.
+- `app/slots.py`, `app/availability.py`, `app/interviews.py`: every query that reads a slot filters with `SCHEDULED_SQL` (planned and done only); booking inserts a `planned` record.
+- Tests: new `tests/test_interview_status.py` (35 tests); direct inserts adapted in calendar, list and booking tests. Full suite at close: 643 passed.

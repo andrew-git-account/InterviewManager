@@ -1,7 +1,7 @@
 # SP-017: HR adds a candidate
 
 **Priority**: Medium
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 HR can add a candidate in two ways: manually, by entering the necessary fields, or by importing from an external system. For the prototype the import is only a button that tells the user politely that it does not work yet.
@@ -18,4 +18,8 @@ HR can add a candidate in two ways: manually, by entering the necessary fields, 
 Depends on SP-015 and SP-016. Editing or deleting a candidate is not part of this story.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-16.
+
+- `app/hr_candidates.py` (new blueprint): `GET/POST /hr/candidates/new` (name, area, level; 400 with inline errors; inserts a `new` record) and `POST /hr/candidates/import` (prototype placeholder, flashes an info message, changes nothing).
+- `app/templates/candidate_form.html` (new); Add candidate and Import buttons on `hr.html`; `.flash-info` style. EN/PL catalogs updated.
+- Tests: new `tests/test_add_candidate.py` (29 tests); page added to `tests/test_i18n.py`. Full suite at close: 643 passed.

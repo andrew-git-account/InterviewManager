@@ -1,7 +1,7 @@
 # SP-018: HR arranges an interview for a candidate
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 HR arranges the interview for a candidate who is still `new`: the free slots are found for that candidate's area and seniority level, HR chooses a duration and one slot, and the candidate becomes `planned`. This replaces the free-text search and the name-based booking that SP-005 and SP-011 delivered.
@@ -19,4 +19,9 @@ HR arranges the interview for a candidate who is still `new`: the free slots are
 Depends on SP-015, SP-016 and SP-017 (to have candidates to arrange). Rearranging or cancelling an interview is out of scope.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-16.
+
+- `app/hr_candidates.py`: `GET /hr/candidates/<id>/arrange` (free slots for the candidate's area and level, duration picker, 400 / 404 / not-new handling) and `POST /hr/candidates/<id>/book` (re-runs `find_slots` in a `BEGIN IMMEDIATE` transaction, updates the record to `planned` only while still `new`, with a guarded `UPDATE` and rowcount check).
+- `app/templates/candidate_arrange.html` (new), `_slot_rows.html`, `hr.html` (Arrange interview link on new rows; slot-search card removed), `app/routes.py` (search logic removed), `app/slots.py` (`parse_search` removed, `valid_duration` added), `app/interviews.py` (old `POST /hr/book` removed; only the SP-006 list remains).
+- EN/PL strings added; CLAUDE.md HR, slot search, booking and list notes updated; dev database's old interviews dropped on the schema change as approved.
+- Tests: new `tests/test_arrange.py` (18 tests); `tests/test_booking.py` and `tests/test_slots.py` rewritten for the candidate flow; other tests adapted. Nine deliberate-breakage checks run (eight caught, one equivalent mutant). Full suite at close: 643 passed.

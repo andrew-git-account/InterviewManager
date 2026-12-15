@@ -1,7 +1,7 @@
 # SP-016: HR candidate list by status
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 The HR home page `/hr` becomes the list of candidates (the interview records of SP-015) so that HR can see everyone in one place and filter by status: new, planned, done and cancelled. The list is read-only in this story; adding candidates, arranging interviews and the other status changes follow in later stories.
@@ -20,4 +20,10 @@ The HR home page `/hr` becomes the list of candidates (the interview records of 
 Depends on SP-015. The Done and Cancelled tabs stay empty until the stories that set those statuses exist; this is intended. Admin does not see candidates at this stage; the scheduled-interviews page (SP-006) stays as it is.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-16.
+
+- `app/candidate_list.py` (new): `status_counts` and `list_candidates` (newest first, LEFT JOIN to the interviewer).
+- `app/routes.py` `hr_home`: `?status=` filter, unknown value gives 400.
+- `app/templates/hr.html`, `app/static/style.css`: candidates card with All / New / Planned / Done / Cancelled tabs and counts, status badges, empty states.
+- `app/candidates.py`: lazy `STATUS_LABELS`. EN/PL catalogs updated.
+- Tests: new `tests/test_candidate_list.py`; pages added to `tests/test_i18n.py`. Full suite at close: 643 passed.
