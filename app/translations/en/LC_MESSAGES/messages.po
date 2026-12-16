@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 01:28+0100\n"
+"POT-Creation-Date: 2026-12-16 04:25+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -104,19 +104,23 @@ msgstr "This English name already exists."
 msgid "This Polish name already exists."
 msgstr "This Polish name already exists."
 
-#: app/auth.py:12
+#: app/auth.py:25
 msgid "Admin"
 msgstr "Admin"
 
-#: app/auth.py:13 app/templates/candidate_arrange.html:39 app/templates/candidate_cancel.html:14
+#: app/auth.py:26 app/templates/candidate_arrange.html:39 app/templates/candidate_cancel.html:14
 #: app/templates/filled_form.html:12 app/templates/hr.html:37 app/templates/interviews_list.html:35
 #: app/templates/interviews_list.html:65
 msgid "Interviewer"
 msgstr "Interviewer"
 
-#: app/auth.py:14
+#: app/auth.py:27
 msgid "HR representative"
 msgstr "HR representative"
+
+#: app/auth.py:140
+msgid "Wrong password."
+msgstr "Wrong password."
 
 #: app/availability.py:68 app/availability.py:109
 msgid "The calendar sent a time that could not be read."
@@ -748,4 +752,20 @@ msgstr "Signed in as %(name)s (%(role)s)."
 #: app/templates/role_home.html:7
 msgid "Navigation"
 msgstr "Navigation"
+
+#: app/templates/site_password.html:2 app/templates/site_password.html:10
+msgid "Password"
+msgstr "Password"
+
+#: app/templates/site_password.html:5
+msgid "Password required"
+msgstr "Password required"
+
+#: app/templates/site_password.html:6
+msgid "Enter the password to open this site."
+msgstr "Enter the password to open this site."
+
+#: app/templates/site_password.html:14
+msgid "Continue"
+msgstr "Continue"
 

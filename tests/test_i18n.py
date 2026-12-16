@@ -165,6 +165,21 @@ def test_every_page_renders_in_both_languages(client, sign_in, sql, path, role, 
 
 
 @pytest.mark.parametrize("lang", ["pl", "en"])
+@pytest.mark.parametrize("error", [False, True])
+def test_site_password_page_renders_in_both_languages(app, lang, error):
+    app.config["SITE_PASSWORD"] = "secret"
+    client = app.test_client()
+    client.set_cookie("lang", lang)
+    if error:
+        response = client.post("/site-password", data={"password": "bad"})
+        assert response.status_code == 401
+    else:
+        response = client.get("/site-password")
+        assert response.status_code == 200
+    assert f'<html lang="{lang}">'.encode() in response.data
+
+
+@pytest.mark.parametrize("lang", ["pl", "en"])
 def test_catalog_covers_every_source_string_and_has_no_empty_translation(lang):
     catalog = _catalog(lang)
     translated = {m.id: m.string for m in catalog if m.id}
