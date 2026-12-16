@@ -70,6 +70,23 @@ Translation catalogs (`pybabel` from the venv; catalogs live in `app/translation
 .venv\Scripts\pybabel compile -d app/translations                                # 4. compile .mo (committed)
 ```
 
+## Deployment (Azure App Service, SP-025)
+
+The prototype runs at `https://interview-manager-app.azurewebsites.net` (the same subscription, resource group and plan as ShoppingTracker, whose setup this follows: `C:\Users\abihun\Projects\ShoppingTracker\backlog\done\SP-011-deploy-application-to-azure.md`).
+
+- **Resources:** resource group `shopping-tracker-rg`, App Service plan `shopping-tracker-plan` (F1, Linux, Switzerland North, shared with ShoppingTracker, so its quotas are shared too), web app `interview-manager-app` (Python 3.13, HTTPS only; `az webapp create` leaves HTTPS only off, so it was switched on). F1 sleeps when idle and the first request after that is slow.
+- **App Settings** (never commit values): `SECRET_KEY` (random, 64 hex characters), `INTERVIEW_TIMEZONE=Europe/Warsaw`, `INTERVIEW_DATABASE=/home/data/interviews.sqlite`, `SCM_DO_BUILD_DURING_DEPLOYMENT=true`. The database therefore lives on App Service's persistent `/home` storage; the folder the code runs from is rebuilt on every start and must not hold data. The Azure Files mount ShoppingTracker uses is avoided on purpose: SQLite locking is unreliable over SMB. Keep one worker and one instance (`startup.txt`: `gunicorn --bind=0.0.0.0:8000 --workers 1 --threads 4 --timeout 120 "app:create_app()"`); the same command is stored as the app's startup command.
+- **Redeploy** (PowerShell, from the repo root, after committing: only committed files are packaged):
+
+```powershell
+git archive --format=zip --output="$env:TEMP\im-deploy.zip" HEAD
+az webapp deployment source config-zip --resource-group shopping-tracker-rg --name interview-manager-app --src "$env:TEMP\im-deploy.zip"
+```
+
+  Then check that `https://interview-manager-app.azurewebsites.net/login` answers 200. The command can take 10 minutes or more on F1 (Oryx build and restart) and may outlast a tool timeout. It can also end with "Site failed to start within 10 mins" although the site is healthy (seen on the first deploy: a container exited with code 3 while the build was still running, then the next start succeeded and the CLI never reconciled): do not trust that message alone, check `/login` and the logs: `az webapp log deployment show` (build) and `az webapp log startup show` (container, look for "Site startup probe succeeded"), both with `--name interview-manager-app --resource-group shopping-tracker-rg`. Changing an App Setting or the startup command needs only `az webapp config appsettings set` or the `az rest` call below, no redeploy.
+- **Pitfalls:** do not use `az webapp deploy --type zip` (it skips the dependency build). PowerShell strips the quotes around `"app:create_app()"` in `az webapp config set --startup-file`, so the startup command is stored with `az rest --method patch` on `.../sites/interview-manager-app/config/web?api-version=2022-03-01` and a JSON body `{"properties": {"appCommandLine": "..."}}` read from a file. Git Bash rewrites values that start with `/` (for example `INTERVIEW_DATABASE=/home/...` became `C:/Program Files/Git/home/...`), so set App Settings from PowerShell and read them back. Basic-auth publishing credentials are disabled (401 from Kudu); to look at `/home` use `az account get-access-token --resource https://management.azure.com` as a bearer token against `https://interview-manager-app.scm.azurewebsites.net/api/vfs/data/`.
+- **Known risk:** the application has no real login (anyone can pick any user, Admin included), so the deployed URL is open. Restricting access (App Service Authentication with Microsoft Entra, or IP restrictions) is a separate story. The deployed database starts with only the seeded Admin.
+
 ## Architecture
 
 - `app/__init__.py` holds the `create_app(test_config=None)` factory. Tests pass a temporary `DATABASE` path through `test_config`; never point tests at `instance/`.
