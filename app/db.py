@@ -3,6 +3,13 @@ import sqlite3
 from flask import current_app, g
 
 SENIORITY_SEED = [("Senior", "Starszy"), ("Regular", "Średni"), ("Junior", "Młodszy")]
+# The interview form entries (SP-019): (English, Polish) descriptions, in display order.
+FORM_ENTRY_SEED = [
+    ("Requirements description", "Opis wymagań"),
+    ("Prioritisation", "Priorytetyzacja"),
+    ("Process definition", "Definicja procesu"),
+    ("Process description", "Opis procesu"),
+]
 
 
 def get_db():
@@ -44,6 +51,7 @@ def init_db():
     # Seniority levels are seeded only when their table is first created, so levels the admin
     # deleted do not come back on the next start.
     seed_seniority = not _table_exists(db, "seniority_levels")
+    seed_form_entries = not _table_exists(db, "form_entries")  # same rule (SP-019)
     with current_app.open_resource("schema.sql") as f:
         db.executescript(f.read().decode("utf-8"))
     if db.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
@@ -52,6 +60,12 @@ def init_db():
         db.executemany(
             "INSERT INTO seniority_levels (name_en, name_pl, sort_order) VALUES (?, ?, ?)",
             [(en, pl, position) for position, (en, pl) in enumerate(SENIORITY_SEED, start=1)],
+        )
+    if seed_form_entries:
+        db.executemany(
+            "INSERT INTO form_entries (description_en, description_pl, sort_order)"
+            " VALUES (?, ?, ?)",
+            [(en, pl, position) for position, (en, pl) in enumerate(FORM_ENTRY_SEED, start=1)],
         )
     db.commit()
 

@@ -2,6 +2,78 @@
 {% block heading_title %}{{ _("Interviewer area") }}{% endblock %}
 {% block heading %}{{ _("Interviewer area") }}{% endblock %}
 {% block extra %}
+  <section class="card" id="to-conduct">
+    <h2>{{ _("Interviews to conduct") }}</h2>
+    {% if to_conduct %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ _("Candidate") }}</th>
+              <th>{{ _("Area") }}</th>
+              <th>{{ _("Seniority level") }}</th>
+              <th>{{ _("Date") }}</th>
+              <th>{{ _("Time") }}</th>
+              <th class="actions">{{ _("Actions") }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for interview in to_conduct %}
+              <tr>
+                <td>{{ interview.candidate }}</td>
+                <td>{{ interview.area }}</td>
+                <td>{{ interview.level }}</td>
+                <td>{{ interview.start | date_local }}</td>
+                <td>{{ interview.start | time_local }} &ndash; {{ interview.end | time_local }}</td>
+                <td class="actions">
+                  <a class="btn btn-sm" href="{{ url_for('conduct.conduct', interview_id=interview.id) }}">{{ _("Conduct") }}</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">{{ _("There are no interviews to conduct.") }}</p>
+    {% endif %}
+  </section>
+
+  <section class="card" id="conducted">
+    <h2>{{ _("Conducted interviews") }}</h2>
+    {% if conducted %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>{{ _("Candidate") }}</th>
+              <th>{{ _("Area") }}</th>
+              <th>{{ _("Seniority level") }}</th>
+              <th>{{ _("Date") }}</th>
+              <th>{{ _("Time") }}</th>
+              <th class="actions">{{ _("Actions") }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for interview in conducted %}
+              <tr>
+                <td>{{ interview.candidate }}</td>
+                <td>{{ interview.area }}</td>
+                <td>{{ interview.level }}</td>
+                <td>{{ interview.start | date_local }}</td>
+                <td>{{ interview.start | time_local }} &ndash; {{ interview.end | time_local }}</td>
+                <td class="actions">
+                  <a class="btn btn-sm btn-outline" href="{{ url_for('conduct.filled_form', interview_id=interview.id) }}">{{ _("View") }}</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">{{ _("There are no conducted interviews yet.") }}</p>
+    {% endif %}
+  </section>
+
   <section class="card" id="availability">
     <h2>{{ _("My availability") }}</h2>
     <p class="muted">{{ _("Drag across the calendar to add a time when you can conduct interviews (at least 1 hour, in 30-minute steps). Drag a window to move it, drag its edge to resize it, click it to delete it.") }}</p>

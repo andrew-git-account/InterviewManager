@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 00:16+0100\n"
+"POT-Creation-Date: 2026-12-16 01:10+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -185,6 +185,28 @@ msgstr "Done"
 #: app/candidates.py:28
 msgid "Cancelled"
 msgstr "Cancelled"
+
+#: app/conduct.py:74 app/conduct.py:156
+msgid "Only a planned interview can be conducted."
+msgstr "Only a planned interview can be conducted."
+
+#: app/conduct.py:89
+msgid "The form contains an unknown entry."
+msgstr "The form contains an unknown entry."
+
+#: app/conduct.py:103
+msgid "Select a rating from 1 to 5."
+msgstr "Select a rating from 1 to 5."
+
+#: app/conduct.py:106
+#, python-format
+msgid "Comment must be at most %(max)d characters."
+msgstr "Comment must be at most %(max)d characters."
+
+#: app/conduct.py:171
+#, python-format
+msgid "Interview closed: %(candidate)s."
+msgstr "Interview closed: %(candidate)s."
 
 #: app/hr_candidates.py:31 app/users.py:68
 msgid "Name is required."
@@ -378,7 +400,7 @@ msgid "Save"
 msgstr "Save"
 
 #: app/templates/admin_catalog_form.html:12 app/templates/admin_user_form.html:12
-#: app/templates/candidate_form.html:37 app/templates/interviewer.html:26
+#: app/templates/candidate_form.html:37 app/templates/interviewer.html:98
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -388,7 +410,8 @@ msgid "Back to administration"
 msgstr "Back to administration"
 
 #: app/templates/admin_catalog_list.html:14 app/templates/admin_users.html:15
-#: app/templates/candidate_arrange.html:40 app/templates/hr.html:40
+#: app/templates/candidate_arrange.html:40 app/templates/hr.html:40 app/templates/interviewer.html:17
+#: app/templates/interviewer.html:53
 msgid "Actions"
 msgstr "Actions"
 
@@ -398,7 +421,7 @@ msgid "Edit"
 msgstr "Edit"
 
 #: app/templates/admin_catalog_list.html:24 app/templates/admin_users.html:43
-#: app/templates/interviewer.html:25
+#: app/templates/interviewer.html:97
 msgid "Delete"
 msgstr "Delete"
 
@@ -431,8 +454,9 @@ msgid "Add area qualifications"
 msgstr "Add area qualifications"
 
 #: app/templates/admin_user_form.html:40 app/templates/candidate_arrange.html:10
-#: app/templates/candidate_form.html:18 app/templates/hr.html:34 app/templates/interviews_list.html:25
-#: app/templates/interviews_list.html:63
+#: app/templates/candidate_form.html:18 app/templates/conduct.html:10 app/templates/filled_form.html:10
+#: app/templates/hr.html:34 app/templates/interviewer.html:13 app/templates/interviewer.html:49
+#: app/templates/interviews_list.html:25 app/templates/interviews_list.html:63
 msgid "Area"
 msgstr "Area"
 
@@ -466,13 +490,16 @@ msgstr "Arrange interview"
 msgid "Back to the HR area"
 msgstr "Back to the HR area"
 
-#: app/templates/candidate_arrange.html:9 app/templates/hr.html:33
+#: app/templates/candidate_arrange.html:9 app/templates/conduct.html:9 app/templates/filled_form.html:9
+#: app/templates/hr.html:33 app/templates/interviewer.html:12 app/templates/interviewer.html:48
 #: app/templates/interviews_list.html:62
 msgid "Candidate"
 msgstr "Candidate"
 
 #: app/templates/candidate_arrange.html:11 app/templates/candidate_form.html:27
-#: app/templates/hr.html:35 app/templates/interviews_list.html:64
+#: app/templates/conduct.html:11 app/templates/filled_form.html:11 app/templates/hr.html:35
+#: app/templates/interviewer.html:14 app/templates/interviewer.html:50
+#: app/templates/interviews_list.html:64
 msgid "Seniority level"
 msgstr "Seniority level"
 
@@ -488,13 +515,15 @@ msgstr "Find slots"
 msgid "Free slots"
 msgstr "Free slots"
 
-#: app/templates/candidate_arrange.html:37 app/templates/hr.html:38
-#: app/templates/interviews_list.html:59
+#: app/templates/candidate_arrange.html:37 app/templates/conduct.html:12
+#: app/templates/filled_form.html:12 app/templates/hr.html:38 app/templates/interviewer.html:15
+#: app/templates/interviewer.html:51 app/templates/interviews_list.html:59
 msgid "Date"
 msgstr "Date"
 
-#: app/templates/candidate_arrange.html:38 app/templates/hr.html:39
-#: app/templates/interviews_list.html:60
+#: app/templates/candidate_arrange.html:38 app/templates/conduct.html:13
+#: app/templates/filled_form.html:13 app/templates/hr.html:39 app/templates/interviewer.html:16
+#: app/templates/interviewer.html:52 app/templates/interviews_list.html:60
 msgid "Time"
 msgstr "Time"
 
@@ -514,6 +543,42 @@ msgstr "There are no areas or seniority levels yet. Ask an administrator to add 
 #: app/templates/candidate_form.html:13
 msgid "Candidate name"
 msgstr "Candidate name"
+
+#: app/templates/conduct.html:2 app/templates/conduct.html:7
+msgid "Conduct interview"
+msgstr "Conduct interview"
+
+#: app/templates/conduct.html:4 app/templates/filled_form.html:4
+msgid "Back to the interviewer area"
+msgstr "Back to the interviewer area"
+
+#: app/templates/conduct.html:21 app/templates/filled_form.html:19
+msgid "Rating"
+msgstr "Rating"
+
+#: app/templates/conduct.html:24 app/templates/filled_form.html:20
+msgid "No rating"
+msgstr "No rating"
+
+#: app/templates/conduct.html:35 app/templates/filled_form.html:23
+msgid "Comment"
+msgstr "Comment"
+
+#: app/templates/conduct.html:42
+msgid "Close interview"
+msgstr "Close interview"
+
+#: app/templates/conduct.html:43
+msgid "Back"
+msgstr "Back"
+
+#: app/templates/filled_form.html:2 app/templates/filled_form.html:7
+msgid "Interview form"
+msgstr "Interview form"
+
+#: app/templates/filled_form.html:24
+msgid "No comment"
+msgstr "No comment"
 
 #: app/templates/hr.html:2 app/templates/hr.html:3
 msgid "HR area"
@@ -556,10 +621,34 @@ msgid "Interviewer area"
 msgstr "Interviewer area"
 
 #: app/templates/interviewer.html:6
+msgid "Interviews to conduct"
+msgstr "Interviews to conduct"
+
+#: app/templates/interviewer.html:29
+msgid "Conduct"
+msgstr "Conduct"
+
+#: app/templates/interviewer.html:37
+msgid "There are no interviews to conduct."
+msgstr "There are no interviews to conduct."
+
+#: app/templates/interviewer.html:42
+msgid "Conducted interviews"
+msgstr "Conducted interviews"
+
+#: app/templates/interviewer.html:65
+msgid "View"
+msgstr "View"
+
+#: app/templates/interviewer.html:73
+msgid "There are no conducted interviews yet."
+msgstr "There are no conducted interviews yet."
+
+#: app/templates/interviewer.html:78
 msgid "My availability"
 msgstr "My availability"
 
-#: app/templates/interviewer.html:7
+#: app/templates/interviewer.html:79
 msgid ""
 "Drag across the calendar to add a time when you can conduct interviews (at least 1 hour, in "
 "30-minute steps). Drag a window to move it, drag its edge to resize it, click it to delete it."
@@ -567,19 +656,19 @@ msgstr ""
 "Drag across the calendar to add a time when you can conduct interviews (at least 1 hour, in "
 "30-minute steps). Drag a window to move it, drag its edge to resize it, click it to delete it."
 
-#: app/templates/interviewer.html:9 app/templates/interviewer.html:19
+#: app/templates/interviewer.html:81 app/templates/interviewer.html:91
 msgid "Available"
 msgstr "Available"
 
-#: app/templates/interviewer.html:10
+#: app/templates/interviewer.html:82
 msgid "Booked interview (cannot be changed)"
 msgstr "Booked interview (cannot be changed)"
 
-#: app/templates/interviewer.html:20
+#: app/templates/interviewer.html:92
 msgid "Something went wrong. Please try again."
 msgstr "Something went wrong. Please try again."
 
-#: app/templates/interviewer.html:22
+#: app/templates/interviewer.html:94
 msgid "Delete this availability window?"
 msgstr "Delete this availability window?"
 

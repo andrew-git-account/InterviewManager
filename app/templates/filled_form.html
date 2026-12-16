@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Interview form") }} - {{ super() }}{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('main.interviewer_home') }}">{{ _("Back to the interviewer area") }}</a>
+
+  <div class="card" id="filled-form">
+    <h1>{{ _("Interview form") }}</h1>
+    <dl class="summary">
+      <dt>{{ _("Candidate") }}</dt><dd>{{ interview.candidate }}</dd>
+      <dt>{{ _("Area") }}</dt><dd>{{ interview.area }}</dd>
+      <dt>{{ _("Seniority level") }}</dt><dd>{{ interview.level }}</dd>
+      <dt>{{ _("Date") }}</dt><dd>{{ interview.start | date_local }}</dd>
+      <dt>{{ _("Time") }}</dt><dd>{{ interview.start | time_local }} &ndash; {{ interview.end | time_local }}</dd>
+    </dl>
+    {% for answer in answers %}
+      <div class="entry answer">
+        <h2>{{ answer.description }}</h2>
+        <p class="answer-rating">
+          <span class="muted">{{ _("Rating") }}:</span>
+          {% if answer.rating is not none %}<strong>{{ answer.rating }}</strong>{% else %}{{ _("No rating") }}{% endif %}
+        </p>
+        <p class="answer-comment">
+          <span class="muted">{{ _("Comment") }}:</span>
+          {% if answer.comment %}<span class="comment-text">{{ answer.comment }}</span>{% else %}{{ _("No comment") }}{% endif %}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -7,6 +7,7 @@ from . import (
     admin,
     auth,
     availability,
+    conduct,
     config,
     db,
     hr_candidates,
@@ -48,5 +49,6 @@ def create_app(test_config=None):
     app.register_blueprint(availability.bp)
     app.register_blueprint(interviews.bp)
     app.register_blueprint(hr_candidates.bp)
+    app.register_blueprint(conduct.bp)
     app.register_blueprint(routes.bp)
     return app

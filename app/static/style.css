@@ -879,3 +879,65 @@ dialog h3 {
 .summary dd {
   margin: 0;
 }
+
+/* ---- Conducting an interview (SP-020) ---------------------------------------------------- */
+
+.entry {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem 1rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.entry legend {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0 0.4rem;
+}
+
+.ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.rating-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 400;
+}
+
+.entry textarea {
+  width: 100%;
+  max-width: 40rem;
+  box-sizing: border-box;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.entry textarea:focus {
+  border-color: var(--brand);
+  outline: 3px solid rgba(209, 0, 119, 0.2);
+  outline-offset: 0;
+}
+
+/* ---- The filled interview form (SP-021) ---------------------------------------------------- */
+
+.answer h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.answer p {
+  margin: 0.25rem 0;
+}
+
+.comment-text {
+  white-space: pre-wrap;
+}

@@ -23,6 +23,8 @@ PAGES = [
     ("/admin/seniority-levels/1/edit", "admin"),
     ("/hr/candidates/new", "hr"),
     ("/hr/candidates/1/arrange", "hr"),
+    ("/interviewer/interviews/2/conduct", "interviewer"),
+    ("/interviewer/interviews/3/form", "interviewer"),
     ("/hr/candidates/1/arrange?duration=45", "hr"),  # inline validation error
     ("/hr?status=planned", "hr"),
     ("/hr?status=bogus", "hr"),  # inline validation error
@@ -136,6 +138,21 @@ def test_every_page_renders_in_both_languages(client, sign_in, sql, path, role, 
     sql(
         "INSERT INTO interviews (candidate_name, area_id, seniority_id, status, created_by_id,"
         " created_at) VALUES ('Seeded', 1, 1, 'new', 1, '2026-12-01T08:00:00Z')"
+    )
+    # An interviewer with a planned interview that has started (id 2) and a done one with answers
+    # (id 3), for the conduct and filled-form pages.
+    sql("INSERT INTO users (name, role) VALUES ('Seeded interviewer', 'interviewer')")
+    for status in ("planned", "done"):
+        sql(
+            "INSERT INTO interviews (candidate_name, area_id, seniority_id, status, created_by_id,"
+            " created_at, interviewer_id, booked_by_id, start_utc, end_utc)"
+            " VALUES ('Seeded', 1, 1, ?, 1, '2026-12-01T08:00:00Z', 2, 1,"
+            " '2020-01-01T09:00:00Z', '2020-01-01T10:00:00Z')",
+            (status,),
+        )
+    sql(
+        "INSERT INTO interview_answers (interview_id, entry_id, rating, comment)"
+        " VALUES (3, 1, 4, 'x')"
     )
     if role:
         sign_in(role)

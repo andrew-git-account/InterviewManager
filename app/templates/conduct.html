@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Conduct interview") }} - {{ super() }}{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('main.interviewer_home') }}">{{ _("Back to the interviewer area") }}</a>
+
+  <div class="card" id="interview-form">
+    <h1>{{ _("Conduct interview") }}</h1>
+    <dl class="summary">
+      <dt>{{ _("Candidate") }}</dt><dd>{{ interview.candidate }}</dd>
+      <dt>{{ _("Area") }}</dt><dd>{{ interview.area }}</dd>
+      <dt>{{ _("Seniority level") }}</dt><dd>{{ interview.level }}</dd>
+      <dt>{{ _("Date") }}</dt><dd>{{ interview.start | date_local }}</dd>
+      <dt>{{ _("Time") }}</dt><dd>{{ interview.start | time_local }} &ndash; {{ interview.end | time_local }}</dd>
+    </dl>
+    <form method="post" action="{{ url_for('conduct.conduct', interview_id=interview.id) }}">
+      {% if errors[None] %}<p class="flash flash-error" role="alert">{{ errors[None] }}</p>{% endif %}
+      {% for entry in entries %}
+        {% set entry_errors = errors.get(entry.id, {}) %}
+        <fieldset class="field entry" id="entry-{{ entry.id }}">
+          <legend>{{ entry.description }}</legend>
+          <div class="ratings{% if entry_errors.rating %} has-error{% endif %}" role="radiogroup" aria-label="{{ _('Rating') }}">
+            <label class="rating-choice">
+              <input type="radio" name="rating-{{ entry.id }}" value=""{% if not values[entry.id].rating %} checked{% endif %}>
+              {{ _("No rating") }}
+            </label>
+            {% for rating in ratings %}
+              <label class="rating-choice">
+                <input type="radio" name="rating-{{ entry.id }}" value="{{ rating }}"{% if values[entry.id].rating == rating|string %} checked{% endif %}>
+                {{ rating }}
+              </label>
+            {% endfor %}
+          </div>
+          {% if entry_errors.rating %}<span class="field-error" role="alert">{{ entry_errors.rating }}</span>{% endif %}
+          <div class="{% if entry_errors.comment %}has-error{% endif %}">
+            <label for="comment-{{ entry.id }}">{{ _("Comment") }}</label>
+            <textarea id="comment-{{ entry.id }}" name="comment-{{ entry.id }}" rows="3">{{ values[entry.id].comment }}</textarea>
+            {% if entry_errors.comment %}<span class="field-error" role="alert">{{ entry_errors.comment }}</span>{% endif %}
+          </div>
+        </fieldset>
+      {% endfor %}
+      <div class="form-actions">
+        <button type="submit">{{ _("Close interview") }}</button>
+        <a class="btn btn-outline" href="{{ url_for('main.interviewer_home') }}">{{ _("Back") }}</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

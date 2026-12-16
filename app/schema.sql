@@ -82,3 +82,24 @@ CREATE TABLE IF NOT EXISTS interviews (
 
 CREATE INDEX IF NOT EXISTS idx_interviews_interviewer_start ON interviews (interviewer_id, start_utc);
 CREATE INDEX IF NOT EXISTS idx_interviews_status ON interviews (status);
+
+-- The interview form (SP-019): a fixed list of entries the interviewer answers when conducting an
+-- interview. An entry has only a description, in both languages (seeded once, see app/db.py; no
+-- screen edits them yet). An answer is one row per entry and interview, written when the interview
+-- is closed (SP-020): an optional rating (an integer 1 to 5) and an optional comment. Both
+-- references use the default NO ACTION, so an entry or interview that has answers cannot be deleted.
+CREATE TABLE IF NOT EXISTS form_entries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    description_en TEXT NOT NULL CHECK (trim(description_en) <> ''),
+    description_pl TEXT NOT NULL CHECK (trim(description_pl) <> ''),
+    sort_order INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS interview_answers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    interview_id INTEGER NOT NULL REFERENCES interviews(id),
+    entry_id INTEGER NOT NULL REFERENCES form_entries(id),
+    rating INTEGER CHECK (rating IS NULL OR (typeof(rating) = 'integer' AND rating BETWEEN 1 AND 5)),
+    comment TEXT,
+    UNIQUE (interview_id, entry_id)
+);
