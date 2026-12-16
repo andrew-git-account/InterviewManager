@@ -1,7 +1,7 @@
 # SP-021: Interviewer views a filled interview form
 
 **Priority**: Medium
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 After an interview is closed (SP-020), the interviewer who conducted it can open the filled form read-only: the candidate, the date and time, and for every form entry the description, the rating and the comment. Access for HR and admin is deliberately left for a later story.
@@ -16,4 +16,8 @@ After an interview is closed (SP-020), the interviewer who conducted it can open
 Depends on SP-019 and SP-020. Viewing by HR or admin, editing and printing are out of scope.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-16.
+
+- `app/conduct.py`: `conducted_interviews` and `GET /interviewer/interviews/<id>/form` (read-only, only the signed-in interviewer's own `done` interviews, 404 otherwise).
+- `app/templates/filled_form.html` (new), "Conducted interviews" card in `interviewer.html`, styles; comments are escaped and keep line breaks; EN/PL strings added.
+- Tests: new `tests/test_filled_form.py` (13 tests); page added to `tests/test_i18n.py`. Full suite at close: 727 passed.

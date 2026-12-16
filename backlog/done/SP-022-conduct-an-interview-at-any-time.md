@@ -1,7 +1,7 @@
 # SP-022: Conduct an interview at any time
 
 **Priority**: Medium
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 SP-020 lets an interviewer conduct and close an interview only from its start time on. For the prototype this is dropped: the interviewer can conduct and close any of their own `planned` interviews at any time, so the interview form can be tried on a freshly booked interview. Every other rule of SP-020 stays.
@@ -16,4 +16,8 @@ SP-020 lets an interviewer conduct and close an interview only from its start ti
 Changes the decision made in SP-020 ("from the start time on"). A closed interview stays a normal `done` record that takes up its time. Restoring the start-time rule later means bringing back the check in `_blocked` in `app/conduct.py` and the button condition. Depends on SP-020.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-16.
+
+- `app/conduct.py`: the start-time check removed from `_blocked`, so an own `planned` interview can be conducted and closed at any time; the message "This interview has not started yet." removed from the code and catalogs.
+- `app/templates/interviewer.html`: Conduct button on every row.
+- Tests: the not-started tests replaced in `tests/test_conduct.py` (future interviews can be opened, closed and read back; button on every row). Two deliberate-breakage checks caught. CLAUDE.md updated (including how to restore a start-time rule). Full suite at close: 727 passed.

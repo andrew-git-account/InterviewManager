@@ -1,7 +1,7 @@
 # SP-019: Interview form entries and answers
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 Store the interview form the interviewer fills in when conducting an interview. The form is a fixed list of entries; each entry has only a description (displayed text, in Polish and English). For every closed interview the interviewer's answer to each entry is stored: an optional rating (1 to 5) and an optional comment. For the prototype the entries are seeded and there is no screen to edit them; configuring the form per area and seniority level is a later story. This story is data only; the screens come in SP-020 and SP-021.
@@ -18,4 +18,9 @@ Store the interview form the interviewer fills in when conducting an interview. 
 Entries have no title on purpose (simplified by the user); the description is the displayed text. The English wording is a translation of the Polish text given by the user and can be corrected. Editing an entry later would change how finished interviews read; accepted for the prototype. Depends on SP-015 (interview records).
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-16.
+
+- `app/schema.sql`: new tables `form_entries` (description in EN and PL, `sort_order`) and `interview_answers` (unique per interview and entry; `rating` NULL or an integer 1 to 5, checked with `typeof`; `comment`), both references NO ACTION.
+- `app/db.py`: `FORM_ENTRY_SEED` (Opis wymagań, Priorytetyzacja, Definicja procesu, Opis procesu with English translations) inserted once, when `form_entries` is first created.
+- `app/interview_form.py` (new): `localized_description`, `list_entries`.
+- Tests: new `tests/test_form_entries.py` (29 tests: seed and order, seed runs once, existing data survives a restart, rating CHECK, unique pair, foreign keys). Full suite at close: 727 passed.

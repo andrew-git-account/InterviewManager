@@ -1,7 +1,7 @@
 # SP-020: Interviewer conducts and closes an interview
 
 **Priority**: High
-**Status**: In Testing
+**Status**: Done
 
 ## Description
 An interviewer conducts a planned interview and fills in the interview form about the candidate: for every form entry (SP-019) an optional rating from 1 to 5 and an optional comment. Closing the form moves the interview to `done`; going back leaves the interview as it was and returns to the interviewer's main page. This delivers the "done" transition that was left for later, set by the interviewer who conducts the interview.
@@ -20,4 +20,8 @@ An interviewer conducts a planned interview and fills in the interview form abou
 Depends on SP-015 and SP-019. "From the start time on" uses `clock.now()`. Saving a draft is out of scope: Back discards what was typed. Editing a closed interview is out of scope. Reading the filled form later is SP-021.
 
 ## Implementation Notes
-_Filled in when the work is done, before moving to backlog/done/._
+Completed 2026-12-16.
+
+- `app/conduct.py` (new blueprint): `interviews_to_conduct`, `GET/POST /interviewer/interviews/<id>/conduct` (rating-<entry> and comment-<entry> fields; 400 with inline errors for a bad rating, a comment over 2000 characters or an unknown entry; closing in one `BEGIN IMMEDIATE` transaction with a guarded `UPDATE ... AND status = 'planned' AND interviewer_id = ?` and one answer row per entry); 404 for an unknown or another interviewer's interview, redirect with a message for a non-planned one.
+- `app/templates/conduct.html` (new), `interviewer.html` ("Interviews to conduct" card), `app/routes.py`, `app/static/style.css`; EN/PL strings added.
+- Tests: new `tests/test_conduct.py` (38 tests, including a race and the effects on slots and the HR list); pages added to `tests/test_i18n.py`. Eleven deliberate-breakage checks run (all caught after the race test was strengthened). CLAUDE.md updated. Full suite at close: 727 passed.
