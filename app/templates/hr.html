@@ -54,6 +54,12 @@
                   {% if candidate.status == "new" %}
                     <a class="btn btn-sm" href="{{ url_for('hr_candidates.arrange', candidate_id=candidate.id) }}">{{ _("Arrange interview") }}</a>
                   {% endif %}
+                  {% if candidate.status == "done" %}
+                    <a class="btn btn-sm btn-outline" href="{{ url_for('hr_candidates.filled_form', candidate_id=candidate.id) }}">{{ _("View form") }}</a>
+                  {% endif %}
+                  {% if candidate.status != "cancelled" %}
+                    <a class="btn btn-sm btn-outline" href="{{ url_for('hr_candidates.cancel', candidate_id=candidate.id) }}">{{ _("Cancel") }}</a>
+                  {% endif %}
                 </td>
               </tr>
             {% endfor %}

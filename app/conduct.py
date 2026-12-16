@@ -186,6 +186,25 @@ def conducted_interviews(db, user_id):
     return [_interview(row) for row in rows]
 
 
+def read_answers(db, interview_id):
+    """The stored answers of an interview in form order, with the description in the active
+    language (shared by the interviewer's page, SP-021, and the HR page, SP-024)."""
+    rows = db.execute(
+        "SELECT e.description_en, e.description_pl, a.rating, a.comment"
+        " FROM interview_answers a JOIN form_entries e ON e.id = a.entry_id"
+        " WHERE a.interview_id = ? ORDER BY e.sort_order, e.id",
+        (interview_id,),
+    ).fetchall()
+    return [
+        {
+            "description": interview_form.localized_description(row),
+            "rating": row["rating"],
+            "comment": row["comment"],
+        }
+        for row in rows
+    ]
+
+
 @bp.get("/interviewer/interviews/<int:interview_id>/form")
 @role_required("interviewer")
 def filled_form(interview_id):
@@ -194,18 +213,11 @@ def filled_form(interview_id):
     interview = _own_interview(db, interview_id)
     if interview["status"] != STATUS_DONE:
         abort(404)
-    rows = db.execute(
-        "SELECT e.description_en, e.description_pl, a.rating, a.comment"
-        " FROM interview_answers a JOIN form_entries e ON e.id = a.entry_id"
-        " WHERE a.interview_id = ? ORDER BY e.sort_order, e.id",
-        (interview_id,),
-    ).fetchall()
-    answers = [
-        {
-            "description": interview_form.localized_description(row),
-            "rating": row["rating"],
-            "comment": row["comment"],
-        }
-        for row in rows
-    ]
-    return render_template("filled_form.html", interview=interview, answers=answers)
+    return render_template(
+        "filled_form.html",
+        interview=interview,
+        answers=read_answers(db, interview_id),
+        back_url=url_for("main.interviewer_home"),
+        back_label=_("Back to the interviewer area"),
+        interviewer=None,
+    )

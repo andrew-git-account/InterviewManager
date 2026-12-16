@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Cancel interview") }} - {{ super() }}{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('main.hr_home') }}">{{ _("Back to the HR area") }}</a>
+
+  <div class="card" id="cancel-interview">
+    <h1>{{ _("Cancel interview") }}</h1>
+    <dl class="summary">
+      <dt>{{ _("Candidate") }}</dt><dd>{{ candidate.name }}</dd>
+      <dt>{{ _("Area") }}</dt><dd>{{ candidate.area }}</dd>
+      <dt>{{ _("Seniority level") }}</dt><dd>{{ candidate.level }}</dd>
+      <dt>{{ _("Status") }}</dt><dd><span class="badge badge-status-{{ candidate.status }}">{{ status_labels[candidate.status] }}</span></dd>
+      {% if candidate.start %}
+        <dt>{{ _("Interviewer") }}</dt><dd>{{ candidate.interviewer }}</dd>
+        <dt>{{ _("Date") }}</dt><dd>{{ candidate.start | date_local }}</dd>
+        <dt>{{ _("Time") }}</dt><dd>{{ candidate.start | time_local }} &ndash; {{ candidate.end | time_local }}</dd>
+      {% endif %}
+    </dl>
+    <p class="flash flash-error">{{ _("Cancelling cannot be undone. A cancelled interview cannot be arranged, booked or conducted again.") }}</p>
+    <form method="post" action="{{ url_for('hr_candidates.cancel', candidate_id=candidate.id) }}">
+      <div class="form-actions">
+        <button type="submit" class="btn btn-danger">{{ _("Cancel interview") }}</button>
+        <a class="btn btn-outline" href="{{ url_for('main.hr_home') }}">{{ _("Back") }}</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

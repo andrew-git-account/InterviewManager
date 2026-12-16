@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ _("Interview form") }} - {{ super() }}{% endblock %}
 {% block content %}
-  <a class="back-link" href="{{ url_for('main.interviewer_home') }}">{{ _("Back to the interviewer area") }}</a>
+  <a class="back-link" href="{{ back_url }}">{{ back_label }}</a>
 
   <div class="card" id="filled-form">
     <h1>{{ _("Interview form") }}</h1>
@@ -9,6 +9,7 @@
       <dt>{{ _("Candidate") }}</dt><dd>{{ interview.candidate }}</dd>
       <dt>{{ _("Area") }}</dt><dd>{{ interview.area }}</dd>
       <dt>{{ _("Seniority level") }}</dt><dd>{{ interview.level }}</dd>
+      {% if interviewer %}<dt>{{ _("Interviewer") }}</dt><dd>{{ interviewer }}</dd>{% endif %}
       <dt>{{ _("Date") }}</dt><dd>{{ interview.start | date_local }}</dd>
       <dt>{{ _("Time") }}</dt><dd>{{ interview.start | time_local }} &ndash; {{ interview.end | time_local }}</dd>
     </dl>

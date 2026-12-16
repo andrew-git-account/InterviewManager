@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 01:10+0100\n"
+"POT-Creation-Date: 2026-12-16 01:28+0100\n"
 "PO-Revision-Date: 2026-12-10 00:49+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -91,7 +91,7 @@ msgstr "English name is required."
 msgid "Polish name is required."
 msgstr "Polish name is required."
 
-#: app/admin.py:91 app/hr_candidates.py:33 app/users.py:70
+#: app/admin.py:91 app/hr_candidates.py:39 app/users.py:70
 #, python-format
 msgid "Name must be at most %(max)d characters."
 msgstr "Name must be at most %(max)d characters."
@@ -108,8 +108,9 @@ msgstr "This Polish name already exists."
 msgid "Admin"
 msgstr "Admin"
 
-#: app/auth.py:13 app/templates/candidate_arrange.html:39 app/templates/hr.html:37
-#: app/templates/interviews_list.html:35 app/templates/interviews_list.html:65
+#: app/auth.py:13 app/templates/candidate_arrange.html:39 app/templates/candidate_cancel.html:14
+#: app/templates/filled_form.html:12 app/templates/hr.html:37 app/templates/interviews_list.html:35
+#: app/templates/interviews_list.html:65
 msgid "Interviewer"
 msgstr "Interviewer"
 
@@ -186,46 +187,50 @@ msgstr "Done"
 msgid "Cancelled"
 msgstr "Cancelled"
 
-#: app/conduct.py:74 app/conduct.py:156
+#: app/conduct.py:75 app/conduct.py:157
 msgid "Only a planned interview can be conducted."
 msgstr "Only a planned interview can be conducted."
 
-#: app/conduct.py:89
+#: app/conduct.py:90
 msgid "The form contains an unknown entry."
 msgstr "The form contains an unknown entry."
 
-#: app/conduct.py:103
+#: app/conduct.py:104
 msgid "Select a rating from 1 to 5."
 msgstr "Select a rating from 1 to 5."
 
-#: app/conduct.py:106
+#: app/conduct.py:107
 #, python-format
 msgid "Comment must be at most %(max)d characters."
 msgstr "Comment must be at most %(max)d characters."
 
-#: app/conduct.py:171
+#: app/conduct.py:172
 #, python-format
 msgid "Interview closed: %(candidate)s."
 msgstr "Interview closed: %(candidate)s."
 
-#: app/hr_candidates.py:31 app/users.py:68
+#: app/conduct.py:221 app/templates/conduct.html:4
+msgid "Back to the interviewer area"
+msgstr "Back to the interviewer area"
+
+#: app/hr_candidates.py:37 app/users.py:68
 msgid "Name is required."
 msgstr "Name is required."
 
-#: app/hr_candidates.py:35
+#: app/hr_candidates.py:41
 msgid "Select an area."
 msgstr "Select an area."
 
-#: app/hr_candidates.py:37
+#: app/hr_candidates.py:43
 msgid "Select a seniority level."
 msgstr "Select a seniority level."
 
-#: app/hr_candidates.py:62
+#: app/hr_candidates.py:68
 #, python-format
 msgid "Candidate added: %(name)s."
 msgstr "Candidate added: %(name)s."
 
-#: app/hr_candidates.py:82
+#: app/hr_candidates.py:88
 msgid ""
 "Importing candidates from an external system is not available in this prototype. Please add "
 "candidates manually."
@@ -233,11 +238,11 @@ msgstr ""
 "Importing candidates from an external system is not available in this prototype. Please add "
 "candidates manually."
 
-#: app/hr_candidates.py:118
+#: app/hr_candidates.py:129
 msgid "An interview can only be arranged for a new candidate."
 msgstr "An interview can only be arranged for a new candidate."
 
-#: app/hr_candidates.py:130
+#: app/hr_candidates.py:141
 #, python-format
 msgid ""
 "Interview booked: %(candidate)s with %(interviewer)s on %(date)s, %(start)s – %(end)s "
@@ -246,13 +251,28 @@ msgstr ""
 "Interview booked: %(candidate)s with %(interviewer)s on %(date)s, %(start)s – %(end)s "
 "(%(duration)s)."
 
-#: app/hr_candidates.py:157
+#: app/hr_candidates.py:168
 msgid "Select a duration."
 msgstr "Select a duration."
 
-#: app/hr_candidates.py:227
+#: app/hr_candidates.py:238
 msgid "That time is no longer available. Please choose another."
 msgstr "That time is no longer available. Please choose another."
+
+#: app/hr_candidates.py:246
+msgid "This interview is already cancelled."
+msgstr "This interview is already cancelled."
+
+#: app/hr_candidates.py:279
+#, python-format
+msgid "Interview cancelled: %(candidate)s."
+msgstr "Interview cancelled: %(candidate)s."
+
+#: app/hr_candidates.py:302 app/templates/candidate_arrange.html:4
+#: app/templates/candidate_cancel.html:4 app/templates/candidate_form.html:4
+#: app/templates/interviews_list.html:7
+msgid "Back to the HR area"
+msgstr "Back to the HR area"
 
 #: app/interviews.py:58
 msgid "Enter a valid date."
@@ -400,7 +420,7 @@ msgid "Save"
 msgstr "Save"
 
 #: app/templates/admin_catalog_form.html:12 app/templates/admin_user_form.html:12
-#: app/templates/candidate_form.html:37 app/templates/interviewer.html:98
+#: app/templates/candidate_form.html:37 app/templates/hr.html:61 app/templates/interviewer.html:98
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -454,8 +474,9 @@ msgid "Add area qualifications"
 msgstr "Add area qualifications"
 
 #: app/templates/admin_user_form.html:40 app/templates/candidate_arrange.html:10
-#: app/templates/candidate_form.html:18 app/templates/conduct.html:10 app/templates/filled_form.html:10
-#: app/templates/hr.html:34 app/templates/interviewer.html:13 app/templates/interviewer.html:49
+#: app/templates/candidate_cancel.html:10 app/templates/candidate_form.html:18
+#: app/templates/conduct.html:10 app/templates/filled_form.html:10 app/templates/hr.html:34
+#: app/templates/interviewer.html:13 app/templates/interviewer.html:49
 #: app/templates/interviews_list.html:25 app/templates/interviews_list.html:63
 msgid "Area"
 msgstr "Area"
@@ -485,20 +506,16 @@ msgstr "Log out"
 msgid "Arrange interview"
 msgstr "Arrange interview"
 
-#: app/templates/candidate_arrange.html:4 app/templates/candidate_form.html:4
-#: app/templates/interviews_list.html:7
-msgid "Back to the HR area"
-msgstr "Back to the HR area"
-
-#: app/templates/candidate_arrange.html:9 app/templates/conduct.html:9 app/templates/filled_form.html:9
-#: app/templates/hr.html:33 app/templates/interviewer.html:12 app/templates/interviewer.html:48
+#: app/templates/candidate_arrange.html:9 app/templates/candidate_cancel.html:9
+#: app/templates/conduct.html:9 app/templates/filled_form.html:9 app/templates/hr.html:33
+#: app/templates/interviewer.html:12 app/templates/interviewer.html:48
 #: app/templates/interviews_list.html:62
 msgid "Candidate"
 msgstr "Candidate"
 
-#: app/templates/candidate_arrange.html:11 app/templates/candidate_form.html:27
-#: app/templates/conduct.html:11 app/templates/filled_form.html:11 app/templates/hr.html:35
-#: app/templates/interviewer.html:14 app/templates/interviewer.html:50
+#: app/templates/candidate_arrange.html:11 app/templates/candidate_cancel.html:11
+#: app/templates/candidate_form.html:27 app/templates/conduct.html:11 app/templates/filled_form.html:11
+#: app/templates/hr.html:35 app/templates/interviewer.html:14 app/templates/interviewer.html:50
 #: app/templates/interviews_list.html:64
 msgid "Seniority level"
 msgstr "Seniority level"
@@ -515,21 +532,40 @@ msgstr "Find slots"
 msgid "Free slots"
 msgstr "Free slots"
 
-#: app/templates/candidate_arrange.html:37 app/templates/conduct.html:12
-#: app/templates/filled_form.html:12 app/templates/hr.html:38 app/templates/interviewer.html:15
-#: app/templates/interviewer.html:51 app/templates/interviews_list.html:59
+#: app/templates/candidate_arrange.html:37 app/templates/candidate_cancel.html:15
+#: app/templates/conduct.html:12 app/templates/filled_form.html:13 app/templates/hr.html:38
+#: app/templates/interviewer.html:15 app/templates/interviewer.html:51
+#: app/templates/interviews_list.html:59
 msgid "Date"
 msgstr "Date"
 
-#: app/templates/candidate_arrange.html:38 app/templates/conduct.html:13
-#: app/templates/filled_form.html:13 app/templates/hr.html:39 app/templates/interviewer.html:16
-#: app/templates/interviewer.html:52 app/templates/interviews_list.html:60
+#: app/templates/candidate_arrange.html:38 app/templates/candidate_cancel.html:16
+#: app/templates/conduct.html:13 app/templates/filled_form.html:14 app/templates/hr.html:39
+#: app/templates/interviewer.html:16 app/templates/interviewer.html:52
+#: app/templates/interviews_list.html:60
 msgid "Time"
 msgstr "Time"
 
 #: app/templates/candidate_arrange.html:49
 msgid "No free slots found for this area, seniority level and duration."
 msgstr "No free slots found for this area, seniority level and duration."
+
+#: app/templates/candidate_cancel.html:2 app/templates/candidate_cancel.html:7
+#: app/templates/candidate_cancel.html:22
+msgid "Cancel interview"
+msgstr "Cancel interview"
+
+#: app/templates/candidate_cancel.html:12 app/templates/hr.html:36
+msgid "Status"
+msgstr "Status"
+
+#: app/templates/candidate_cancel.html:19
+msgid "Cancelling cannot be undone. A cancelled interview cannot be arranged, booked or conducted again."
+msgstr "Cancelling cannot be undone. A cancelled interview cannot be arranged, booked or conducted again."
+
+#: app/templates/candidate_cancel.html:23 app/templates/conduct.html:43
+msgid "Back"
+msgstr "Back"
 
 #: app/templates/candidate_form.html:2 app/templates/candidate_form.html:7
 #: app/templates/candidate_form.html:36 app/templates/hr.html:13
@@ -548,19 +584,15 @@ msgstr "Candidate name"
 msgid "Conduct interview"
 msgstr "Conduct interview"
 
-#: app/templates/conduct.html:4 app/templates/filled_form.html:4
-msgid "Back to the interviewer area"
-msgstr "Back to the interviewer area"
-
-#: app/templates/conduct.html:21 app/templates/filled_form.html:19
+#: app/templates/conduct.html:21 app/templates/filled_form.html:20
 msgid "Rating"
 msgstr "Rating"
 
-#: app/templates/conduct.html:24 app/templates/filled_form.html:20
+#: app/templates/conduct.html:24 app/templates/filled_form.html:21
 msgid "No rating"
 msgstr "No rating"
 
-#: app/templates/conduct.html:35 app/templates/filled_form.html:23
+#: app/templates/conduct.html:35 app/templates/filled_form.html:24
 msgid "Comment"
 msgstr "Comment"
 
@@ -568,15 +600,11 @@ msgstr "Comment"
 msgid "Close interview"
 msgstr "Close interview"
 
-#: app/templates/conduct.html:43
-msgid "Back"
-msgstr "Back"
-
 #: app/templates/filled_form.html:2 app/templates/filled_form.html:7
 msgid "Interview form"
 msgstr "Interview form"
 
-#: app/templates/filled_form.html:24
+#: app/templates/filled_form.html:25
 msgid "No comment"
 msgstr "No comment"
 
@@ -604,15 +632,15 @@ msgstr "All"
 msgid "Unknown status."
 msgstr "Unknown status."
 
-#: app/templates/hr.html:36
-msgid "Status"
-msgstr "Status"
+#: app/templates/hr.html:58
+msgid "View form"
+msgstr "View form"
 
-#: app/templates/hr.html:64
+#: app/templates/hr.html:70
 msgid "There are no candidates with this status."
 msgstr "There are no candidates with this status."
 
-#: app/templates/hr.html:66
+#: app/templates/hr.html:72
 msgid "There are no candidates yet."
 msgstr "There are no candidates yet."
 

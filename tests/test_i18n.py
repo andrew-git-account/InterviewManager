@@ -23,6 +23,8 @@ PAGES = [
     ("/admin/seniority-levels/1/edit", "admin"),
     ("/hr/candidates/new", "hr"),
     ("/hr/candidates/1/arrange", "hr"),
+    ("/hr/candidates/1/cancel", "hr"),
+    ("/hr/candidates/3/form", "hr"),
     ("/interviewer/interviews/2/conduct", "interviewer"),
     ("/interviewer/interviews/3/form", "interviewer"),
     ("/hr/candidates/1/arrange?duration=45", "hr"),  # inline validation error

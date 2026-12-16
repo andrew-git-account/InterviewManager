@@ -8,11 +8,17 @@ the candidate's area and level and books one, which makes the record ``planned``
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 from flask_babel import gettext as _
 
-from . import clock, slots
+from . import clock, conduct, slots
 from .admin import KINDS, list_catalog_items, localized_name
 from .auth import role_required
 from .availability import from_utc_text, to_utc_text, transaction
-from .candidates import STATUS_NEW, STATUS_PLANNED
+from .candidates import (
+    STATUS_CANCELLED,
+    STATUS_DONE,
+    STATUS_LABELS,
+    STATUS_NEW,
+    STATUS_PLANNED,
+)
 from .db import get_db
 from .i18n import date_local, time_local
 
@@ -94,10 +100,12 @@ def _candidate(db, candidate_id):
     row = db.execute(
         "SELECT i.id, i.candidate_name, i.status, i.area_id, i.seniority_id,"
         " a.name_en AS area_en, a.name_pl AS area_pl,"
-        " s.name_en AS level_en, s.name_pl AS level_pl"
+        " s.name_en AS level_en, s.name_pl AS level_pl,"
+        " i.start_utc, i.end_utc, u.name AS interviewer"
         " FROM interviews i"
         " JOIN areas a ON a.id = i.area_id"
         " JOIN seniority_levels s ON s.id = i.seniority_id"
+        " LEFT JOIN users u ON u.id = i.interviewer_id"
         " WHERE i.id = ?",
         (candidate_id,),
     ).fetchone()
@@ -111,6 +119,9 @@ def _candidate(db, candidate_id):
         "seniority_id": row["seniority_id"],
         "area": localized_name({"name_en": row["area_en"], "name_pl": row["area_pl"]}),
         "level": localized_name({"name_en": row["level_en"], "name_pl": row["level_pl"]}),
+        "interviewer": row["interviewer"],
+        "start": from_utc_text(row["start_utc"]) if row["start_utc"] else None,
+        "end": from_utc_text(row["end_utc"]) if row["end_utc"] else None,
     }
 
 
@@ -226,3 +237,68 @@ def book(candidate_id):
         return redirect(url_for("main.hr_home"))
     flash(_("That time is no longer available. Please choose another."), "error")
     return back
+
+
+# --- cancelling (SP-023) ------------------------------------------------------------------------
+
+
+def _already_cancelled_message():
+    return _("This interview is already cancelled.")
+
+
+@bp.route("/hr/candidates/<int:candidate_id>/cancel", methods=["GET", "POST"])
+@role_required("hr")
+def cancel(candidate_id):
+    """Cancel a candidate's interview record from any status except ``cancelled``.
+
+    GET asks for confirmation; POST cancels inside a write-locked transaction, so a double or a
+    simultaneous submit cancels once and the other gets the "already cancelled" message. The
+    record keeps its data; only the status changes, which frees the slot because every query that
+    reads a slot looks at planned and done records only.
+    """
+    db = get_db()
+    candidate = _candidate(db, candidate_id)
+    if candidate is None:
+        abort(404)
+    if candidate["status"] == STATUS_CANCELLED:
+        flash(_already_cancelled_message(), "error")
+        return redirect(url_for("main.hr_home"))
+    if request.method == "GET":
+        return render_template(
+            "candidate_cancel.html", candidate=candidate, status_labels=STATUS_LABELS
+        )
+
+    def work():
+        updated = db.execute(
+            "UPDATE interviews SET status = ? WHERE id = ? AND status <> ?",
+            (STATUS_CANCELLED, candidate_id, STATUS_CANCELLED),
+        )
+        return updated.rowcount == 1
+
+    if transaction(db, work):
+        flash(_("Interview cancelled: %(candidate)s.", candidate=candidate["name"]), "success")
+        return redirect(url_for("main.hr_home", status=STATUS_CANCELLED))
+    flash(_already_cancelled_message(), "error")
+    return redirect(url_for("main.hr_home"))
+
+
+# --- reading the filled form (SP-024) -----------------------------------------------------------
+
+
+@bp.get("/hr/candidates/<int:candidate_id>/form")
+@role_required("hr")
+def filled_form(candidate_id):
+    """The filled interview form of a done interview, read-only (the same page as SP-021)."""
+    db = get_db()
+    candidate = _candidate(db, candidate_id)
+    if candidate is None or candidate["status"] != STATUS_DONE:
+        abort(404)
+    interview = {**candidate, "candidate": candidate["name"]}
+    return render_template(
+        "filled_form.html",
+        interview=interview,
+        answers=conduct.read_answers(db, candidate_id),
+        back_url=url_for("main.hr_home"),
+        back_label=_("Back to the HR area"),
+        interviewer=candidate["interviewer"],
+    )
